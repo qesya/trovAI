@@ -1,0 +1,33 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test tests/colors.test.mjs tests/keywords.test.mjs tests/catalog-query.test.mjs tests/search-scenarios.test.mjs tests/eval-metrics.test.mjs tests/search-rules.test.mjs tests/features.test.mjs tests/paging.test.mjs tests/fallback.test.mjs tests/generic-request.test.mjs tests/occasions.test.mjs tests/facets.test.mjs tests/relax.test.mjs tests/gemini-prompt.test.mjs tests/similar-questions.test.mjs tests/color-tree.test.mjs tests/widen-offers.test.mjs tests/gemini-fallback.test.mjs tests/limited.test.mjs tests/timing.test.mjs tests/manual-filters.test.mjs tests/prints.test.mjs tests/logo.test.mjs",
+    "eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local --conditions=react-server --experimental-strip-types --import ./scripts/eval/register.mjs scripts/eval/run.mts",
+    "perche": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local --conditions=react-server --experimental-strip-types --import ./scripts/eval/register.mjs scripts/eval/why.mts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.23.0",
+    "next": "16.3.8",
+    "pg": "^8.23.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.8",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "date": "2026-11-24T19:55:25.526Z",
+  "schema": "trovai_eval",
+  "gemini": true,
+  "vectors": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-24T18-38-51.json",
+  "summary": {
+    "descrittive": {
+      "domande": 2,
+      "precisione_primi_5": 0.6000000000000001,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 2,
+      "mrr": 0.6666666666666666,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0,
+      "con_vettori": 2,
+      "rimandate": 0,
+      "sbagliate": 0
+    },
+    "totale": {
+      "domande": 2,
+      "precisione_primi_5": 0.6000000000000001,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 2,
+      "mrr": 0.6666666666666666,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0,
+      "con_vettori": 2,
+      "rimandate": 0,
+      "sbagliate": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "type": "descrittive",
+      "question": "piumino",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079229",
+        "ean:0197804097241",
+        "ean:5711453563022"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 13583,
+      "results": 8,
+      "saysNone": false,
+      "precision": 0.8,
+      "firstRank": 1,
+      "message": "Non ho trovato articoli che corrispondano esattamente a \"piumino\": ti mostro gli articoli piu' simili, dal piu' vicino a quello che cerchi.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "piumino, giacca imbottita",
+        "product_type": "abbigliamento",
+        "sottocategoria": "giacche",
+        "in_stock_only": true,
+        "type_terms": "piumino, piumini, puffer, down jacket",
+        "similar_terms": "imbottitura, trapuntato, cappuccio, nylon, caldo",
+        "sub_queries": [
+          {
+            "product_type": "abbigliamento",
+            "sottocategoria": "giacche",
+            "type_terms": "piumino, piumini, puffer, down jacket",
+            "use_vectors": true,
+            "required_features": null,
+            "excluded_features": null,
+            "styles": null,
+            "similar_styles": null,
+            "excluded_styles": null,
+            "excluded_color": null,
+            "excluded_material": null,
+            "excluded_brand": null,
+            "excluded_merchant": null,
+            "excluded_model": null,
+            "occasion_confidence": null,
+            "formality": null,
+            "excluded_formality": null,
+            "aesthetics": null,
+            "excluded_aesthetics": null,
+            "conditions": null,
+            "excluded_conditions": null,
+            "occasion_nodes": null,
+            "excluded_occasion_nodes": null,
+            "opposite_styles": null,
+            "occasions": null,
+            "excluded_occasions": null,
+            "occasion_scope": null,
+            "occasion_steps": null,
+            "other_features": null,
+            "unwanted_features": null,
+            "search_keywords": null,
+            "similar_terms": null,
+            "facet_mode": true,
+            "preferred_features": null,
+            "occasion_order": null
+          },
+          {
+            "product_type": "abbigliamento",
+            "sottocategoria": "gilet",
+            "type_terms": "piumino, piumini, puffer, down jacket",
+            "use_vectors": true,
+            "required_features": null,
+            "excluded_features": null,
+            "styles": null,
+            "similar_styles": null,
+            "excluded_styles": null,
+            "excluded_color": null,
+            "excluded_material": null,
+            "excluded_brand": null,
+            "excluded_merchant": null,
+            "excluded_model": null,
+            "occasion_confidence": null,
+            "formality": null,
+            "excluded_formality": null,
+            "aesthetics": null,
+            "excluded_aesthetics": null,
+            "conditions": null,
+            "excluded_conditions": null,
+            "occasion_nodes": null,
+            "excluded_occasion_nodes": null,
+            "opposite_styles": null,
+            "occasions": null,
+            "excluded_occasions": null,
+            "occasion_scope": null,
+            "occasion_steps": null,
+            "other_features": null,
+            "unwanted_features": null,
+            "search_keywords": null,
+            "similar_terms": null,
+            "facet_mode": true,
+            "preferred_features": null,
+            "occasion_order": null
+          }
+        ],
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "facet_mode": true,
+        "formality": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": null,
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": null,
+        "occasion_order": null
+      },
+      "top": [
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5711453563022",
+          "title": "Giacca Puffer Sapax",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079229",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        },
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": false
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:4573693013184",
+          "title": "Gilet Crewneck Button",
+          "expected": false
+        },
+        {
+          "sku": "ean:0197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        },
+        {
+          "sku": "ean:5401235294205",
+          "title": "Gilet Sansome Tigers Eye",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "type": "descrittive",
+      "question": "outfit da montagna",
+      "expected": [
+        "ean:0195022002719",
+        "ean:0199727040830",
+        "ean:0197804097241",
+        "ean:5400892247746",
+        "ean:5715793079229",
+        "ean:8056891346330",
+        "ean:8503419653291"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 6697,
+      "results": 100,
+      "saysNone": false,
+      "precision": 0.4,
+      "firstRank": 3,
+      "message": "Ho trovato 100 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "outfit da montagna, abbigliamento e scarpe adatti per la montagna",
+        "occasion_nodes": "montagna",
+        "occasion_confidence": "alta",
+        "sub_queries": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": "invernale",
+        "excluded_occasion_nodes": null,
+        "occasion_order": {
+          "exact": [
+            "montagna",
+            "sci"
+          ],
+          "general": [
+            "attivita all'aperto"
+          ],
+          "related": [
+            "campeggio",
+            "trekking"
+          ],
+          "conditions": [
+            "freddo"
+          ]
+        },
+        "product_type": null,
+        "sottocategoria": null,
+        "generic_request": true
+      },
+      "top": [
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": false
+        },
+        {
+          "sku": "ean:5711453533056",
+          "title": "Cappello Beanie",
+          "expected": false
+        },
+        {
+          "sku": "ean:0199727040830",
+          "title": "Stivali Birch Hiker",
+          "expected": true
+        },
+        {
+          "sku": "ean:0199727041417",
+          "title": "Ciabatta Tasman Guard Gtx",
+          "expected": false
+        },
+        {
+          "sku": "ean:0197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": false
+        },
+        {
+          "sku": "ean:4573693013184",
+          "title": "Gilet Crewneck Button",
+          "expected": false
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079229",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}

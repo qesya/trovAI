@@ -1,0 +1,1196 @@
+[
+ {
+  "term": "abiti",
+  "sottocategoria": "abiti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "abito",
+  "sottocategoria": "abiti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "air jordan",
+  "sottocategoria": "sneakers",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "anello",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "anfibi",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "backpack",
+  "sottocategoria": "zaini",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "bag",
+  "sottocategoria": "borse",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "bagaglio a mano",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "ballerina",
+  "sottocategoria": "ballerine",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "ballerine",
+  "sottocategoria": "ballerine",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "ballet",
+  "sottocategoria": "ballerine",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "ballet flat",
+  "sottocategoria": "ballerine",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "ballet flats",
+  "sottocategoria": "ballerine",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "beanie",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "belt",
+  "sottocategoria": "cinture",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "berretti",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "berretto",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "bikini",
+  "sottocategoria": "costumi",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "blazer",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "blusa",
+  "sottocategoria": "camicie",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "boat shoe",
+  "sottocategoria": "scarpe da barca",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "boat shoes",
+  "sottocategoria": "scarpe da barca",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "bomber",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "boot",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "boots",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "borsa",
+  "sottocategoria": "borse",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "borse",
+  "sottocategoria": "borse",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "bra",
+  "sottocategoria": "intimo",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "bracciale",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "brief",
+  "sottocategoria": "intimo",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "calzatura",
+  "sottocategoria": null,
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "calzature",
+  "sottocategoria": null,
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "calze",
+  "sottocategoria": "calze",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "camicia",
+  "sottocategoria": "camicie",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "camicie",
+  "sottocategoria": "camicie",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "canotta",
+  "sottocategoria": "top",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "cap",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cappelli",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cappellini",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cappellino",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cappello",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cappotti",
+  "sottocategoria": "cappotti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "cappotto",
+  "sottocategoria": "cappotti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "cardigan",
+  "sottocategoria": "cardigan",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "carry on",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "chino",
+  "sottocategoria": "pantaloni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "chukka",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "ciabatta",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "ciabatte",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "cintura",
+  "sottocategoria": "cinture",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cinture",
+  "sottocategoria": "cinture",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "clog",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "clogs",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "coat",
+  "sottocategoria": "cappotti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "collana",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "costume",
+  "sottocategoria": "costumi",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "costumi",
+  "sottocategoria": "costumi",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "crop top",
+  "sottocategoria": "top",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "cuffia",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "cuffie",
+  "sottocategoria": "cappelli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "deck shoes",
+  "sottocategoria": "scarpe da barca",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "dolcevita",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": [
+   "collo alto"
+  ]
+ },
+ {
+  "term": "dress",
+  "sottocategoria": "abiti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "eyewear",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "felpa",
+  "sottocategoria": "felpe",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "felpe",
+  "sottocategoria": "felpe",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "galosce",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": [
+   "impermeabile"
+  ]
+ },
+ {
+  "term": "giacca",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giacche",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giaccone",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giacconi",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "gilet",
+  "sottocategoria": "gilet",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "gioielli",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "gioiello",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "giubbetti",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giubbetto",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giubbini",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giubbino",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giubbotti",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "giubbotto",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "glasses",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "gonna",
+  "sottocategoria": "gonne",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "gonne",
+  "sottocategoria": "gonne",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "hiker",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "hoodie",
+  "sottocategoria": "felpe",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "infradito",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "intimo",
+  "sottocategoria": "intimo",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "jacket",
+  "sottocategoria": "giacche",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "jeans",
+  "sottocategoria": "jeans",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "jewellery",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "jewelry",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "jogger",
+  "sottocategoria": "pantaloni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "jordan",
+  "sottocategoria": "sneakers",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "jumpsuit",
+  "sottocategoria": "tute",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "knit",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "knitwear",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "legging",
+  "sottocategoria": "leggings",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "leggings",
+  "sottocategoria": "leggings",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "lingerie",
+  "sottocategoria": "intimo",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "loafer",
+  "sottocategoria": "mocassini",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "loafers",
+  "sottocategoria": "mocassini",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "luggage",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "lupetti",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": [
+   "collo alto"
+  ]
+ },
+ {
+  "term": "lupetto",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": [
+   "collo alto"
+  ]
+ },
+ {
+  "term": "maglietta",
+  "sottocategoria": "magliette",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "magliette",
+  "sottocategoria": "magliette",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "maglione",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "maglioni",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "moc",
+  "sottocategoria": "mocassini",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "mocassini",
+  "sottocategoria": "mocassini",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "mocassino",
+  "sottocategoria": "mocassini",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "moccasin",
+  "sottocategoria": "mocassini",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "mule",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "mules",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "occhiale",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "occhiale da sole",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "occhiali",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "occhiali da sole",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "orecchini",
+  "sottocategoria": "gioielli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "pantaloncini",
+  "sottocategoria": "pantaloncini",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "pantalone",
+  "sottocategoria": "pantaloni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "pantaloni",
+  "sottocategoria": "pantaloni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "pantofola",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "pantofole",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "parka",
+  "sottocategoria": "cappotti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "pigiama",
+  "sottocategoria": "pigiami",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "pigiami",
+  "sottocategoria": "pigiami",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "piumini",
+  "sottocategoria": null,
+  "product_type": "abbigliamento",
+  "features": [
+   "imbottito"
+  ]
+ },
+ {
+  "term": "piumino",
+  "sottocategoria": null,
+  "product_type": "abbigliamento",
+  "features": [
+   "imbottito"
+  ]
+ },
+ {
+  "term": "piumotti",
+  "sottocategoria": null,
+  "product_type": "abbigliamento",
+  "features": [
+   "imbottito"
+  ]
+ },
+ {
+  "term": "piumotto",
+  "sottocategoria": null,
+  "product_type": "abbigliamento",
+  "features": [
+   "imbottito"
+  ]
+ },
+ {
+  "term": "polacchine",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "polo",
+  "sottocategoria": "polo",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "portafogli",
+  "sottocategoria": "portafogli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "portafoglio",
+  "sottocategoria": "portafogli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "puffer",
+  "sottocategoria": null,
+  "product_type": "abbigliamento",
+  "features": [
+   "imbottito"
+  ]
+ },
+ {
+  "term": "pullover",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "pyjama",
+  "sottocategoria": "pigiami",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "rain boots",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": [
+   "impermeabile"
+  ]
+ },
+ {
+  "term": "sabot",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "sandali",
+  "sottocategoria": "sandali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "sandalo",
+  "sottocategoria": "sandali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "sandals",
+  "sottocategoria": "sandali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "scarpa",
+  "sottocategoria": null,
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "scarpa da barca",
+  "sottocategoria": "scarpe da barca",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "scarpa da ginnastica",
+  "sottocategoria": "sneakers",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "scarpe",
+  "sottocategoria": null,
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "scarpe da barca",
+  "sottocategoria": "scarpe da barca",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "scarpe da ginnastica",
+  "sottocategoria": "sneakers",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "shirt",
+  "sottocategoria": "camicie",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "shorts",
+  "sottocategoria": "pantaloncini",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "skirt",
+  "sottocategoria": "gonne",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "slide",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "slides",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "slip",
+  "sottocategoria": "intimo",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "slipper",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "slippers",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "smanicato",
+  "sottocategoria": "gilet",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "sneaker",
+  "sottocategoria": "sneakers",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "sneakers",
+  "sottocategoria": "sneakers",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "socks",
+  "sottocategoria": "calze",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "stivale",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "stivale di gomma",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": [
+   "impermeabile"
+  ]
+ },
+ {
+  "term": "stivaletti",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "stivaletto",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "stivali",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "stivali da pioggia",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": [
+   "impermeabile"
+  ]
+ },
+ {
+  "term": "stivali di gomma",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": [
+   "impermeabile"
+  ]
+ },
+ {
+  "term": "stivali per la pioggia",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": [
+   "impermeabile"
+  ]
+ },
+ {
+  "term": "suitcase",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "sunglasses",
+  "sottocategoria": "occhiali",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "sweater",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "sweatshirt",
+  "sottocategoria": "felpe",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "swimwear",
+  "sottocategoria": "costumi",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "t shirt",
+  "sottocategoria": "magliette",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "tank top",
+  "sottocategoria": "top",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "tee",
+  "sottocategoria": "magliette",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "top",
+  "sottocategoria": "top",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "tracksuit",
+  "sottocategoria": "tute",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "trekker",
+  "sottocategoria": "stivali",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "trolley",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "trousers",
+  "sottocategoria": "pantaloni",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "turtleneck",
+  "sottocategoria": "maglioni",
+  "product_type": "abbigliamento",
+  "features": [
+   "collo alto"
+  ]
+ },
+ {
+  "term": "tuta",
+  "sottocategoria": "tute",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "tute",
+  "sottocategoria": "tute",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "valigia",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "valigie",
+  "sottocategoria": "valigie",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "vest",
+  "sottocategoria": "gilet",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "vestito",
+  "sottocategoria": "abiti",
+  "product_type": "abbigliamento",
+  "features": []
+ },
+ {
+  "term": "wallet",
+  "sottocategoria": "portafogli",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "zaini",
+  "sottocategoria": "zaini",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "zaino",
+  "sottocategoria": "zaini",
+  "product_type": "accessori",
+  "features": []
+ },
+ {
+  "term": "zoccoli",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ },
+ {
+  "term": "zoccolo",
+  "sottocategoria": "ciabatte",
+  "product_type": "scarpe",
+  "features": []
+ }
+]

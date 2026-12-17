@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-26T00:12:07.999Z",
+  "schema": "trovai_eval",
+  "gemini": true,
+  "vectors": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-26T00-09-16.json",
+  "summary": {
+    "descrittive": {
+      "domande": 1,
+      "precisione_primi_5": 0,
+      "atteso_nei_primi_5": 0,
+      "posizione_media_primo_atteso": null,
+      "mrr": 0,
+      "nessun_risultato_per_errore": 1,
+      "impossibili_corrette": null,
+      "senza_gemini": 1,
+      "con_vettori": 0,
+      "rimandate": 1,
+      "sbagliate": 0,
+      "instabili": null
+    },
+    "totale": {
+      "domande": 1,
+      "precisione_primi_5": 0,
+      "atteso_nei_primi_5": 0,
+      "posizione_media_primo_atteso": null,
+      "mrr": 0,
+      "nessun_risultato_per_errore": 1,
+      "impossibili_corrette": null,
+      "senza_gemini": 1,
+      "con_vettori": 0,
+      "rimandate": 1,
+      "sbagliate": 0,
+      "instabili": null
+    }
+  },
+  "rows": [
+    {
+      "id": "O07",
+      "type": "descrittive",
+      "question": "qualcosa da mettere a teatro",
+      "expected": [
+        "ean:8059005762514",
+        "ean:8800341381323",
+        "ean:8503419653260"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 6739,
+      "unstable": null,
+      "results": 0,
+      "saysNone": true,
+      "precision": 0,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": "elegante, smart casual",
+        "formality_from_occasion": true,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": "teatro",
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": "alta",
+        "occasion_order": {
+          "exact": [
+            "teatro"
+          ],
+          "general": [
+            "serata elegante",
+            "elegante"
+          ],
+          "related": [
+            "capodanno",
+            "cena romantica",
+            "cocktail",
+            "gala"
+          ],
+          "conditions": [],
+          "climate_formality": [
+            "elegante",
+            "smart casual"
+          ],
+          "climate_excluded_nodes": [
+            "casa"
+          ],
+          "labels": {
+            "exact": "per il teatro o l'opera",
+            "general": "per una serata elegante",
+            "related": "per Capodanno e le feste"
+          }
+        }
+      },
+      "top": []
+    }
+  ]
+}

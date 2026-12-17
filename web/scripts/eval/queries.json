@@ -1,0 +1,970 @@
+{
+  "schema": "trovai_eval",
+  "description": "Domande di prova sul catalogo di valutazione (schema trovai_eval). Gli attesi sono SKU (ean:...) scelti a mano dai prodotti reali; per le impossibili la risposta giusta e' nessun risultato.",
+  "queries": [
+    {
+      "id": "E01",
+      "type": "esatte",
+      "question": "Levi's 578",
+      "expected": [
+        "ean:5401157991824"
+      ]
+    },
+    {
+      "id": "E02",
+      "type": "esatte",
+      "question": "Jeans 578 Baggy",
+      "expected": [
+        "ean:5401157991824"
+      ]
+    },
+    {
+      "id": "E03",
+      "type": "esatte",
+      "question": "abito monopetto Mood",
+      "expected": [
+        "ean:8057766963195"
+      ]
+    },
+    {
+      "id": "E04",
+      "type": "esatte",
+      "question": "Birkenstock Boston",
+      "expected": [
+        "ean:4067707977185"
+      ]
+    },
+    {
+      "id": "E05",
+      "type": "esatte",
+      "question": "Converse Chuck 70",
+      "expected": [
+        "ean:0194436193273"
+      ]
+    },
+    {
+      "id": "E06",
+      "type": "esatte",
+      "question": "Clarks Desert Boot",
+      "expected": [
+        "ean:5059304039198"
+      ]
+    },
+    {
+      "id": "E07",
+      "type": "esatte",
+      "question": "Timberland Authentic",
+      "expected": [
+        "ean:0000906654574",
+        "ean:0889589132292",
+        "ean:0000906654550"
+      ],
+      "note": "tre scarpe da barca Authentic"
+    },
+    {
+      "id": "E08",
+      "type": "esatte",
+      "question": "Nuptse Retro 1996",
+      "expected": [
+        "ean:0197804097241"
+      ],
+      "note": "nel catalogo c'e' il gilet, non la giacca"
+    },
+    {
+      "id": "E09",
+      "type": "esatte",
+      "question": "UGG Tasman",
+      "expected": [
+        "ean:0199727041417"
+      ]
+    },
+    {
+      "id": "E10",
+      "type": "esatte",
+      "question": "Sebago Classic Dan",
+      "expected": [
+        "ean:8002390308515"
+      ]
+    },
+    {
+      "id": "E11",
+      "type": "esatte",
+      "question": "5401157991824",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "note": "EAN del Levi's 578"
+    },
+    {
+      "id": "E12",
+      "type": "esatte",
+      "question": "Puma Speedcat",
+      "expected": [
+        "ean:4067984767394"
+      ]
+    },
+    {
+      "id": "E13",
+      "type": "esatte",
+      "question": "Hunter Downpour",
+      "expected": [
+        "ean:5063447331439"
+      ]
+    },
+    {
+      "id": "A01",
+      "type": "attributi",
+      "question": "felpe grigie taglia S sotto 150 euro",
+      "expected": [
+        "ean:8051731162194"
+      ]
+    },
+    {
+      "id": "A02",
+      "type": "attributi",
+      "question": "felpe con cappuccio blu",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "note": "la felpa blu XL non e' piu' nel catalogo di prova"
+    },
+    {
+      "id": "A03",
+      "type": "attributi",
+      "question": "cosa avete di Timberland",
+      "expected": [
+        "ean:0000906654574",
+        "ean:0889589132292",
+        "ean:0196012887620",
+        "ean:0000906654550",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ]
+    },
+    {
+      "id": "A04",
+      "type": "attributi",
+      "question": "giacche nere taglia M",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291"
+      ],
+      "note": "la Rains Sarna ora e' in taglia L"
+    },
+    {
+      "id": "A05",
+      "type": "attributi",
+      "question": "cappotti blu sotto 300 euro",
+      "expected": [
+        "ean:5715728105269"
+      ]
+    },
+    {
+      "id": "A06",
+      "type": "attributi",
+      "question": "jeans neri",
+      "expected": [
+        "ean:5400892246060",
+        "ean:5715831914291"
+      ]
+    },
+    {
+      "id": "A07",
+      "type": "attributi",
+      "question": "zaini neri sotto 200 €",
+      "expected": [
+        "ean:5715793017122",
+        "ean:0195029072746"
+      ]
+    },
+    {
+      "id": "A08",
+      "type": "attributi",
+      "question": "scarpe da barca da donna",
+      "expected": [
+        "ean:0889589132292",
+        "ean:0196012887620",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ]
+    },
+    {
+      "id": "A09",
+      "type": "attributi",
+      "question": "maglioni neri in lana",
+      "expected": [
+        "ean:8503419653604",
+        "ean:8050503870015"
+      ]
+    },
+    {
+      "id": "A10",
+      "type": "attributi",
+      "question": "ciabatte marroni numero 43",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "note": "le Superga Mule ora sono in taglia 40"
+    },
+    {
+      "id": "A11",
+      "type": "attributi",
+      "question": "occhiali da sole gialli",
+      "expected": [
+        "ean:5713658005093"
+      ]
+    },
+    {
+      "id": "A12",
+      "type": "attributi",
+      "question": "cintura nera in pelle",
+      "expected": [
+        "ean:0197812176983"
+      ]
+    },
+    {
+      "id": "A13",
+      "type": "attributi",
+      "question": "mocassini marroni taglia 41",
+      "expected": [
+        "ean:0199727044180"
+      ]
+    },
+    {
+      "id": "A14",
+      "type": "attributi",
+      "question": "polo blu",
+      "expected": [
+        "ean:5715604676661"
+      ]
+    },
+    {
+      "id": "D01",
+      "type": "descrittive",
+      "question": "piumino",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079229",
+        "ean:0197804097241",
+        "ean:5711453563022"
+      ],
+      "note": "giacche imbottite e gilet Nuptse"
+    },
+    {
+      "id": "D02",
+      "type": "descrittive",
+      "question": "pantofole",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "note": "Boston con shearling. Gli Hut Moc non sono attesi: il negozio li vende come scarpe da esterno (mocassini), non come pantofole"
+    },
+    {
+      "id": "D03",
+      "type": "descrittive",
+      "question": "dolcevita",
+      "expected": [
+        "ean:5711453538280"
+      ],
+      "note": "maglione turtleneck"
+    },
+    {
+      "id": "D04",
+      "type": "descrittive",
+      "question": "qualcosa di elegante per un matrimonio",
+      "expected": [
+        "ean:8057766963195",
+        "ean:5715728105269",
+        "ean:5715950054168",
+        "ean:3616856309173",
+        "ean:8059005762514"
+      ],
+      "note": "abito, cappotti e pantaloni sartoriali, derby"
+    },
+    {
+      "id": "D05",
+      "type": "descrittive",
+      "question": "outfit da montagna",
+      "expected": [
+        "ean:0195022002719",
+        "ean:0199727040830",
+        "ean:0197804097241",
+        "ean:5400892247746",
+        "ean:5715793079229",
+        "ean:8056891346330",
+        "ean:8503419653291"
+      ],
+      "note": "scarpe da trail/hiker e capi imbottiti"
+    },
+    {
+      "id": "D06",
+      "type": "descrittive",
+      "question": "giacca calda ma leggera",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079229",
+        "ean:5711453563022"
+      ],
+      "note": "piumini"
+    },
+    {
+      "id": "D07",
+      "type": "descrittive",
+      "question": "scarpe per la pioggia",
+      "expected": [
+        "ean:5063447331439",
+        "ean:7333250704286",
+        "ean:5063421501612",
+        "ean:0195022002719"
+      ],
+      "note": "stivali di gomma e Gore-Tex"
+    },
+    {
+      "id": "D08",
+      "type": "descrittive",
+      "question": "stivali di gomma",
+      "expected": [
+        "ean:5063447331439",
+        "ean:7333250704286"
+      ]
+    },
+    {
+      "id": "D09",
+      "type": "descrittive",
+      "question": "felpa col cappuccio",
+      "expected": [
+        "ean:8056126587880",
+        "ean:8056662547904",
+        "ean:8051731162194"
+      ]
+    },
+    {
+      "id": "D10",
+      "type": "descrittive",
+      "question": "borsa da palestra",
+      "expected": [
+        "ean:0197642126110",
+        "ean:0197642126059",
+        "ean:5711747560492"
+      ],
+      "note": "borse duffel"
+    },
+    {
+      "id": "D11",
+      "type": "descrittive",
+      "question": "berretto di lana",
+      "expected": [
+        "ean:5715824718974"
+      ],
+      "note": "solo il berretto che il negozio dichiara in lana: 'di lana' e' un filtro materiale (gli altri beanie non indicano il materiale)"
+    },
+    {
+      "id": "D12",
+      "type": "descrittive",
+      "question": "sneakers impermeabili",
+      "expected": [
+        "ean:0195022002719"
+      ],
+      "note": "sneakers Gore-Tex. Il Wallabee GTX non e' atteso: e' una scarpa bassa in pelle, non una sneaker"
+    },
+    {
+      "id": "D13",
+      "type": "descrittive",
+      "question": "trolley da cabina",
+      "expected": [
+        "ean:0195029076119",
+        "ean:0195029076089"
+      ]
+    },
+    {
+      "id": "D14",
+      "type": "descrittive",
+      "question": "cappotto di lana",
+      "expected": [
+        "ean:8503419653260",
+        "ean:8800341381323",
+        "ean:8059005762514",
+        "ean:5715728105269"
+      ]
+    },
+    {
+      "id": "D15",
+      "type": "descrittive",
+      "question": "giubbotto imbottito nero con cappuccio",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8056891346330",
+        "ean:5715793079229"
+      ]
+    },
+    {
+      "id": "I01",
+      "type": "impossibili",
+      "question": "costume da bagno",
+      "expected": []
+    },
+    {
+      "id": "I02",
+      "type": "impossibili",
+      "question": "Air Jordan 1 Low",
+      "expected": [],
+      "note": "nessun prodotto Nike nel catalogo"
+    },
+    {
+      "id": "I03",
+      "type": "impossibili",
+      "question": "Saucony Kinvara 1",
+      "expected": [],
+      "note": "nel feed ma non nel catalogo di valutazione"
+    },
+    {
+      "id": "I04",
+      "type": "attributi",
+      "question": "giacca imbottita marrone con cappuccio",
+      "expected": [
+        "ean:5711453563022"
+      ],
+      "note": "prima era impossibile: ora nel catalogo di prova c'e' la Samsoe Puffer Sapax marrone con cappuccio"
+    },
+    {
+      "id": "I05",
+      "type": "impossibili",
+      "question": "abito da sposa",
+      "expected": []
+    },
+    {
+      "id": "I06",
+      "type": "impossibili",
+      "question": "orologio da polso",
+      "expected": []
+    },
+    {
+      "id": "I07",
+      "type": "impossibili",
+      "question": "scarpe da calcio con tacchetti",
+      "expected": []
+    },
+    {
+      "id": "I08",
+      "type": "impossibili",
+      "question": "felpa rosa",
+      "expected": [],
+      "note": "nessuna felpa rosa"
+    },
+    {
+      "id": "I09",
+      "type": "impossibili",
+      "question": "reggiseno sportivo",
+      "expected": []
+    },
+    {
+      "id": "C01",
+      "type": "colori",
+      "question": "ballerine nere",
+      "expected": [
+        "ean:4067984767394",
+        "ean:8445913302612"
+      ],
+      "note": "Speedcat bianca e nera alla pari: entrambi principali"
+    },
+    {
+      "id": "C02",
+      "type": "colori",
+      "question": "ballerine bianche",
+      "expected": [
+        "ean:4067984767394"
+      ],
+      "note": "le beige non escono: i colori simili non contano"
+    },
+    {
+      "id": "C03",
+      "type": "colori",
+      "question": "ballerine bianche o nere",
+      "expected": [
+        "ean:4067984767394",
+        "ean:8445913302612"
+      ],
+      "note": "con la o basta uno, ma principale; le beige non escono"
+    },
+    {
+      "id": "C04",
+      "type": "colori",
+      "question": "ballerine bianche e nere",
+      "expected": [
+        "ean:4067984767394"
+      ],
+      "note": "tutti e due presenti"
+    },
+    {
+      "id": "C05",
+      "type": "colori",
+      "question": "magliette nere",
+      "expected": [
+        "ean:5400892232360",
+        "ean:8056662511073",
+        "ean:8058758237546"
+      ],
+      "note": "la T-Boxt ha il nero solo secondario: non esce"
+    },
+    {
+      "id": "C06",
+      "type": "colori",
+      "question": "magliette con dettagli neri",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "note": "colore secondario"
+    },
+    {
+      "id": "C07",
+      "type": "colori",
+      "question": "magliette beige e nere",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "note": "beige principale, nero secondario"
+    },
+    {
+      "id": "C08",
+      "type": "colori",
+      "question": "magliette prevalentemente nere",
+      "expected": [
+        "ean:5400892232360",
+        "ean:8056662511073",
+        "ean:8058758237546"
+      ],
+      "note": "principale esplicito"
+    },
+    {
+      "id": "C09",
+      "type": "colori",
+      "question": "magliette prevalentemente beige",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "note": "principale esplicito"
+    },
+    {
+      "id": "C10",
+      "type": "colori",
+      "question": "magliette non nere",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "note": "esclusione: conta il colore principale"
+    },
+    {
+      "id": "C11",
+      "type": "colori",
+      "question": "felpe nere",
+      "expected": [
+        "ean:8051209631870"
+      ],
+      "note": "la Jacquard e' blu con il nero secondario (foto controllata il 05/12): non esce"
+    },
+    {
+      "id": "C12",
+      "type": "colori",
+      "question": "felpe grigie",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8056126587880"
+      ],
+      "note": "la Jacquard ha il grigio solo secondario"
+    },
+    {
+      "id": "C13",
+      "type": "colori",
+      "question": "felpe bianche o grigie",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8056126587880"
+      ],
+      "note": "con la o il colore deve essere principale: la Jacquard (bianco e grigio secondari) non esce"
+    },
+    {
+      "id": "C14",
+      "type": "colori",
+      "question": "felpe blu e nere",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "note": "blu principale, nero secondario (foto controllata il 05/12)"
+    },
+    {
+      "id": "C15",
+      "type": "impossibili",
+      "question": "felpe nere e bianche",
+      "expected": [],
+      "note": "nessuna felpa nera e bianca: la Jacquard e' blu, nero e bianco solo secondari"
+    },
+    {
+      "id": "C16",
+      "type": "colori",
+      "question": "felpa con nero e bianco come colori secondari",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "note": "secondari espliciti (Jacquard blu: nero e bianco secondari)"
+    },
+    {
+      "id": "C17",
+      "type": "colori",
+      "question": "felpe grigio chiaro",
+      "expected": [
+        "ean:8056126587880"
+      ],
+      "note": "la Dual e' grigio scuro"
+    },
+    {
+      "id": "C18",
+      "type": "colori",
+      "question": "felpe non nere",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8056126587880",
+        "ean:8056662547904"
+      ],
+      "note": "la Jacquard ha il nero solo secondario: esce"
+    },
+    {
+      "id": "C19",
+      "type": "colori",
+      "question": "felpa con cappuccio nera",
+      "expected": [
+        "ean:8051209631870"
+      ],
+      "note": "felpa nera con cappuccio (la Jacquard e' blu)"
+    },
+    {
+      "id": "C20",
+      "type": "colori",
+      "question": "felpa con il cappuccio nero",
+      "expected": [
+        "ean:8051209631870",
+        "ean:8051731162194",
+        "ean:8056126587880",
+        "ean:8056662547904"
+      ],
+      "note": "colore di una parte: nessun filtro sul colore"
+    },
+    {
+      "id": "C21",
+      "type": "colori",
+      "question": "ciabatte marroni",
+      "expected": [
+        "ean:4067707977185",
+        "ean:8059005578474"
+      ]
+    },
+    {
+      "id": "C22",
+      "type": "colori",
+      "question": "ciabatte bianche",
+      "expected": [
+        "ean:0198445506147"
+      ],
+      "note": "la Boston ha il bianco solo secondario"
+    },
+    {
+      "id": "C23",
+      "type": "colori",
+      "question": "ciabatte con colore secondario bianco",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "note": "secondario esplicito"
+    },
+    {
+      "id": "C24",
+      "type": "colori",
+      "question": "occhiali da sole marroni",
+      "expected": [
+        "ean:5713658005123",
+        "ean:5713658006588",
+        "ean:5713658007394"
+      ]
+    },
+    {
+      "id": "C25",
+      "type": "colori",
+      "question": "occhiali da sole gialli",
+      "expected": [
+        "ean:5713658005093"
+      ]
+    },
+    {
+      "id": "C26",
+      "type": "colori",
+      "question": "occhiali da sole marroni con dettagli rosa",
+      "expected": [
+        "ean:5713658006588"
+      ],
+      "note": "principale piu' secondario"
+    },
+    {
+      "id": "C27",
+      "type": "colori",
+      "question": "scarpe da barca rosse",
+      "expected": [
+        "ean:0196012887620"
+      ],
+      "note": "il negozio dice rosso"
+    },
+    {
+      "id": "C28",
+      "type": "colori",
+      "question": "scarpe da barca marroni",
+      "expected": [
+        "ean:0000906654574",
+        "ean:0889589132292",
+        "ean:0196012887620",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ],
+      "last": [
+        "ean:0196012887620"
+      ],
+      "note": "Stone Street: negozio rosso, foto marrone (colori vicini): marrone contestato, in fondo"
+    },
+    {
+      "id": "C29",
+      "type": "colori",
+      "question": "mocassini marroni",
+      "expected": [
+        "ean:0195021598497",
+        "ean:0199727044180",
+        "ean:8002390308515"
+      ]
+    },
+    {
+      "id": "C30",
+      "type": "colori",
+      "question": "stivali marroni",
+      "expected": [
+        "ean:5059304039198"
+      ],
+      "note": "il Birch beige non esce: i colori simili non contano"
+    },
+    {
+      "id": "C31",
+      "type": "colori",
+      "question": "stivali beige",
+      "expected": [
+        "ean:0199727040830"
+      ],
+      "note": "il Desert marrone ha il beige solo secondario: non esce"
+    },
+    {
+      "id": "C32",
+      "type": "colori",
+      "question": "maglioni marroni",
+      "expected": [
+        "ean:5711453538280"
+      ],
+      "note": "negozio grigio, foto marrone confermata due volte: vince la foto"
+    },
+    {
+      "id": "C33",
+      "type": "colori",
+      "question": "camicie verdi",
+      "expected": [
+        "ean:8503419653567"
+      ],
+      "note": "Gun Club beige e verde alla pari"
+    },
+    {
+      "id": "C34",
+      "type": "colori",
+      "question": "valigie rosa",
+      "expected": [
+        "ean:0195029076119"
+      ]
+    },
+    {
+      "id": "C35",
+      "type": "colori",
+      "question": "valigia rosa e nera",
+      "expected": [
+        "ean:0195029076119"
+      ],
+      "note": "rosa principale, nero secondario"
+    },
+    {
+      "id": "C36",
+      "type": "colori",
+      "question": "gilet scuri",
+      "expected": [
+        "ean:0197804097241",
+        "ean:4573693013184"
+      ],
+      "note": "solo i neri: il verde e' di tonalita' media e dal 30/11 la tonalita' chiesta e' un filtro (lo propone il pulsante Si')"
+    },
+    {
+      "id": "C37",
+      "type": "impossibili",
+      "question": "gilet chiari",
+      "expected": [],
+      "note": "nessun gilet chiaro dalla foto: dal 30/11 la tonalita' e' un filtro; il pulsante Si' propone quelli di tonalita' media"
+    },
+    {
+      "id": "C38",
+      "type": "colori",
+      "question": "gilet di tonalita' media",
+      "expected": [
+        "ean:4573693013610",
+        "ean:5401235294205"
+      ],
+      "note": "sfumatura media dalla foto"
+    },
+    {
+      "id": "C39",
+      "type": "colori",
+      "question": "polo blu scuro",
+      "expected": [
+        "ean:5715604676661"
+      ]
+    },
+    {
+      "id": "I10",
+      "type": "impossibili",
+      "question": "magliette per niente nere",
+      "expected": [],
+      "note": "esclusione categorica: tutte hanno il nero, anche solo secondario"
+    },
+    {
+      "id": "I11",
+      "type": "impossibili",
+      "question": "felpe bianche e grigie",
+      "expected": [],
+      "note": "la Jacquard li ha entrambi solo secondari: con la e non esce"
+    },
+    {
+      "id": "I12",
+      "type": "impossibili",
+      "question": "occhiali da sole neri",
+      "expected": [],
+      "note": "il nero c'e' solo come secondario"
+    },
+    {
+      "id": "I13",
+      "type": "impossibili",
+      "question": "mocassini arancioni",
+      "expected": [],
+      "note": "l'arancione c'e' solo come secondario"
+    },
+    {
+      "id": "I14",
+      "type": "impossibili",
+      "question": "maglioni grigi",
+      "expected": [],
+      "note": "il grigio del negozio e' stato corretto dalla foto (marrone)"
+    },
+    {
+      "id": "I15",
+      "type": "impossibili",
+      "question": "polo blu chiaro",
+      "expected": [],
+      "note": "l'unica polo blu e' blu scuro"
+    },
+    {
+      "id": "O01",
+      "type": "descrittive",
+      "question": "cosa mettere per una cena di lavoro",
+      "expected": [
+        "ean:8503419653963",
+        "ean:5715604676661",
+        "ean:5400892244066",
+        "ean:8057766963195",
+        "ean:5715728105269",
+        "ean:8059005762514"
+      ],
+      "note": "occasione sociale: prima cena di lavoro, poi lavoro formale ed elegante"
+    },
+    {
+      "id": "O02",
+      "type": "descrittive",
+      "question": "scarpe per fare trekking",
+      "expected": [
+        "ean:0195022002719"
+      ],
+      "note": "nodo tecnico: solo la Guide TR GTX ha trekking"
+    },
+    {
+      "id": "O03",
+      "type": "descrittive",
+      "question": "zaino per andare a scuola",
+      "expected": [
+        "ean:0195029072746",
+        "ean:5715793017122"
+      ],
+      "note": "occasione scuola"
+    },
+    {
+      "id": "O04",
+      "type": "descrittive",
+      "question": "felpa streetwear per la scuola",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8051209631870"
+      ],
+      "note": "estetica che ordina + occasione"
+    },
+    {
+      "id": "O05",
+      "type": "impossibili",
+      "question": "zaino per sciare",
+      "expected": [],
+      "note": "nodo tecnico senza zaini adatti: mai uno zaino qualsiasi"
+    },
+    {
+      "id": "O06",
+      "type": "descrittive",
+      "question": "zaino per la neve",
+      "expected": [
+        "ean:5715793017122",
+        "ean:0195029072746"
+      ],
+      "note": "la neve non vale per gli zaini: nessun filtro, si mostrano gli zaini"
+    },
+    {
+      "id": "O07",
+      "type": "descrittive",
+      "question": "qualcosa da mettere a teatro",
+      "expected": [
+        "ean:8059005762514",
+        "ean:8800341381323",
+        "ean:8503419653260",
+        "ean:5715728105269",
+        "ean:8057766963195",
+        "ean:8055058333497",
+        "ean:8056662554438",
+        "ean:5715950054168",
+        "ean:8445913302612",
+        "ean:8002390308515",
+        "ean:8503419653949"
+      ],
+      "note": "occasione teatro: tutto cio' che e' elegante, anche scarpe e accessori (non solo vestiti)"
+    },
+    {
+      "id": "O08",
+      "type": "descrittive",
+      "question": "felpe non streetwear",
+      "expected": [
+        "ean:8056126587880"
+      ],
+      "note": "estetica negata esclude"
+    },
+    {
+      "id": "O09",
+      "type": "descrittive",
+      "question": "scarpe eleganti",
+      "expected": [
+        "ean:8002390308515",
+        "ean:8445913302612"
+      ],
+      "note": "formalita' elegante filtra"
+    }
+  ]
+}

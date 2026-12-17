@@ -1,0 +1,5271 @@
+{
+  "date": "2026-11-12T23:25:04.085Z",
+  "schema": "trovai_eval",
+  "gemini": false,
+  "vectors": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-12T22-29-33_senza-gemini.json",
+  "summary": {
+    "esatte": {
+      "domande": 13,
+      "precisione_primi_5": 1,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 13,
+      "con_vettori": 0,
+      "rimandate": 0,
+      "sbagliate": 0
+    },
+    "attributi": {
+      "domande": 15,
+      "precisione_primi_5": 0.9333333333333333,
+      "atteso_nei_primi_5": 0.9333333333333333,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 0.9333333333333333,
+      "nessun_risultato_per_errore": 1,
+      "impossibili_corrette": null,
+      "senza_gemini": 15,
+      "con_vettori": 0,
+      "rimandate": 1,
+      "sbagliate": 0
+    },
+    "descrittive": {
+      "domande": 15,
+      "precisione_primi_5": 0.7466666666666666,
+      "atteso_nei_primi_5": 0.8,
+      "posizione_media_primo_atteso": 1.0833333333333333,
+      "mrr": 0.7666666666666667,
+      "nessun_risultato_per_errore": 3,
+      "impossibili_corrette": null,
+      "senza_gemini": 15,
+      "con_vettori": 0,
+      "rimandate": 3,
+      "sbagliate": 0
+    },
+    "impossibili": {
+      "domande": 14,
+      "precisione_primi_5": null,
+      "atteso_nei_primi_5": null,
+      "posizione_media_primo_atteso": null,
+      "mrr": null,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": 1,
+      "senza_gemini": 14,
+      "con_vettori": 0,
+      "rimandate": 7,
+      "sbagliate": 0
+    },
+    "colori": {
+      "domande": 39,
+      "precisione_primi_5": 1,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 39,
+      "con_vettori": 0,
+      "rimandate": 0,
+      "sbagliate": 0,
+      "colori_esatte": 1,
+      "colori_mancanti": 0,
+      "colori_intrusi": 0,
+      "colori_ordine_sbagliato": 0
+    },
+    "totale": {
+      "domande": 96,
+      "precisione_primi_5": 0.9414634146341464,
+      "atteso_nei_primi_5": 0.9512195121951219,
+      "posizione_media_primo_atteso": 1.0128205128205128,
+      "mrr": 0.9451219512195121,
+      "nessun_risultato_per_errore": 4,
+      "impossibili_corrette": 1,
+      "senza_gemini": 96,
+      "con_vettori": 0,
+      "rimandate": 11,
+      "sbagliate": 0,
+      "colori_esatte": 1,
+      "colori_mancanti": 0,
+      "colori_intrusi": 0,
+      "colori_ordine_sbagliato": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "E01",
+      "type": "esatte",
+      "question": "Levi's 578",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 5615,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "levi 578",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715831233866",
+          "title": "Portafoglio Zip Levi",
+          "expected": false
+        },
+        {
+          "sku": "ean:5401235294205",
+          "title": "Gilet Sansome Tigers Eye",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "type": "esatte",
+      "question": "Jeans 578 Baggy",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1226,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "578 baggy",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "jeans",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "model": "578"
+      },
+      "top": [
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "type": "esatte",
+      "question": "abito monopetto Mood",
+      "expected": [
+        "ean:8057766963195"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 798,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "monopetto mood",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "abiti",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "type": "esatte",
+      "question": "Birkenstock Boston",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1025,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "birkenstock boston",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        },
+        {
+          "sku": "ean:4251389605270",
+          "title": "Care Essentials Discovery Kit",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "type": "esatte",
+      "question": "Converse Chuck 70",
+      "expected": [
+        "ean:194436193273"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1132,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "converse chuck",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "model": "chuck 70",
+        "sottocategoria": null,
+        "product_type": null
+      },
+      "top": [
+        {
+          "sku": "ean:194436193273",
+          "title": "Sneakers Chuck 70",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "type": "esatte",
+      "question": "Clarks Desert Boot",
+      "expected": [
+        "ean:5059304039198"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1329,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "clarks desert",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "stivali",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5059304039198",
+          "title": "Stivali Desert Boot",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "type": "esatte",
+      "question": "Timberland Authentic",
+      "expected": [
+        "ean:000906654574",
+        "ean:889589132292",
+        "ean:000906654550"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 819,
+      "results": 5,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 5 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "timberland authentic",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:889589132292",
+          "title": "Scarpe da barca Da Barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:000906654550",
+          "title": "Scarpa Boat Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:196012887620",
+          "title": "Scarpe da barca Da Barca Stone Street",
+          "expected": false
+        },
+        {
+          "sku": "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1",
+          "title": "Scarpe da barca Noreen",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "type": "esatte",
+      "question": "Nuptse Retro 1996",
+      "expected": [
+        "ean:197804097241"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 873,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "nuptse retro 1996",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "model": "retro 1996",
+        "sottocategoria": null,
+        "product_type": null
+      },
+      "top": [
+        {
+          "sku": "ean:197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "type": "esatte",
+      "question": "UGG Tasman",
+      "expected": [
+        "ean:199727041417"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1054,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "ugg tasman",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:199727041417",
+          "title": "Ciabatta Tasman Guard Gtx",
+          "expected": true
+        },
+        {
+          "sku": "ean:199727044180",
+          "title": "Mocassino W Zora",
+          "expected": false
+        },
+        {
+          "sku": "ean:199727040830",
+          "title": "Stivali Birch Hiker",
+          "expected": false
+        },
+        {
+          "sku": "ean:198605408021",
+          "title": "Ballerine Zora Flat",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "type": "esatte",
+      "question": "Sebago Classic Dan",
+      "expected": [
+        "ean:8002390308515"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 860,
+      "results": 11,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 11 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "sebago classic dan",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8002390308515",
+          "title": "Mocassini Classic Dan",
+          "expected": true
+        },
+        {
+          "sku": "ean:8059005762514",
+          "title": "Cappotto Beals",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059005762705",
+          "title": "Cappello Beanie Lowell",
+          "expected": false
+        },
+        {
+          "sku": "ean:8800341381323",
+          "title": "Cappotto Mac H-Line",
+          "expected": false
+        },
+        {
+          "sku": "ean:197812176983",
+          "title": "Cintura Classic",
+          "expected": false
+        },
+        {
+          "sku": "ean:198445506147",
+          "title": "Ciabatte Classic Clog Pokemon Poke Ball",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056761290800",
+          "title": "Scarpe Opal Lug",
+          "expected": false
+        },
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": false
+        },
+        {
+          "sku": "ean:8055058333497",
+          "title": "Camicia S-Kinny",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059494655007",
+          "title": "Cintura Hollis",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "type": "esatte",
+      "question": "5401157991824",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 479,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_code": "5401157991824",
+        "in_stock_only": true
+      },
+      "top": [
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "type": "esatte",
+      "question": "Puma Speedcat",
+      "expected": [
+        "ean:4067984767394"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 801,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "puma speedcat",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067984767394",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "type": "esatte",
+      "question": "Hunter Downpour",
+      "expected": [
+        "ean:5063447331439"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 918,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "hunter downpour",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5063447331439",
+          "title": "Stivali Downpour Short",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "type": "attributi",
+      "question": "felpe grigie taglia S sotto 150 euro",
+      "expected": [
+        "ean:8051731162194"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 494,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "grigio",
+        "color_logic": "AND",
+        "max_price": 150,
+        "size": "s",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "type": "attributi",
+      "question": "felpe con cappuccio blu",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 29,
+      "results": 0,
+      "saysNone": true,
+      "precision": 0,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": "con blu",
+        "in_stock_only": true,
+        "color": "blu",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": "cappuccio",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "A03",
+      "type": "attributi",
+      "question": "cosa avete di Timberland",
+      "expected": [
+        "ean:000906654574",
+        "ean:889589132292",
+        "ean:196012887620",
+        "ean:000906654550",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 2726,
+      "results": 5,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 5 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "timberland",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:889589132292",
+          "title": "Scarpe da barca Da Barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:196012887620",
+          "title": "Scarpe da barca Da Barca Stone Street",
+          "expected": true
+        },
+        {
+          "sku": "ean:000906654550",
+          "title": "Scarpa Boat Authentic",
+          "expected": true
+        },
+        {
+          "sku": "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1",
+          "title": "Scarpe da barca Noreen",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "type": "attributi",
+      "question": "giacche nere taglia M",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 426,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "size": "m",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "giacche",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "type": "attributi",
+      "question": "cappotti blu sotto 300 euro",
+      "expected": [
+        "ean:5715728105269"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 487,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "blu",
+        "color_logic": "AND",
+        "max_price": 300,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "cappotti",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5715728105269",
+          "title": "Cappotto Peacoat Archive",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "type": "attributi",
+      "question": "jeans neri",
+      "expected": [
+        "ean:5400892246060",
+        "ean:5715831914291"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 597,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "jeans",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5715831914291",
+          "title": "Jeans Loose Ben Kori",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892246060",
+          "title": "Jeans Cor Uniform",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "type": "attributi",
+      "question": "zaini neri sotto 200 €",
+      "expected": [
+        "ean:5715793017122",
+        "ean:195029072746"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 761,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "max_price": 200,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "zaini",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5715793017122",
+          "title": "Zaino Texel Cargo W3",
+          "expected": true
+        },
+        {
+          "sku": "ean:195029072746",
+          "title": "Zaino Boujee Bag 2",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "type": "attributi",
+      "question": "scarpe da barca da donna",
+      "expected": [
+        "ean:889589132292",
+        "ean:196012887620",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 583,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "gender": "donna",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "scarpe da barca",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:889589132292",
+          "title": "Scarpe da barca Da Barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:196012887620",
+          "title": "Scarpe da barca Da Barca Stone Street",
+          "expected": true
+        },
+        {
+          "sku": "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1",
+          "title": "Scarpe da barca Noreen",
+          "expected": true
+        },
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "type": "attributi",
+      "question": "maglioni neri in lana",
+      "expected": [
+        "ean:8503419653604",
+        "ean:8050503870015"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 508,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "material": "lana",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "maglioni",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8503419653604",
+          "title": "Maglione Hairy V-Neck Sweater",
+          "expected": true
+        },
+        {
+          "sku": "ean:8050503870015",
+          "title": "Maglione Crewneck",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "type": "attributi",
+      "question": "ciabatte marroni numero 43",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 510,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "size": "43",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ciabatte",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "type": "attributi",
+      "question": "occhiali da sole gialli",
+      "expected": [
+        "ean:5713658005093"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 519,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "giallo",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "occhiali",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5713658005093",
+          "title": "Occhiale da Sole Fame",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "type": "attributi",
+      "question": "cintura nera in pelle",
+      "expected": [
+        "ean:197812176983"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 479,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "material": "pelle",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "cinture",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:197812176983",
+          "title": "Cintura Classic",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "type": "attributi",
+      "question": "mocassini marroni taglia 41",
+      "expected": [
+        "ean:199727044180"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 453,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "size": "41",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "mocassini",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:199727044180",
+          "title": "Mocassino W Zora",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "type": "attributi",
+      "question": "polo blu",
+      "expected": [
+        "ean:5715604676661"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 496,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "blu",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "polo",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5715604676661",
+          "title": "Polo Knit Tray",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "type": "descrittive",
+      "question": "piumino",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079229",
+        "ean:197804097241"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 418,
+      "results": 8,
+      "saysNone": false,
+      "precision": 0.8,
+      "firstRank": 2,
+      "message": "Ho trovato 8 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": null,
+        "product_type": "abbigliamento",
+        "required_features": "imbottito",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4573693013184",
+          "title": "Gilet Crewneck Button",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079229",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        },
+        {
+          "sku": "ean:5711453563022",
+          "title": "Giacca Puffer Sapax",
+          "expected": false
+        },
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "type": "descrittive",
+      "question": "pantofole",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 392,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ciabatte",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        },
+        {
+          "sku": "ean:198445506147",
+          "title": "Ciabatte Classic Clog Pokemon Poke Ball",
+          "expected": false
+        },
+        {
+          "sku": "ean:199727041417",
+          "title": "Ciabatta Tasman Guard Gtx",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059005578474",
+          "title": "Ciabatte Mule",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "type": "descrittive",
+      "question": "dolcevita",
+      "expected": [
+        "ean:5711453538280"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 520,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "maglioni",
+        "product_type": "abbigliamento",
+        "required_features": "collo alto",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5711453538280",
+          "title": "Maglione Knit Sarick Turtleneck",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "type": "descrittive",
+      "question": "qualcosa di elegante per un matrimonio",
+      "expected": [
+        "ean:8057766963195",
+        "ean:5715728105269",
+        "ean:5715950054168",
+        "ean:3616856309173",
+        "ean:8059005762514"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1645,
+      "results": 57,
+      "saysNone": false,
+      "precision": 0.4,
+      "firstRank": 1,
+      "message": "Ho trovato 57 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": "elegante",
+        "excluded_styles": null,
+        "opposite_styles": "sportivo, streetwear, outdoor",
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": true
+        },
+        {
+          "sku": "ean:8445913302612",
+          "title": "Ballerine Bumi",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059005762514",
+          "title": "Cappotto Beals",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715303723840",
+          "title": "Cardigan Shane Blazer",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715303671653",
+          "title": "Cintura Dual",
+          "expected": false
+        },
+        {
+          "sku": "ean:5400892244066",
+          "title": "Pantaloni Pleated Gallery",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056126580447",
+          "title": "Polo con Bottoni",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715831233866",
+          "title": "Portafoglio Zip Levi",
+          "expected": false
+        },
+        {
+          "sku": "ean:8800341381323",
+          "title": "Cappotto Mac H-Line",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715950054168",
+          "title": "Pantaloni Brooks",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "type": "descrittive",
+      "question": "outfit da montagna",
+      "expected": [
+        "ean:195022002719",
+        "ean:199727040830",
+        "ean:197804097241",
+        "ean:5400892247746",
+        "ean:5715793079229",
+        "ean:8056891346330",
+        "ean:8503419653291"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 395,
+      "results": 0,
+      "saysNone": true,
+      "precision": 0,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": "outdoor",
+        "excluded_styles": null,
+        "opposite_styles": "elegante",
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "D06",
+      "type": "descrittive",
+      "question": "giacca calda ma leggera",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079229"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 519,
+      "results": 0,
+      "saysNone": true,
+      "precision": 0,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "giacche",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "D07",
+      "type": "descrittive",
+      "question": "scarpe per la pioggia",
+      "expected": [
+        "ean:5063447331439",
+        "ean:7333250704286",
+        "ean:5063421501612",
+        "ean:195022002719"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 519,
+      "results": 5,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 5 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": null,
+        "product_type": "scarpe",
+        "required_features": "impermeabile",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5063421501612",
+          "title": "Scarpa Wallabee GTX",
+          "expected": true
+        },
+        {
+          "sku": "ean:195022002719",
+          "title": "Sneakers Guide Tr Gtx",
+          "expected": true
+        },
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": true
+        },
+        {
+          "sku": "ean:199727041417",
+          "title": "Ciabatta Tasman Guard Gtx",
+          "expected": false
+        },
+        {
+          "sku": "ean:5063447331439",
+          "title": "Stivali Downpour Short",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "type": "descrittive",
+      "question": "stivali di gomma",
+      "expected": [
+        "ean:5063447331439",
+        "ean:7333250704286"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 402,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "material": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "stivali",
+        "product_type": "scarpe",
+        "required_features": "impermeabile",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": true
+        },
+        {
+          "sku": "ean:5063447331439",
+          "title": "Stivali Downpour Short",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "type": "descrittive",
+      "question": "felpa col cappuccio",
+      "expected": [
+        "ean:8056126587880",
+        "ean:8056662547904",
+        "ean:8051731162194"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 528,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": "cappuccio",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051209631870",
+          "title": "Felpa Crewneck S-Norm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "type": "descrittive",
+      "question": "borsa da palestra",
+      "expected": [
+        "ean:197642126110",
+        "ean:197642126059",
+        "ean:5711747560492"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 867,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "borse",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": "sportivo",
+        "excluded_styles": null,
+        "opposite_styles": "elegante",
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:197642126110",
+          "title": "Borsa Base Camp Duffel Extra Small",
+          "expected": true
+        },
+        {
+          "sku": "ean:5711747560492",
+          "title": "Borsa Texel Duffel Bag Small W3",
+          "expected": true
+        },
+        {
+          "sku": "ean:197642126059",
+          "title": "Borsa Base Camp Duffel Extra Small",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793032378",
+          "title": "Borsa Wash Bag Small",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "type": "descrittive",
+      "question": "berretto di lana",
+      "expected": [
+        "ean:5715824718974"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 548,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "material": "lana",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "cappelli",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5715824718974",
+          "title": "Cappello Beanie Mason Sailor",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "type": "descrittive",
+      "question": "sneakers impermeabili",
+      "expected": [
+        "ean:195022002719"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 510,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "sneakers",
+        "product_type": "scarpe",
+        "required_features": "impermeabile",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:195022002719",
+          "title": "Sneakers Guide Tr Gtx",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "type": "descrittive",
+      "question": "trolley da cabina",
+      "expected": [
+        "ean:195029076119",
+        "ean:195029076089"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 506,
+      "results": 0,
+      "saysNone": true,
+      "precision": 0,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "valigie",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "D14",
+      "type": "descrittive",
+      "question": "cappotto di lana",
+      "expected": [
+        "ean:8503419653260",
+        "ean:8800341381323",
+        "ean:8059005762514",
+        "ean:5715728105269"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 421,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "material": "lana",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "cappotti",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8059005762514",
+          "title": "Cappotto Beals",
+          "expected": true
+        },
+        {
+          "sku": "ean:8800341381323",
+          "title": "Cappotto Mac H-Line",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653260",
+          "title": "Cappotto Virgin High-Neck Coat",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715728105269",
+          "title": "Cappotto Peacoat Archive",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "type": "descrittive",
+      "question": "giubbotto imbottito nero con cappuccio",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8056891346330",
+        "ean:5715793079229"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 576,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "giacche",
+        "product_type": "abbigliamento",
+        "required_features": "cappuccio, imbottito",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079229",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "type": "impossibili",
+      "question": "costume da bagno",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 439,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "costumi",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I02",
+      "type": "impossibili",
+      "question": "Air Jordan 1 Low",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 529,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": null,
+        "product_type": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "model": "jordan 1"
+      },
+      "top": []
+    },
+    {
+      "id": "I03",
+      "type": "impossibili",
+      "question": "Saucony Kinvara 1",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 708,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": "saucony",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "model": "kinvara 1",
+        "sottocategoria": null,
+        "product_type": null
+      },
+      "top": []
+    },
+    {
+      "id": "I04",
+      "type": "attributi",
+      "question": "giacca imbottita marrone con cappuccio",
+      "expected": [
+        "ean:5711453563022"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 427,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "giacche",
+        "product_type": "abbigliamento",
+        "required_features": "cappuccio, imbottito",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5711453563022",
+          "title": "Giacca Puffer Sapax",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "type": "impossibili",
+      "question": "abito da sposa",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 589,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "abiti",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I06",
+      "type": "impossibili",
+      "question": "orologio da polso",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 565,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I07",
+      "type": "impossibili",
+      "question": "scarpe da calcio con tacchetti",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 581,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": null,
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I08",
+      "type": "impossibili",
+      "question": "felpa rosa",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1315,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli rosa che rispettino gli altri filtri.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "rosa",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I09",
+      "type": "impossibili",
+      "question": "reggiseno sportivo",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 607,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": "sportivo",
+        "excluded_styles": null,
+        "opposite_styles": "elegante",
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "C01",
+      "type": "colori",
+      "question": "ballerine nere",
+      "expected": [
+        "ean:4067984767394",
+        "ean:8445913302612"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 481,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ballerine",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8445913302612",
+          "title": "Ballerine Bumi",
+          "expected": true
+        },
+        {
+          "sku": "ean:4067984767394",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "type": "colori",
+      "question": "ballerine bianche",
+      "expected": [
+        "ean:4067984767394"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 410,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "bianco",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ballerine",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067984767394",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "type": "colori",
+      "question": "ballerine bianche o nere",
+      "expected": [
+        "ean:4067984767394",
+        "ean:8445913302612"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 588,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "bianco, nero",
+        "color_logic": "OR",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ballerine",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8445913302612",
+          "title": "Ballerine Bumi",
+          "expected": true
+        },
+        {
+          "sku": "ean:4067984767394",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "type": "colori",
+      "question": "ballerine bianche e nere",
+      "expected": [
+        "ean:4067984767394"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 610,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "bianco, nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ballerine",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067984767394",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "type": "colori",
+      "question": "magliette nere",
+      "expected": [
+        "ean:5400892232360",
+        "ean:8056662511073",
+        "ean:8058758237546"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 407,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8058758237546",
+          "title": "T-shirt Longsleeve Raw Edge Micro Logo Dyed Washed",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892232360",
+          "title": "T-shirt Cor",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056662511073",
+          "title": "T-shirt",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "type": "colori",
+      "question": "magliette con dettagli neri",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 439,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": null,
+        "color_logic": null,
+        "color_role": null,
+        "secondary_color": "nero",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8055055736864",
+          "title": "T-shirt T-Boxt-N14",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "type": "colori",
+      "question": "magliette beige e nere",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 520,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "beige, nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8055055736864",
+          "title": "T-shirt T-Boxt-N14",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "type": "colori",
+      "question": "magliette prevalentemente nere",
+      "expected": [
+        "ean:5400892232360",
+        "ean:8056662511073",
+        "ean:8058758237546"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 509,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": null,
+        "color_role": "principale",
+        "secondary_color": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8058758237546",
+          "title": "T-shirt Longsleeve Raw Edge Micro Logo Dyed Washed",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892232360",
+          "title": "T-shirt Cor",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056662511073",
+          "title": "T-shirt",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "type": "colori",
+      "question": "magliette prevalentemente beige",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 432,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "beige",
+        "color_logic": null,
+        "color_role": "principale",
+        "secondary_color": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8055055736864",
+          "title": "T-shirt T-Boxt-N14",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "type": "colori",
+      "question": "magliette non nere",
+      "expected": [
+        "ean:8055055736864"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 477,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": "nero",
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8055055736864",
+          "title": "T-shirt T-Boxt-N14",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "type": "colori",
+      "question": "felpe nere",
+      "expected": [
+        "ean:8051209631870",
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 535,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051209631870",
+          "title": "Felpa Crewneck S-Norm",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "type": "colori",
+      "question": "felpe grigie",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8056126587880"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 452,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "grigio",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "type": "colori",
+      "question": "felpe bianche o grigie",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8056126587880"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 428,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "bianco, grigio",
+        "color_logic": "OR",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "type": "colori",
+      "question": "felpe blu e nere",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 420,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "blu, nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "type": "colori",
+      "question": "felpe nere e bianche",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 621,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero, bianco",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "type": "colori",
+      "question": "felpa con bianco e grigio come colori secondari",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 426,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": null,
+        "color_logic": null,
+        "color_role": null,
+        "secondary_color": "grigio, bianco",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "type": "colori",
+      "question": "felpe grigio chiaro",
+      "expected": [
+        "ean:8056126587880"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 518,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "grigio",
+        "color_tone": null,
+        "color_shade": "chiaro",
+        "color_shade_label": "grigio chiaro",
+        "color_shade_name": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "type": "colori",
+      "question": "felpe non nere",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8056126587880"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 477,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": "nero",
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "type": "colori",
+      "question": "felpa con cappuccio nera",
+      "expected": [
+        "ean:8051209631870",
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 491,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": "cappuccio",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051209631870",
+          "title": "Felpa Crewneck S-Norm",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "type": "colori",
+      "question": "felpa con il cappuccio nero",
+      "expected": [
+        "ean:8051209631870",
+        "ean:8051731162194",
+        "ean:8056126587880",
+        "ean:8056662547904"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 421,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Il colore di una parte (cappuccio nero) non e' indicato nelle schede: ti mostro prima i prodotti che dalle foto sembrano averlo.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": null,
+        "color_logic": null,
+        "color_role": null,
+        "secondary_color": null,
+        "part_colors": "cappuccio nero",
+        "similar_terms": "cappuccio nero",
+        "use_vectors": true,
+        "semantic_query": "felpa con il cappuccio nero, cappuccio nero",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": "cappuccio",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051209631870",
+          "title": "Felpa Crewneck S-Norm",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "type": "colori",
+      "question": "ciabatte marroni",
+      "expected": [
+        "ean:4067707977185",
+        "ean:8059005578474"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 410,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ciabatte",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        },
+        {
+          "sku": "ean:8059005578474",
+          "title": "Ciabatte Mule",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "type": "colori",
+      "question": "ciabatte bianche",
+      "expected": [
+        "ean:198445506147"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 509,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "bianco",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ciabatte",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:198445506147",
+          "title": "Ciabatte Classic Clog Pokemon Poke Ball",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "type": "colori",
+      "question": "ciabatte con colore secondario bianco",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 519,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": null,
+        "color_logic": null,
+        "color_role": null,
+        "secondary_color": "bianco",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "ciabatte",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "type": "colori",
+      "question": "occhiali da sole marroni",
+      "expected": [
+        "ean:5713658005123",
+        "ean:5713658006588",
+        "ean:5713658007394"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 610,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "occhiali",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5713658006588",
+          "title": "Occhiale da Sole Bror",
+          "expected": true
+        },
+        {
+          "sku": "ean:5713658007394",
+          "title": "Occhiali Da Sole Bror",
+          "expected": true
+        },
+        {
+          "sku": "ean:5713658005123",
+          "title": "Occhiale da Sole Fame",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "type": "colori",
+      "question": "occhiali da sole gialli",
+      "expected": [
+        "ean:5713658005093"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 708,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "giallo",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "occhiali",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5713658005093",
+          "title": "Occhiale da Sole Fame",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "type": "colori",
+      "question": "occhiali da sole marroni con dettagli rosa",
+      "expected": [
+        "ean:5713658006588"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 411,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": null,
+        "color_role": null,
+        "secondary_color": "rosa",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "occhiali",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5713658006588",
+          "title": "Occhiale da Sole Bror",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "type": "colori",
+      "question": "scarpe da barca rosse",
+      "expected": [
+        "ean:196012887620"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 392,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "rosso",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "scarpe da barca",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:196012887620",
+          "title": "Scarpe da barca Da Barca Stone Street",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "type": "colori",
+      "question": "scarpe da barca marroni",
+      "expected": [
+        "ean:000906654574",
+        "ean:889589132292",
+        "ean:196012887620",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 434,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "scarpe da barca",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:889589132292",
+          "title": "Scarpe da barca Da Barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1",
+          "title": "Scarpe da barca Noreen",
+          "expected": true
+        },
+        {
+          "sku": "ean:196012887620",
+          "title": "Scarpe da barca Da Barca Stone Street",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "type": "colori",
+      "question": "mocassini marroni",
+      "expected": [
+        "ean:195021598497",
+        "ean:199727044180",
+        "ean:8002390308515"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 497,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "mocassini",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:199727044180",
+          "title": "Mocassino W Zora",
+          "expected": true
+        },
+        {
+          "sku": "ean:195021598497",
+          "title": "Mocassini Hut Moc 2 Packable",
+          "expected": true
+        },
+        {
+          "sku": "ean:8002390308515",
+          "title": "Mocassini Classic Dan",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "type": "colori",
+      "question": "stivali marroni",
+      "expected": [
+        "ean:5059304039198"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 625,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "stivali",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5059304039198",
+          "title": "Stivali Desert Boot",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "type": "colori",
+      "question": "stivali beige",
+      "expected": [
+        "ean:199727040830"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 415,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "beige",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "stivali",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:199727040830",
+          "title": "Stivali Birch Hiker",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "type": "colori",
+      "question": "maglioni marroni",
+      "expected": [
+        "ean:5711453538280"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 471,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "marrone",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "maglioni",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5711453538280",
+          "title": "Maglione Knit Sarick Turtleneck",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C33",
+      "type": "colori",
+      "question": "camicie verdi",
+      "expected": [
+        "ean:8503419653567"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 400,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "verde",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "camicie",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8503419653567",
+          "title": "Camicia Gun Club Check",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "type": "colori",
+      "question": "valigie rosa",
+      "expected": [
+        "ean:195029076119"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 430,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "rosa",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "valigie",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:195029076119",
+          "title": "Valigia Trolley Carry-On New Ai Pattern",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C35",
+      "type": "colori",
+      "question": "valigia rosa e nera",
+      "expected": [
+        "ean:195029076119"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 397,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "rosa, nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "valigie",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:195029076119",
+          "title": "Valigia Trolley Carry-On New Ai Pattern",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C36",
+      "type": "colori",
+      "question": "gilet scuri",
+      "expected": [
+        "ean:197804097241",
+        "ean:4573693013184",
+        "ean:4573693013610"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 406,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color_tone": "scuro",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "gilet",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:4573693013184",
+          "title": "Gilet Crewneck Button",
+          "expected": true
+        },
+        {
+          "sku": "ean:197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        },
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C37",
+      "type": "colori",
+      "question": "gilet chiari",
+      "expected": [
+        "ean:4573693013610",
+        "ean:5401235294205"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 397,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color_tone": "chiaro",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "gilet",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5401235294205",
+          "title": "Gilet Sansome Tigers Eye",
+          "expected": true
+        },
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C38",
+      "type": "colori",
+      "question": "gilet di tonalita' media",
+      "expected": [
+        "ean:4573693013610",
+        "ean:5401235294205"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 581,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": null,
+        "color_logic": null,
+        "color_tone": "medio",
+        "excluded_color_tone": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "gilet",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5401235294205",
+          "title": "Gilet Sansome Tigers Eye",
+          "expected": true
+        },
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "C39",
+      "type": "colori",
+      "question": "polo blu scuro",
+      "expected": [
+        "ean:5715604676661"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 519,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "missing": [],
+      "intruders": [],
+      "orderOk": true,
+      "exact": true,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "blu",
+        "color_tone": null,
+        "color_shade": "scuro",
+        "color_shade_label": "blu scuro",
+        "color_shade_name": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "polo",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5715604676661",
+          "title": "Polo Knit Tray",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "type": "impossibili",
+      "question": "magliette per niente nere",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 418,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli che rispettino tutti i filtri. Prova a rimuoverne uno o ad ampliare la fascia di prezzo.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": "nero",
+        "excluded_color_strict": true,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "magliette",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I11",
+      "type": "impossibili",
+      "question": "felpe bianche e grigie",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 451,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli che rispettino tutti i filtri. Prova a rimuoverne uno o ad ampliare la fascia di prezzo.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "bianco, grigio",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "felpe",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I12",
+      "type": "impossibili",
+      "question": "occhiali da sole neri",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1431,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli neri che rispettino gli altri filtri: ce ne sono con il nero solo come colore secondario (in minor quantita').",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "nero",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "occhiali",
+        "product_type": "accessori",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I13",
+      "type": "impossibili",
+      "question": "mocassini arancioni",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1208,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli arancioni che rispettino gli altri filtri: ce ne sono con il arancione solo come colore secondario (in minor quantita').",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "arancione",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "mocassini",
+        "product_type": "scarpe",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I14",
+      "type": "impossibili",
+      "question": "maglioni grigi",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1445,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli grigi che rispettino gli altri filtri.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "grigio",
+        "color_logic": "AND",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "maglioni",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    },
+    {
+      "id": "I15",
+      "type": "impossibili",
+      "question": "polo blu chiaro",
+      "expected": [],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 904,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli blu chiaro: ci sono solo blu scuri.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "color": "blu",
+        "color_tone": null,
+        "color_shade": "chiaro",
+        "color_shade_label": "blu chiaro",
+        "color_shade_name": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": "polo",
+        "product_type": "abbigliamento",
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "opposite_styles": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null
+      },
+      "top": []
+    }
+  ]
+}

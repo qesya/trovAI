@@ -1,0 +1,1922 @@
+{
+  "date": "2026-11-07T00:46:33.563Z",
+  "schema": "trovai_eval",
+  "gemini": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-07T00-28-53.json",
+  "summary": {
+    "esatte": {
+      "domande": 13,
+      "precisione_primi_5": 1,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0
+    },
+    "attributi": {
+      "domande": 14,
+      "precisione_primi_5": 1,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1.1428571428571428,
+      "mrr": 0.9285714285714286,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 1
+    },
+    "descrittive": {
+      "domande": 15,
+      "precisione_primi_5": 0.8311111111111111,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1.4,
+      "mrr": 0.8444444444444444,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0
+    },
+    "impossibili": {
+      "domande": 9,
+      "precisione_primi_5": null,
+      "atteso_nei_primi_5": null,
+      "posizione_media_primo_atteso": null,
+      "mrr": null,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": 0.8888888888888888,
+      "senza_gemini": 0
+    },
+    "totale": {
+      "domande": 51,
+      "precisione_primi_5": 0.9396825396825397,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1.1904761904761905,
+      "mrr": 0.9206349206349206,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": 0.8888888888888888,
+      "senza_gemini": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "E01",
+      "type": "esatte",
+      "question": "Levi's 578",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "gemini": true,
+      "ms": 3205,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "Levi's",
+        "model": "578",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "type": "esatte",
+      "question": "Jeans 578 Baggy",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "gemini": true,
+      "ms": 1633,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "Levi's",
+        "product_type": "abbigliamento",
+        "sottocategoria": "jeans",
+        "type_terms": "baggy, loose, wide leg, vestibilità ampia",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "type": "esatte",
+      "question": "abito monopetto Mood",
+      "expected": [
+        "ean:8057766963195"
+      ],
+      "gemini": true,
+      "ms": 1584,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "abiti",
+        "type_terms": "abito, abiti, dress, vestito, vestiti",
+        "unwanted_features": null,
+        "similar_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "type": "esatte",
+      "question": "Birkenstock Boston",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "gemini": true,
+      "ms": 1625,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "Birkenstock",
+        "model": "boston",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "type": "esatte",
+      "question": "Converse Chuck 70",
+      "expected": [
+        "ean:194436193273"
+      ],
+      "gemini": true,
+      "ms": 1667,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "Converse",
+        "product_type": "scarpe",
+        "sottocategoria": "sneakers",
+        "type_terms": "Chuck 70",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:194436193273",
+          "title": "Sneakers Chuck 70",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "type": "esatte",
+      "question": "Clarks Desert Boot",
+      "expected": [
+        "ean:5059304039129"
+      ],
+      "gemini": true,
+      "ms": 1529,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "Clarks",
+        "model": "desert boot",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:5059304039129",
+          "title": "Stivali Desert Boot",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "type": "esatte",
+      "question": "Timberland Authentic",
+      "expected": [
+        "ean:000906654574",
+        "ean:0889589132292",
+        "ean:000906654550"
+      ],
+      "gemini": true,
+      "ms": 1547,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "brand": "Timberland",
+        "model": "authentic",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:0889589132292",
+          "title": "Scarpe da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:000906654550",
+          "title": "Scarpe da barca Authentic",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "type": "esatte",
+      "question": "Nuptse Retro 1996",
+      "expected": [
+        "ean:197804097241"
+      ],
+      "gemini": true,
+      "ms": 2385,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "model": "nuptse retro 1996",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "type": "esatte",
+      "question": "UGG Tasman",
+      "expected": [
+        "ean:196565660169"
+      ],
+      "gemini": true,
+      "ms": 2269,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "UGG",
+        "model": "tasman",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:196565660169",
+          "title": "Ciabatta Tasman Weather Hybrid",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "type": "esatte",
+      "question": "Sebago Classic Dan",
+      "expected": [
+        "ean:8002390308515"
+      ],
+      "gemini": true,
+      "ms": 2892,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "brand": "Sebago",
+        "model": "classic dan",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:8002390308515",
+          "title": "Mocassini Classic Dan",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "type": "esatte",
+      "question": "5401157991824",
+      "expected": [
+        "ean:5401157991824"
+      ],
+      "gemini": true,
+      "ms": 1328,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_code": "5401157991824",
+        "in_stock_only": true
+      },
+      "top": [
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "type": "esatte",
+      "question": "Puma Speedcat",
+      "expected": [
+        "ean:4067984767394",
+        "ean:4069161597299"
+      ],
+      "gemini": true,
+      "ms": 1193,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "brand": "Puma",
+        "model": "speedcat",
+        "product_type": null,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067984767394",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        },
+        {
+          "sku": "ean:4069161597299",
+          "title": "Ballerine Speedcat",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "type": "esatte",
+      "question": "Hunter Downpour",
+      "expected": [
+        "ean:5063447331446"
+      ],
+      "gemini": true,
+      "ms": 2552,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "model": "downpour",
+        "search_keywords": "Hunter",
+        "sottocategoria": null,
+        "product_type": null,
+        "type_terms": null
+      },
+      "top": [
+        {
+          "sku": "ean:5063447331446",
+          "title": "Stivale Downpour Short",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "type": "attributi",
+      "question": "felpe grigie taglia S sotto 150 euro",
+      "expected": [
+        "ean:8051731162194"
+      ],
+      "gemini": true,
+      "ms": 1240,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "felpe",
+        "sub_queries": null,
+        "type_terms": "felpa, felpe, sweatshirt, hoodie",
+        "unwanted_features": null,
+        "color": "grigio",
+        "color_logic": "AND",
+        "max_price": 150,
+        "size": "s"
+      },
+      "top": [
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "type": "attributi",
+      "question": "felpe con cappuccio blu taglia XL",
+      "expected": [
+        "ean:5400892236948"
+      ],
+      "gemini": false,
+      "ms": 7343,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "search_keywords": "cappuccio blu taglia",
+        "in_stock_only": true,
+        "color": "blu",
+        "color_logic": "AND",
+        "size": "xl",
+        "sottocategoria": "felpe"
+      },
+      "top": [
+        {
+          "sku": "ean:5400892236948",
+          "title": "Felpa con Cappuccio Zip Stencil Sunfade",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "type": "attributi",
+      "question": "cosa avete di Timberland",
+      "expected": [
+        "ean:000906654574",
+        "ean:0889589132292",
+        "ean:0196012887620",
+        "ean:000906654550"
+      ],
+      "gemini": true,
+      "ms": 3732,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "brand": "Timberland",
+        "in_stock_only": true
+      },
+      "top": [
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:0889589132292",
+          "title": "Scarpe da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:0196012887620",
+          "title": "Scarpa da barca Stone Street",
+          "expected": true
+        },
+        {
+          "sku": "ean:000906654550",
+          "title": "Scarpe da barca Authentic",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "type": "attributi",
+      "question": "giacche nere taglia M",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:5715793079212"
+      ],
+      "gemini": true,
+      "ms": 1427,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "giacche",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "nero",
+        "color_logic": "AND",
+        "size": "m"
+      },
+      "top": [
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079212",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "type": "attributi",
+      "question": "cappotti blu sotto 300 euro",
+      "expected": [
+        "ean:5715728105269"
+      ],
+      "gemini": true,
+      "ms": 1690,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "cappotti",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "blu",
+        "color_logic": "AND",
+        "max_price": 300
+      },
+      "top": [
+        {
+          "sku": "ean:5715728105269",
+          "title": "Cappotto Peacoat Archive",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "type": "attributi",
+      "question": "jeans neri",
+      "expected": [
+        "ean:5400892246060",
+        "ean:5715831914291"
+      ],
+      "gemini": true,
+      "ms": 1616,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "jeans",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "nero",
+        "color_logic": "AND"
+      },
+      "top": [
+        {
+          "sku": "ean:5715831914291",
+          "title": "Jeans Loose Ben Kori",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892246060",
+          "title": "Jeans Cor Uniform",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "type": "attributi",
+      "question": "zaini neri sotto 200 €",
+      "expected": [
+        "ean:5715793017122",
+        "ean:195029072746"
+      ],
+      "gemini": true,
+      "ms": 2021,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "accessori",
+        "sottocategoria": "zaini",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "nero",
+        "color_logic": "AND",
+        "max_price": 200
+      },
+      "top": [
+        {
+          "sku": "ean:5715793017122",
+          "title": "Zaino Texel Cargo W3",
+          "expected": true
+        },
+        {
+          "sku": "ean:195029072746",
+          "title": "Zaino Boujee Bag 2",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "type": "attributi",
+      "question": "scarpe da barca da donna",
+      "expected": [
+        "ean:0889589132292",
+        "ean:0196012887620"
+      ],
+      "gemini": true,
+      "ms": 1358,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 2,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "scarpe da barca",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:000906654574",
+          "title": "Scarpa da barca Authentic",
+          "expected": false
+        },
+        {
+          "sku": "ean:0889589132292",
+          "title": "Scarpe da barca Authentic",
+          "expected": true
+        },
+        {
+          "sku": "ean:0196012887620",
+          "title": "Scarpa da barca Stone Street",
+          "expected": true
+        },
+        {
+          "sku": "ean:000906654550",
+          "title": "Scarpe da barca Authentic",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "type": "attributi",
+      "question": "maglioni neri in lana",
+      "expected": [
+        "ean:8503419653604",
+        "ean:8050503870015"
+      ],
+      "gemini": true,
+      "ms": 1765,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "maglioni",
+        "type_terms": "maglione, maglioni, pull, pullover, maglia, maglie",
+        "unwanted_features": null,
+        "color": "nero",
+        "color_logic": "AND"
+      },
+      "top": [
+        {
+          "sku": "ean:8503419653604",
+          "title": "Maglione Hairy V-Neck",
+          "expected": true
+        },
+        {
+          "sku": "ean:8050503870015",
+          "title": "Maglione Crewneck",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "type": "attributi",
+      "question": "ciabatte marroni numero 43",
+      "expected": [
+        "ean:4067707977185",
+        "ean:8059005578504"
+      ],
+      "gemini": true,
+      "ms": 3305,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "ciabatte",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "marrone",
+        "color_logic": "AND",
+        "size": "43"
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        },
+        {
+          "sku": "ean:8059005578504",
+          "title": "Ciabatte Mule",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "type": "attributi",
+      "question": "occhiali da sole gialli",
+      "expected": [
+        "ean:5713658005093"
+      ],
+      "gemini": true,
+      "ms": 3907,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "accessori",
+        "sottocategoria": "occhiali",
+        "type_terms": "occhiali da sole, sunglasses",
+        "unwanted_features": null,
+        "color": "giallo",
+        "color_logic": "AND"
+      },
+      "top": [
+        {
+          "sku": "ean:5713658005093",
+          "title": "Occhiali Da Sole Fame",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "type": "attributi",
+      "question": "cintura nera in pelle",
+      "expected": [
+        "ean:197812176983"
+      ],
+      "gemini": true,
+      "ms": 6055,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 2,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "accessori",
+        "sottocategoria": "cinture",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "nero",
+        "color_logic": "AND"
+      },
+      "top": [
+        {
+          "sku": "ean:5715303671653",
+          "title": "Cintura Dual",
+          "expected": false
+        },
+        {
+          "sku": "ean:197812176983",
+          "title": "Cintura Classic",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "type": "attributi",
+      "question": "mocassini marroni taglia 41",
+      "expected": [
+        "ean:199727044180"
+      ],
+      "gemini": true,
+      "ms": 8607,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "mocassini",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "marrone",
+        "color_logic": "AND",
+        "size": "41"
+      },
+      "top": [
+        {
+          "sku": "ean:199727044180",
+          "title": "Mocassino W Zora",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "type": "attributi",
+      "question": "polo blu",
+      "expected": [
+        "ean:5715303646644"
+      ],
+      "gemini": true,
+      "ms": 13237,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "polo",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "blu",
+        "color_logic": "AND"
+      },
+      "top": [
+        {
+          "sku": "ean:5715303646644",
+          "title": "Polo Emerson",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "type": "descrittive",
+      "question": "piumino",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079212",
+        "ean:197804097241"
+      ],
+      "gemini": true,
+      "ms": 23849,
+      "results": 4,
+      "saysNone": false,
+      "precision": 0.8,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "giacche",
+        "type_terms": "piumino, piumini, puffer, imbottito, imbottitura, down jacket",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079212",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "type": "descrittive",
+      "question": "pantofole",
+      "expected": [
+        "ean:196565660169",
+        "ean:4067707977185",
+        "ean:195021598497"
+      ],
+      "gemini": true,
+      "ms": 5402,
+      "results": 4,
+      "saysNone": false,
+      "precision": 0.6666666666666666,
+      "firstRank": 1,
+      "message": "Non ho trovato articoli che corrispondano esattamente a \"pantofola\": ti mostro gli articoli piu' simili, dal piu' vicino a quello che cerchi.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "ciabatte",
+        "type_terms": "pantofola, pantofole, slipper, slippers",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:4067707977185",
+          "title": "Ciabatte Boston",
+          "expected": true
+        },
+        {
+          "sku": "ean:196565660169",
+          "title": "Ciabatta Tasman Weather Hybrid",
+          "expected": true
+        },
+        {
+          "sku": "ean:198445506147",
+          "title": "Ciabatte Classic Clog Pokemon Poke Ball",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059005578504",
+          "title": "Ciabatte Mule",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "type": "descrittive",
+      "question": "dolcevita",
+      "expected": [
+        "ean:5711453538280"
+      ],
+      "gemini": true,
+      "ms": 1581,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "maglioni",
+        "type_terms": "dolcevita, turtleneck, rollneck, collo alto",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:5711453538280",
+          "title": "Maglione Sarick Turtleneck",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "type": "descrittive",
+      "question": "qualcosa di elegante per un matrimonio",
+      "expected": [
+        "ean:8057766963195",
+        "ean:5715728105269",
+        "ean:5715950054168",
+        "ean:3616856309173",
+        "ean:8059005762514"
+      ],
+      "gemini": true,
+      "ms": 2918,
+      "results": 17,
+      "saysNone": false,
+      "precision": 0.2,
+      "firstRank": 1,
+      "message": "Ho trovato 17 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": "elegante, cerimonia, matrimonio, raffinato",
+        "sub_queries": [
+          {
+            "product_type": "abbigliamento",
+            "sottocategoria": "abiti",
+            "type_terms": "abito, abiti, vestito, vestiti, elegante, formale, cerimonia",
+            "unwanted_features": null
+          },
+          {
+            "product_type": "abbigliamento",
+            "sottocategoria": "camicie",
+            "type_terms": "camicia, camicie, shirt, elegante",
+            "unwanted_features": null
+          },
+          {
+            "product_type": "scarpe",
+            "sottocategoria": "mocassini",
+            "type_terms": "mocassini, loafers, eleganti",
+            "unwanted_features": null
+          },
+          {
+            "product_type": "abbigliamento",
+            "sottocategoria": "pantaloni",
+            "type_terms": "pantaloni, eleganti, vestito, sartoriali",
+            "unwanted_features": null
+          }
+        ]
+      },
+      "top": [
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056662555091",
+          "title": "Camicia Overshirt Boxy Fit",
+          "expected": false
+        },
+        {
+          "sku": "ean:8058758222061",
+          "title": "Camicia Texaco Hombre Plaid",
+          "expected": false
+        },
+        {
+          "sku": "ean:8503419653567",
+          "title": "Camicia Gun Club Check",
+          "expected": false
+        },
+        {
+          "sku": "ean:8055058333497",
+          "title": "Camicia S-Kinny",
+          "expected": false
+        },
+        {
+          "sku": "ean:199727044180",
+          "title": "Mocassino W Zora",
+          "expected": false
+        },
+        {
+          "sku": "ean:8445913319368",
+          "title": "Mocassini Aven",
+          "expected": false
+        },
+        {
+          "sku": "ean:195021598497",
+          "title": "Mocassini Hut Moc 2 Packable",
+          "expected": false
+        },
+        {
+          "sku": "ean:8002390308515",
+          "title": "Mocassini Classic Dan",
+          "expected": false
+        },
+        {
+          "sku": "ean:5401157991824",
+          "title": "Jeans 578 Baggy",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "type": "descrittive",
+      "question": "outfit da montagna",
+      "expected": [
+        "ean:195022002719",
+        "ean:199727040830",
+        "ean:197804097241",
+        "ean:5400892247746",
+        "ean:5715793079212",
+        "ean:8056891346330",
+        "ean:8503419653291"
+      ],
+      "gemini": true,
+      "ms": 4121,
+      "results": 12,
+      "saysNone": false,
+      "precision": 0.8,
+      "firstRank": 1,
+      "message": "Non ho trovato articoli che corrispondano esattamente a \"sneakers trail\": ti mostro gli articoli piu' simili, dal piu' vicino a quello che cerchi.",
+      "filters": {
+        "search_keywords": "abbigliamento montagna outdoor",
+        "sub_queries": [
+          {
+            "product_type": "abbigliamento",
+            "sottocategoria": "giacche",
+            "type_terms": "piumino, piumini, puffer, imbottito, imbottitura, down jacket",
+            "unwanted_features": null,
+            "similar_terms": null
+          },
+          {
+            "product_type": "scarpe",
+            "sottocategoria": "stivali",
+            "type_terms": "scarponi, scarponcini, boot, trekking, hiking",
+            "unwanted_features": null,
+            "similar_terms": null
+          },
+          {
+            "product_type": "scarpe",
+            "sottocategoria": "sneakers",
+            "type_terms": "sneakers trail, trail running, scarpe montagna",
+            "unwanted_features": null,
+            "similar_terms": null
+          },
+          {
+            "product_type": "accessori",
+            "sottocategoria": "cappelli",
+            "type_terms": "berretto, berretti, beanie, cuffia, zuccotto",
+            "unwanted_features": null,
+            "similar_terms": null
+          }
+        ]
+      },
+      "top": [
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079212",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        },
+        {
+          "sku": "ean:5059304039129",
+          "title": "Stivali Desert Boot",
+          "expected": false
+        },
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": false
+        },
+        {
+          "sku": "ean:5711453533056",
+          "title": "Cappello Beanie Safloki",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059005762705",
+          "title": "Cappello Beanie Lowell",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715824718974",
+          "title": "Cappello Mason Sailor Beanie",
+          "expected": false
+        },
+        {
+          "sku": "ean:8051209768804",
+          "title": "Cappello Berretto K-Coder",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "type": "descrittive",
+      "question": "giacca calda ma leggera",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079212"
+      ],
+      "gemini": true,
+      "ms": 1677,
+      "results": 5,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 2,
+      "message": "Ho trovato 5 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "giacche",
+        "type_terms": "giacca, giacche, bomber, piumino, blazer",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:4059146997435",
+          "title": "Giacca Bomber CWU-45/P D-Tec Hood",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079212",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "type": "descrittive",
+      "question": "scarpe per la pioggia",
+      "expected": [
+        "ean:5063447331446",
+        "ean:7333250704286",
+        "ean:5063421501612",
+        "ean:195022002719"
+      ],
+      "gemini": true,
+      "ms": 1990,
+      "results": 4,
+      "saysNone": false,
+      "precision": 0.5,
+      "firstRank": 3,
+      "message": "Non ho trovato articoli che corrispondano esattamente a \"stivali da pioggia\": ti mostro gli articoli piu' simili, dal piu' vicino a quello che cerchi.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "stivali",
+        "type_terms": "stivali da pioggia, rain boots, stivali impermeabili, stivali in gomma",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:199727040830",
+          "title": "Stivali Birch Hiker",
+          "expected": false
+        },
+        {
+          "sku": "ean:5059304039129",
+          "title": "Stivali Desert Boot",
+          "expected": false
+        },
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": true
+        },
+        {
+          "sku": "ean:5063447331446",
+          "title": "Stivale Downpour Short",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "type": "descrittive",
+      "question": "stivali di gomma",
+      "expected": [
+        "ean:5063447331446",
+        "ean:7333250704286"
+      ],
+      "gemini": true,
+      "ms": 1522,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 3,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "stivali",
+        "type_terms": "stivale, stivali, gomma, rain boots, wellies",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:199727040830",
+          "title": "Stivali Birch Hiker",
+          "expected": false
+        },
+        {
+          "sku": "ean:5059304039129",
+          "title": "Stivali Desert Boot",
+          "expected": false
+        },
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": true
+        },
+        {
+          "sku": "ean:5063447331446",
+          "title": "Stivale Downpour Short",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "type": "descrittive",
+      "question": "felpa col cappuccio",
+      "expected": [
+        "ean:5400892236948",
+        "ean:8056126587880",
+        "ean:8056662547904",
+        "ean:8051731162194"
+      ],
+      "gemini": true,
+      "ms": 1669,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "felpe",
+        "type_terms": "felpa, felpe, hoodie, sweatshirt",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio Knit",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892236948",
+          "title": "Felpa con Cappuccio Zip Stencil Sunfade",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "type": "descrittive",
+      "question": "borsa da palestra",
+      "expected": [
+        "ean:197642126110",
+        "ean:197642126059",
+        "ean:5711747560492"
+      ],
+      "gemini": true,
+      "ms": 1518,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "accessori",
+        "sottocategoria": "borse",
+        "type_terms": "borsa, borse, borsone, palestra, gym bag, duffel, sportiva",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:197642126110",
+          "title": "Borsa Base Camp Duffel Extra Small",
+          "expected": true
+        },
+        {
+          "sku": "ean:5711747560492",
+          "title": "Borsa Texel Duffel Bag Small W3",
+          "expected": true
+        },
+        {
+          "sku": "ean:197642126059",
+          "title": "Borsa Base Camp Duffel Extra Small",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793032378",
+          "title": "Borsa Wash Bag Small W3 Well",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "type": "descrittive",
+      "question": "berretto di lana",
+      "expected": [
+        "ean:5711453533056",
+        "ean:8059005762705",
+        "ean:5715824718974",
+        "ean:8051209768804"
+      ],
+      "gemini": true,
+      "ms": 1586,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "accessori",
+        "sottocategoria": "cappelli",
+        "type_terms": "berretto, berretti, beanie, cuffia, zuccotto",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:5711453533056",
+          "title": "Cappello Beanie Safloki",
+          "expected": true
+        },
+        {
+          "sku": "ean:8059005762705",
+          "title": "Cappello Beanie Lowell",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715824718974",
+          "title": "Cappello Mason Sailor Beanie",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051209768804",
+          "title": "Cappello Berretto K-Coder",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "type": "descrittive",
+      "question": "sneakers impermeabili",
+      "expected": [
+        "ean:195022002719",
+        "ean:5063421501612"
+      ],
+      "gemini": true,
+      "ms": 1326,
+      "results": 2,
+      "saysNone": false,
+      "precision": 0.5,
+      "firstRank": 2,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "scarpe",
+        "sottocategoria": "sneakers",
+        "type_terms": "sneakers, sneakers",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:194436193273",
+          "title": "Sneakers Chuck 70",
+          "expected": false
+        },
+        {
+          "sku": "ean:195022002719",
+          "title": "Sneakers Guide Tr Gtx",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "type": "descrittive",
+      "question": "trolley da cabina",
+      "expected": [
+        "ean:195029076140",
+        "ean:195029076119",
+        "ean:195029076089"
+      ],
+      "gemini": true,
+      "ms": 1342,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 3 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "accessori",
+        "sottocategoria": "valigie",
+        "type_terms": "trolley, trolley da cabina, bagaglio a mano, carry-on",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:195029076140",
+          "title": "Valigia Trolley Carry-On Embossed",
+          "expected": true
+        },
+        {
+          "sku": "ean:195029076119",
+          "title": "Valigia Trolley Carry-On",
+          "expected": true
+        },
+        {
+          "sku": "ean:195029076089",
+          "title": "Valigia Trolley Carry-On Sharks in Paris Wtf Bubble",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "type": "descrittive",
+      "question": "cappotto di lana",
+      "expected": [
+        "ean:8503419653260",
+        "ean:8800341381323",
+        "ean:8059005762514",
+        "ean:5715728105269"
+      ],
+      "gemini": true,
+      "ms": 1836,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "cappotti",
+        "type_terms": "cappotto, cappotti, coat",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:8059005762514",
+          "title": "Cappotto Beals",
+          "expected": true
+        },
+        {
+          "sku": "ean:8800341381323",
+          "title": "Cappotto Mac H-Line Check",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653260",
+          "title": "Cappotto Virgin High-Neck",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715728105269",
+          "title": "Cappotto Peacoat Archive",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "type": "descrittive",
+      "question": "giubbotto imbottito nero con cappuccio",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8056891346330",
+        "ean:5715793079212"
+      ],
+      "gemini": true,
+      "ms": 1656,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 4 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "giacche",
+        "type_terms": "giubbotto, giubbotti, imbottito, imbottitura, puffer, down jacket",
+        "unwanted_features": null,
+        "color": "nero",
+        "color_logic": "AND"
+      },
+      "top": [
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715793079212",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "type": "impossibili",
+      "question": "costume da bagno",
+      "expected": [],
+      "gemini": true,
+      "ms": 985,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato niente di simile a \"costume da bagno\" nel catalogo.",
+      "filters": {
+        "not_in_catalog": true,
+        "search_keywords": "costume da bagno"
+      },
+      "top": []
+    },
+    {
+      "id": "I02",
+      "type": "impossibili",
+      "question": "Air Jordan 1 Low",
+      "expected": [],
+      "gemini": true,
+      "ms": 1778,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli che rispettino tutti i filtri. Prova a rimuoverne uno o ad ampliare la fascia di prezzo.",
+      "filters": {
+        "brand": "Jordan",
+        "product_type": "scarpe",
+        "sottocategoria": "sneakers",
+        "type_terms": "Air Jordan 1 Low, low top, sneaker bassa",
+        "unwanted_features": null
+      },
+      "top": []
+    },
+    {
+      "id": "I03",
+      "type": "impossibili",
+      "question": "Saucony Kinvara 1",
+      "expected": [],
+      "gemini": true,
+      "ms": 1916,
+      "results": 1,
+      "saysNone": false,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli che corrispondano esattamente a \"Kinvara\": ti mostro l'articolo piu' simile, dal piu' vicino a quello che cerchi.",
+      "filters": {
+        "brand": "Saucony",
+        "product_type": "scarpe",
+        "sottocategoria": "sneakers",
+        "type_terms": "Kinvara, Kinvara 1, running, corsa",
+        "unwanted_features": null
+      },
+      "top": [
+        {
+          "sku": "ean:195022002719",
+          "title": "Sneakers Guide Tr Gtx",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "type": "impossibili",
+      "question": "giacca imbottita marrone con cappuccio",
+      "expected": [],
+      "gemini": true,
+      "ms": 1816,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli marroni che rispettino gli altri filtri.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "giacche",
+        "type_terms": "giacca, giacche, piumino, piumini, puffer",
+        "unwanted_features": null,
+        "color": "marrone",
+        "color_logic": "AND"
+      },
+      "top": []
+    },
+    {
+      "id": "I05",
+      "type": "impossibili",
+      "question": "abito da sposa",
+      "expected": [],
+      "gemini": true,
+      "ms": 1019,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato niente di simile a \"abito da sposa\" nel catalogo.",
+      "filters": {
+        "not_in_catalog": true,
+        "sottocategoria": null,
+        "type_terms": null,
+        "unwanted_features": null
+      },
+      "top": []
+    },
+    {
+      "id": "I06",
+      "type": "impossibili",
+      "question": "orologio da polso",
+      "expected": [],
+      "gemini": true,
+      "ms": 970,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato niente di simile a \"orologio da polso\" nel catalogo.",
+      "filters": {
+        "not_in_catalog": true,
+        "search_keywords": "orologio da polso"
+      },
+      "top": []
+    },
+    {
+      "id": "I07",
+      "type": "impossibili",
+      "question": "scarpe da calcio con tacchetti",
+      "expected": [],
+      "gemini": true,
+      "ms": 991,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato niente di simile a \"scarpe da calcio con tacchetti\" nel catalogo.",
+      "filters": {
+        "not_in_catalog": true,
+        "search_keywords": "scarpe da calcio"
+      },
+      "top": []
+    },
+    {
+      "id": "I08",
+      "type": "impossibili",
+      "question": "felpa rosa",
+      "expected": [],
+      "gemini": true,
+      "ms": 2198,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli rosa che rispettino gli altri filtri.",
+      "filters": {
+        "product_type": "abbigliamento",
+        "sottocategoria": "felpe",
+        "sub_queries": null,
+        "type_terms": null,
+        "unwanted_features": null,
+        "color": "rosa",
+        "color_logic": "AND"
+      },
+      "top": []
+    },
+    {
+      "id": "I09",
+      "type": "impossibili",
+      "question": "reggiseno sportivo",
+      "expected": [],
+      "gemini": true,
+      "ms": 868,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato niente di simile a \"reggiseno sportivo\" nel catalogo.",
+      "filters": {
+        "not_in_catalog": true,
+        "search_keywords": "reggiseno sportivo"
+      },
+      "top": []
+    }
+  ]
+}

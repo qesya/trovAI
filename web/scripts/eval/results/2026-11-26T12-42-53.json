@@ -1,0 +1,191 @@
+{
+  "date": "2026-11-26T12:42:53.538Z",
+  "schema": "trovai_eval",
+  "gemini": true,
+  "vectors": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-26T12-35-15.json",
+  "summary": {
+    "descrittive": {
+      "domande": 1,
+      "precisione_primi_5": 1,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0,
+      "con_vettori": 1,
+      "rimandate": 0,
+      "sbagliate": 0,
+      "instabili": null
+    },
+    "totale": {
+      "domande": 1,
+      "precisione_primi_5": 1,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0,
+      "con_vettori": 1,
+      "rimandate": 0,
+      "sbagliate": 0,
+      "instabili": null
+    }
+  },
+  "rows": [
+    {
+      "id": "O07",
+      "type": "descrittive",
+      "question": "qualcosa da mettere a teatro",
+      "expected": [
+        "ean:8059005762514",
+        "ean:8800341381323",
+        "ean:8503419653260",
+        "ean:5715728105269",
+        "ean:8057766963195",
+        "ean:8055058333497",
+        "ean:8056662554438",
+        "ean:5715950054168",
+        "ean:8445913302612",
+        "ean:8002390308515",
+        "ean:8503419653949"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 12610,
+      "unstable": null,
+      "results": 34,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Per il teatro o l'opera ho trovato solo 1 articolo adatto: sotto quelli per una serata elegante, poi quelli per Capodanno e le feste.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "abbigliamento elegante per andare a teatro",
+        "occasion_nodes": "teatro",
+        "occasion_confidence": "alta",
+        "sub_queries": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": "elegante, smart casual",
+        "formality_from_occasion": true,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "excluded_occasion_nodes": null,
+        "occasion_order": {
+          "exact": [
+            "teatro"
+          ],
+          "general": [
+            "serata elegante",
+            "elegante"
+          ],
+          "related": [
+            "capodanno",
+            "cena romantica",
+            "cocktail",
+            "gala"
+          ],
+          "conditions": [],
+          "climate_formality": [
+            "elegante",
+            "smart casual"
+          ],
+          "climate_excluded_nodes": [
+            "casa"
+          ],
+          "labels": {
+            "exact": "per il teatro o l'opera",
+            "general": "per una serata elegante",
+            "related": "per Capodanno e le feste"
+          }
+        },
+        "product_type": null,
+        "sottocategoria": null,
+        "generic_request": true
+      },
+      "top": [
+        {
+          "sku": "ean:8800341381323",
+          "title": "Cappotto Mac H-Line",
+          "expected": true
+        },
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653260",
+          "title": "Cappotto Virgin High-Neck Coat",
+          "expected": true
+        },
+        {
+          "sku": "ean:8055058333497",
+          "title": "Camicia S-Kinny",
+          "expected": true
+        },
+        {
+          "sku": "ean:8445913302612",
+          "title": "Ballerine Bumi",
+          "expected": true
+        },
+        {
+          "sku": "ean:8059005762514",
+          "title": "Cappotto Beals",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056126580447",
+          "title": "Polo con Bottoni",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715303723840",
+          "title": "Cardigan Shane Blazer",
+          "expected": false
+        },
+        {
+          "sku": "ean:8503419653963",
+          "title": "Pantaloni Essential Trousers",
+          "expected": false
+        },
+        {
+          "sku": "ean:8050503870015",
+          "title": "Maglione Crewneck",
+          "expected": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+shop_database.db
+*.db-journal
+.claude/
+
+# --- Pipeline (pipeline/) ---
+.env.*
+!.env.example
+*.sqlite
+*.csv
+*.feed
+*.gz
+*.zip
+*.egg-info/
+.venv*/
+.ruff_cache/
+build/
+dist/
+# Feed demo usato da CI e sviluppo locale (dati fittizi)
+!pipeline/tests/fixtures/*.csv

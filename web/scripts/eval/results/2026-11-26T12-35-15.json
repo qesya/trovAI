@@ -1,0 +1,1020 @@
+{
+  "date": "2026-11-26T12:35:15.624Z",
+  "schema": "trovai_eval",
+  "gemini": true,
+  "vectors": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-26T00-51-54.json",
+  "summary": {
+    "descrittive": {
+      "domande": 7,
+      "precisione_primi_5": 0.8666666666666666,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": null,
+      "senza_gemini": 0,
+      "con_vettori": 6,
+      "rimandate": 0,
+      "sbagliate": 0,
+      "instabili": null
+    },
+    "impossibili": {
+      "domande": 3,
+      "precisione_primi_5": null,
+      "atteso_nei_primi_5": null,
+      "posizione_media_primo_atteso": null,
+      "mrr": null,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": 1,
+      "senza_gemini": 0,
+      "con_vettori": 0,
+      "rimandate": 0,
+      "sbagliate": 0,
+      "instabili": null
+    },
+    "totale": {
+      "domande": 10,
+      "precisione_primi_5": 0.8666666666666666,
+      "atteso_nei_primi_5": 1,
+      "posizione_media_primo_atteso": 1,
+      "mrr": 1,
+      "nessun_risultato_per_errore": 0,
+      "impossibili_corrette": 1,
+      "senza_gemini": 0,
+      "con_vettori": 6,
+      "rimandate": 0,
+      "sbagliate": 0,
+      "instabili": null
+    }
+  },
+  "rows": [
+    {
+      "id": "I13",
+      "type": "impossibili",
+      "question": "mocassini arancioni",
+      "expected": [],
+      "gemini": true,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 27566,
+      "unstable": null,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli arancioni che rispettino gli altri filtri: ce ne sono con il arancione solo come colore secondario (in minor quantita').",
+      "filters": {
+        "use_vectors": false,
+        "semantic_query": "mocassini arancioni",
+        "product_type": "scarpe",
+        "sottocategoria": "mocassini",
+        "color": "arancione",
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": null,
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": null,
+        "occasion_order": null
+      },
+      "top": []
+    },
+    {
+      "id": "I15",
+      "type": "impossibili",
+      "question": "polo blu chiaro",
+      "expected": [],
+      "gemini": true,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 2269,
+      "unstable": null,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli blu chiaro: ci sono solo blu scuri.",
+      "filters": {
+        "use_vectors": false,
+        "semantic_query": "polo blu chiaro",
+        "product_type": "abbigliamento",
+        "sottocategoria": "polo",
+        "color": "blu",
+        "color_shade": "chiaro",
+        "color_shade_label": "blu chiaro",
+        "color_shade_name": null,
+        "color_tone": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": null,
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": null,
+        "occasion_order": null
+      },
+      "top": []
+    },
+    {
+      "id": "O01",
+      "type": "descrittive",
+      "question": "cosa mettere per una cena di lavoro",
+      "expected": [
+        "ean:8503419653963",
+        "ean:5715604676661",
+        "ean:5400892244066",
+        "ean:8057766963195",
+        "ean:5715728105269",
+        "ean:8059005762514"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 3618,
+      "unstable": null,
+      "results": 34,
+      "saysNone": false,
+      "precision": 0.4,
+      "firstRank": 1,
+      "message": "Per una cena di lavoro ho trovato solo 1 articolo adatto: sotto quelli per il lavoro, poi quelli per un colloquio di lavoro.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "abbigliamento elegante e formale per una cena di lavoro",
+        "formality": "elegante, smart casual",
+        "occasion_nodes": "cena di lavoro",
+        "occasion_confidence": "alta",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality_from_occasion": true,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "excluded_occasion_nodes": null,
+        "occasion_order": {
+          "exact": [
+            "cena di lavoro"
+          ],
+          "general": [
+            "lavoro formale",
+            "elegante"
+          ],
+          "related": [
+            "colloquio",
+            "evento di lavoro",
+            "ufficio",
+            "ufficio moderno"
+          ],
+          "conditions": [],
+          "climate_formality": [
+            "elegante",
+            "smart casual"
+          ],
+          "climate_excluded_nodes": [
+            "casa"
+          ],
+          "labels": {
+            "exact": "per una cena di lavoro",
+            "general": "per il lavoro",
+            "related": "per un colloquio di lavoro"
+          }
+        }
+      },
+      "top": [
+        {
+          "sku": "ean:5715604676661",
+          "title": "Polo Knit Tray",
+          "expected": true
+        },
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715950054168",
+          "title": "Pantaloni Brooks",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056662554438",
+          "title": "Pantalone in Barrel Fit",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059494655007",
+          "title": "Cintura Hollis",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056126580447",
+          "title": "Polo con Bottoni",
+          "expected": false
+        },
+        {
+          "sku": "ean:8503419653260",
+          "title": "Cappotto Virgin High-Neck Coat",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715303671653",
+          "title": "Cintura Dual",
+          "expected": false
+        },
+        {
+          "sku": "ean:8002390308515",
+          "title": "Mocassini Classic Dan",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715728105269",
+          "title": "Cappotto Peacoat Archive",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "type": "descrittive",
+      "question": "scarpe per fare trekking",
+      "expected": [
+        "ean:0195022002719"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 3445,
+      "unstable": null,
+      "results": 19,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Per il trekking ho trovato solo 1 articolo adatto: sotto capi sportivo tecnico o casual.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "scarpe tecniche per trekking ed escursionismo",
+        "product_type": "scarpe",
+        "sottocategoria": null,
+        "required_features": null,
+        "occasion_nodes": "trekking",
+        "occasion_confidence": "alta",
+        "other_features": null,
+        "not_in_catalog": false,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": "trekking",
+        "occasion_steps": [
+          {
+            "kind": "formalita",
+            "occasion_scope": null,
+            "styles": null,
+            "similar_styles": null,
+            "formality": "sportivo tecnico, casual",
+            "asked": "per il trekking",
+            "shown": "sportivo tecnico o casual"
+          }
+        ],
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": "antiscivolo, impermeabile",
+        "excluded_occasion_nodes": null,
+        "occasion_order": null
+      },
+      "top": [
+        {
+          "sku": "ean:0195022002719",
+          "title": "Sneakers Guide Tr Gtx",
+          "expected": true
+        },
+        {
+          "sku": "ean:0199727040830",
+          "title": "Stivali Birch Hiker",
+          "expected": false
+        },
+        {
+          "sku": "ean:0000906654550",
+          "title": "Scarpa Boat Authentic",
+          "expected": false
+        },
+        {
+          "sku": "ean:0199727041417",
+          "title": "Ciabatta Tasman Guard Gtx",
+          "expected": false
+        },
+        {
+          "sku": "ean:5063447331439",
+          "title": "Stivali Downpour Short",
+          "expected": false
+        },
+        {
+          "sku": "ean:0194436193273",
+          "title": "Sneakers Chuck 70",
+          "expected": false
+        },
+        {
+          "sku": "ean:0195021598497",
+          "title": "Mocassini Hut Moc 2 Packable",
+          "expected": false
+        },
+        {
+          "sku": "ean:0195208960703",
+          "title": "Sandali Uneek",
+          "expected": false
+        },
+        {
+          "sku": "ean:7333250704286",
+          "title": "Stivali Pavia ATP Atelier x",
+          "expected": false
+        },
+        {
+          "sku": "ean:0196012887620",
+          "title": "Scarpe da barca Da Barca Stone Street",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "O04",
+      "type": "descrittive",
+      "question": "felpa streetwear per la scuola",
+      "expected": [
+        "ean:8051731162194",
+        "ean:8051209631870"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 2787,
+      "unstable": null,
+      "results": 4,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Per la scuola ho trovato solo 1 articolo adatto: sotto quelli per il tempo libero.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "felpa streetwear per la scuola",
+        "product_type": "abbigliamento",
+        "sottocategoria": "felpe",
+        "styles": null,
+        "occasion_nodes": "scuola",
+        "occasion_confidence": "alta",
+        "other_features": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": "streetwear",
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "excluded_occasion_nodes": null,
+        "occasion_order": {
+          "exact": [
+            "scuola"
+          ],
+          "general": [
+            "tempo libero",
+            "casual"
+          ],
+          "related": [
+            "commissioni",
+            "universita"
+          ],
+          "conditions": [],
+          "climate_formality": [
+            "casual"
+          ],
+          "climate_excluded_nodes": [
+            "casa"
+          ],
+          "labels": {
+            "exact": "per la scuola",
+            "general": "per il tempo libero",
+            "related": "per commissioni e passeggiate"
+          }
+        }
+      },
+      "top": [
+        {
+          "sku": "ean:8051209631870",
+          "title": "Felpa Crewneck S-Norm",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731162194",
+          "title": "Felpa con Cappuccio Dual",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056662547904",
+          "title": "Felpa con Cappuccio Boxy Jacquard",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "O05",
+      "type": "impossibili",
+      "question": "zaino per sciare",
+      "expected": [],
+      "gemini": true,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 2796,
+      "unstable": null,
+      "results": 0,
+      "saysNone": true,
+      "precision": null,
+      "firstRank": null,
+      "message": "Non ho trovato articoli per sci e snowboard.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "zaino tecnico per sciare",
+        "product_type": "accessori",
+        "sottocategoria": "zaini",
+        "occasion_nodes": "sci",
+        "occasion_confidence": "alta",
+        "other_features": null,
+        "not_in_catalog": false,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": "sci",
+        "occasion_steps": [
+          {
+            "kind": "ramo",
+            "occasion_scope": "montagna, sci",
+            "styles": null,
+            "similar_styles": null,
+            "asked": "per sci e snowboard",
+            "shown": "per la montagna"
+          },
+          {
+            "kind": "caratteristiche",
+            "occasion_scope": null,
+            "styles": null,
+            "similar_styles": null,
+            "required_features": "impermeabile, termico, invernale",
+            "asked": "per sci e snowboard",
+            "shown": "con le caratteristiche giuste (impermeabile, termico e invernale)"
+          },
+          {
+            "kind": "formalita",
+            "occasion_scope": null,
+            "styles": null,
+            "similar_styles": null,
+            "formality": "sportivo tecnico",
+            "asked": "per sci e snowboard",
+            "shown": "sportivo tecnico"
+          }
+        ],
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "excluded_occasion_nodes": null,
+        "occasion_order": null
+      },
+      "top": []
+    },
+    {
+      "id": "O06",
+      "type": "descrittive",
+      "question": "zaino per la neve",
+      "expected": [
+        "ean:5715793017122",
+        "ean:0195029072746"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 2913,
+      "unstable": null,
+      "results": 3,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Non ho trovato articoli per la montagna: ti mostro gli altri articoli che rispettano la tua richiesta.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "zaino per la neve",
+        "product_type": "accessori",
+        "sottocategoria": "zaini",
+        "occasion_nodes": "montagna",
+        "occasion_confidence": "alta",
+        "other_features": null,
+        "not_in_catalog": false,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": "impermeabile, invernale",
+        "excluded_occasion_nodes": null,
+        "occasion_order": {
+          "exact": [
+            "montagna",
+            "sci"
+          ],
+          "general": [
+            "attivita all'aperto"
+          ],
+          "related": [
+            "campeggio",
+            "trekking"
+          ],
+          "conditions": [],
+          "climate_formality": [
+            "casual",
+            "sportivo tecnico"
+          ],
+          "climate_excluded_nodes": [
+            "casa"
+          ],
+          "labels": {
+            "exact": "per la montagna",
+            "general": "per le attività all'aperto",
+            "related": "per il campeggio"
+          }
+        }
+      },
+      "top": [
+        {
+          "sku": "ean:5715793017122",
+          "title": "Zaino Texel Cargo W3",
+          "expected": true
+        },
+        {
+          "sku": "ean:8051731132920",
+          "title": "Zaino Latitude Flex Pack",
+          "expected": false
+        },
+        {
+          "sku": "ean:0195029072746",
+          "title": "Zaino Boujee Bag 2",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "O07",
+      "type": "descrittive",
+      "question": "qualcosa da mettere a teatro",
+      "expected": [
+        "ean:8059005762514",
+        "ean:8800341381323",
+        "ean:8503419653260"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 3036,
+      "unstable": null,
+      "results": 34,
+      "saysNone": false,
+      "precision": 0.6666666666666666,
+      "firstRank": 1,
+      "message": "Per il teatro o l'opera ho trovato solo 1 articolo adatto: sotto quelli per una serata elegante, poi quelli per Capodanno e le feste.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "abbigliamento elegante per andare a teatro",
+        "occasion_nodes": "teatro",
+        "occasion_confidence": "alta",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": "elegante, smart casual",
+        "formality_from_occasion": true,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "excluded_occasion_nodes": null,
+        "occasion_order": {
+          "exact": [
+            "teatro"
+          ],
+          "general": [
+            "serata elegante",
+            "elegante"
+          ],
+          "related": [
+            "capodanno",
+            "cena romantica",
+            "cocktail",
+            "gala"
+          ],
+          "conditions": [],
+          "climate_formality": [
+            "elegante",
+            "smart casual"
+          ],
+          "climate_excluded_nodes": [
+            "casa"
+          ],
+          "labels": {
+            "exact": "per il teatro o l'opera",
+            "general": "per una serata elegante",
+            "related": "per Capodanno e le feste"
+          }
+        }
+      },
+      "top": [
+        {
+          "sku": "ean:8800341381323",
+          "title": "Cappotto Mac H-Line",
+          "expected": true
+        },
+        {
+          "sku": "ean:8057766963195",
+          "title": "Abito Monopetto Relax Fit",
+          "expected": false
+        },
+        {
+          "sku": "ean:8503419653260",
+          "title": "Cappotto Virgin High-Neck Coat",
+          "expected": true
+        },
+        {
+          "sku": "ean:8055058333497",
+          "title": "Camicia S-Kinny",
+          "expected": false
+        },
+        {
+          "sku": "ean:8445913302612",
+          "title": "Ballerine Bumi",
+          "expected": false
+        },
+        {
+          "sku": "ean:8059005762514",
+          "title": "Cappotto Beals",
+          "expected": true
+        },
+        {
+          "sku": "ean:8056126580447",
+          "title": "Polo con Bottoni",
+          "expected": false
+        },
+        {
+          "sku": "ean:5715303723840",
+          "title": "Cardigan Shane Blazer",
+          "expected": false
+        },
+        {
+          "sku": "ean:8503419653963",
+          "title": "Pantaloni Essential Trousers",
+          "expected": false
+        },
+        {
+          "sku": "ean:8050503870015",
+          "title": "Maglione Crewneck",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "O08",
+      "type": "descrittive",
+      "question": "felpe non streetwear",
+      "expected": [
+        "ean:8056126587880"
+      ],
+      "gemini": true,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 1757,
+      "unstable": null,
+      "results": 1,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 1 articolo compatibile con i filtri applicati.",
+      "filters": {
+        "use_vectors": false,
+        "semantic_query": "felpe",
+        "product_type": "abbigliamento",
+        "sottocategoria": "felpe",
+        "unwanted_features": null,
+        "similar_terms": null,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": "streetwear",
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": null,
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": null,
+        "occasion_order": null
+      },
+      "top": [
+        {
+          "sku": "ean:8056126587880",
+          "title": "Felpa con Cappuccio",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "O09",
+      "type": "descrittive",
+      "question": "scarpe eleganti",
+      "expected": [
+        "ean:8002390308515",
+        "ean:8445913302612"
+      ],
+      "gemini": true,
+      "vectors": true,
+      "alternatives": false,
+      "retry": false,
+      "ms": 3128,
+      "unstable": null,
+      "results": 2,
+      "saysNone": false,
+      "precision": 1,
+      "firstRank": 1,
+      "message": "Ho trovato 2 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "use_vectors": true,
+        "semantic_query": "scarpe eleganti",
+        "product_type": "scarpe",
+        "formality": "elegante",
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "search_keywords": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality_from_occasion": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": null,
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": null,
+        "occasion_order": null
+      },
+      "top": [
+        {
+          "sku": "ean:8002390308515",
+          "title": "Mocassini Classic Dan",
+          "expected": true
+        },
+        {
+          "sku": "ean:8445913302612",
+          "title": "Ballerine Bumi",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2087 @@
+[
+  {
+    "key": "caldo",
+    "kind": "condizione",
+    "label": "per il caldo",
+    "query_terms": [
+      "fa caldo",
+      "fara caldo",
+      "faccia caldo",
+      "con il caldo",
+      "col caldo",
+      "al caldo",
+      "giornate calde",
+      "giorni caldi",
+      "clima caldo",
+      "paesi caldi",
+      "afa",
+      "afos*",
+      "torrid*",
+      "fresco",
+      "fresca",
+      "freschi",
+      "fresche",
+      "che rinfresca"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [
+      [
+        "estivo"
+      ]
+    ],
+    "excluded_subcategories": [
+      "borse",
+      "zaini",
+      "valigie",
+      "portafogli",
+      "cinture"
+    ],
+    "gemini_terms": [],
+    "category_terms": [
+      {
+        "terms": [
+          "leggero",
+          "leggera",
+          "leggeri",
+          "leggere"
+        ],
+        "subcategories": [
+          "magliette",
+          "camicie",
+          "polo",
+          "abiti",
+          "pantaloni",
+          "pantaloncini",
+          "jeans",
+          "top"
+        ],
+        "yields_to": [
+          "freddo",
+          "mezza stagione"
+        ]
+      }
+    ],
+    "indoor": false,
+    "opposite_conditions": [
+      "freddo",
+      "neve"
+    ]
+  },
+  {
+    "key": "freddo",
+    "kind": "condizione",
+    "label": "per il freddo",
+    "query_terms": [
+      "freddo",
+      "fredd*",
+      "gelo",
+      "gelid*",
+      "sotto zero",
+      "caldo",
+      "calda",
+      "calde",
+      "caldi",
+      "tiene caldo",
+      "tengono caldo"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [
+      [
+        "invernale"
+      ],
+      [
+        "imbottito"
+      ],
+      [
+        "termico"
+      ]
+    ],
+    "excluded_subcategories": [
+      "borse",
+      "zaini",
+      "valigie",
+      "portafogli",
+      "cinture"
+    ],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": [
+      "caldo"
+    ]
+  },
+  {
+    "key": "mezza stagione",
+    "kind": "condizione",
+    "label": "di mezza stagione",
+    "query_terms": [
+      "mezza stagione",
+      "mezze stagioni",
+      "fa fresco",
+      "fara fresco",
+      "quando fa fresco",
+      "serata fresca",
+      "serate fresche",
+      "sera fresca",
+      "sere fresche",
+      "giornata fresca",
+      "giornate fresche",
+      "aria fresca",
+      "clima fresco",
+      "mattine fresche",
+      "mattina fresca"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [
+      [
+        "primaverile"
+      ],
+      [
+        "autunnale"
+      ]
+    ],
+    "excluded_subcategories": [
+      "borse",
+      "zaini",
+      "valigie",
+      "portafogli",
+      "cinture"
+    ],
+    "gemini_terms": [],
+    "category_terms": [
+      {
+        "terms": [
+          "leggero",
+          "leggera",
+          "leggeri",
+          "leggere"
+        ],
+        "subcategories": [
+          "giacche",
+          "cappotti",
+          "gilet",
+          "felpe",
+          "maglioni",
+          "cardigan"
+        ],
+        "yields_to": [
+          "freddo",
+          "caldo"
+        ]
+      }
+    ],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "neve",
+    "kind": "condizione",
+    "label": "per la neve",
+    "query_terms": [
+      "neve",
+      "nevica*",
+      "innevat*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [
+      [
+        "invernale",
+        "impermeabile"
+      ],
+      [
+        "imbottito",
+        "impermeabile"
+      ]
+    ],
+    "excluded_subcategories": [
+      "borse",
+      "zaini",
+      "valigie",
+      "portafogli",
+      "cinture"
+    ],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": [
+      "caldo"
+    ]
+  },
+  {
+    "key": "pioggia",
+    "kind": "condizione",
+    "label": "per la pioggia",
+    "query_terms": [
+      "pioggia",
+      "piov*",
+      "piovos*",
+      "temporal*",
+      "acquazzon*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [
+      [
+        "impermeabile"
+      ]
+    ],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "vento",
+    "kind": "condizione",
+    "label": "per il vento",
+    "query_terms": [
+      "vento",
+      "ventos*",
+      "raffich*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [
+      [
+        "antivento"
+      ]
+    ],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "boho",
+    "kind": "estetica",
+    "label": "boho",
+    "query_terms": [
+      "boho",
+      "bohemien",
+      "hippie",
+      "etnic*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "classico",
+    "kind": "estetica",
+    "label": "classico",
+    "query_terms": [
+      "classic*",
+      "senza tempo",
+      "tradizional*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "gorpcore",
+    "kind": "estetica",
+    "label": "outdoor/gorpcore",
+    "query_terms": [
+      "gorpcore",
+      "techwear",
+      "stile outdoor",
+      "look outdoor",
+      "outdoor"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "minimal",
+    "kind": "estetica",
+    "label": "minimal",
+    "query_terms": [
+      "minimal*",
+      "essenzial*",
+      "pulit*",
+      "basic"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "preppy",
+    "kind": "estetica",
+    "label": "preppy",
+    "query_terms": [
+      "preppy",
+      "college",
+      "country club"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "streetwear",
+    "kind": "estetica",
+    "label": "streetwear",
+    "query_terms": [
+      "streetwear",
+      "street style",
+      "urban*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "vintage",
+    "kind": "estetica",
+    "label": "vintage",
+    "query_terms": [
+      "vintage",
+      "retro*",
+      "anni 70",
+      "anni 80",
+      "anni 90",
+      "old school"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "casual",
+    "kind": "formalita",
+    "label": "casual",
+    "query_terms": [
+      "casual",
+      "informal*",
+      "comod*",
+      "tutti i giorni"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "elegante",
+    "kind": "formalita",
+    "label": "elegante",
+    "query_terms": [
+      "elegant*",
+      "formale",
+      "formali",
+      "raffinat*",
+      "di classe",
+      "sartorial*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "smart casual",
+    "kind": "formalita",
+    "label": "smart casual",
+    "query_terms": [
+      "smart casual",
+      "business casual",
+      "curat*",
+      "ordinat*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "sportivo tecnico",
+    "kind": "formalita",
+    "label": "sportivo tecnico",
+    "query_terms": [
+      "sportiv*",
+      "tecnic*",
+      "da sport",
+      "per lo sport",
+      "athleisure"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "aperitivo",
+    "kind": "nodo",
+    "label": "per un aperitivo",
+    "query_terms": [
+      "aperitiv*",
+      "apericena",
+      "after work",
+      "spritz"
+    ],
+    "parent": "uscita con amici",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "happy hour"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "attivita all'aperto",
+    "kind": "nodo",
+    "label": "per le attività all'aperto",
+    "query_terms": [
+      "attivita all aperto",
+      "all aperto"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "basket pallavolo",
+    "kind": "nodo",
+    "label": "per basket e pallavolo",
+    "query_terms": [
+      "basket",
+      "pallacanestro",
+      "pallavolo",
+      "volley"
+    ],
+    "parent": "sport di squadra",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "beach volley"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "battesimo comunione",
+    "kind": "nodo",
+    "label": "per un battesimo o una comunione",
+    "query_terms": [
+      "battesim*",
+      "comunion*",
+      "cresim*"
+    ],
+    "parent": "cerimonia",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "festa religiosa"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "bordo piscina",
+    "kind": "nodo",
+    "label": "per stare a bordo piscina",
+    "query_terms": [
+      "bordo piscina",
+      "piscina in vacanza"
+    ],
+    "parent": "mare",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [
+      "caldo"
+    ],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "resort",
+      "piscina"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "boxe",
+    "kind": "nodo",
+    "label": "per boxe e arti marziali",
+    "query_terms": [
+      "boxe",
+      "kickboxing",
+      "karate",
+      "judo",
+      "arti marziali"
+    ],
+    "parent": "palestra",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "mma",
+      "muay thai"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "calcio",
+    "kind": "nodo",
+    "label": "per il calcio",
+    "query_terms": [
+      "calcio",
+      "calcetto"
+    ],
+    "parent": "sport di squadra",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "partita con gli amici"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "campeggio",
+    "kind": "nodo",
+    "label": "per il campeggio",
+    "query_terms": [
+      "campeggio",
+      "camping",
+      "tenda"
+    ],
+    "parent": "attivita all'aperto",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "glamping"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "capodanno",
+    "kind": "nodo",
+    "label": "per Capodanno e le feste",
+    "query_terms": [
+      "capodanno",
+      "veglione",
+      "festa elegante"
+    ],
+    "parent": "serata elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [
+      "freddo"
+    ],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "cenone",
+      "natale in famiglia"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "casa",
+    "kind": "nodo",
+    "label": "per stare in casa",
+    "query_terms": [
+      "stare in casa",
+      "in casa",
+      "relax",
+      "divano"
+    ],
+    "parent": "casual",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "smart working da casa",
+      "casa"
+    ],
+    "category_terms": [],
+    "indoor": true,
+    "opposite_conditions": []
+  },
+  {
+    "key": "casual",
+    "kind": "nodo",
+    "label": "per tutti i giorni",
+    "query_terms": [],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "cena di lavoro",
+    "kind": "nodo",
+    "label": "per una cena di lavoro",
+    "query_terms": [
+      "cena di lavoro",
+      "cena aziendale",
+      "pranzo di lavoro",
+      "cena con clienti"
+    ],
+    "parent": "lavoro formale",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "cena con il capo"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "cena romantica",
+    "kind": "nodo",
+    "label": "per una cena romantica",
+    "query_terms": [
+      "cena romantica",
+      "anniversario"
+    ],
+    "parent": "serata elegante",
+    "technical": false,
+    "implied_formality": [
+      "smart casual",
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "san valentino",
+      "cena con la mia ragazza",
+      "cena con il mio ragazzo"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "cerimonia",
+    "kind": "nodo",
+    "label": "per una cerimonia",
+    "query_terms": [
+      "cerimoni*",
+      "ricevimento"
+    ],
+    "parent": "elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "evento formale",
+      "festa di famiglia elegante"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "ciclismo",
+    "kind": "nodo",
+    "label": "per il ciclismo",
+    "query_terms": [
+      "ciclismo",
+      "bici",
+      "bicicletta",
+      "mountain bike",
+      "mtb"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "giro in bici",
+      "gravel"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "citta d'arte",
+    "kind": "nodo",
+    "label": "per visitare una città",
+    "query_terms": [
+      "citta d arte",
+      "city break",
+      "visitare una citta"
+    ],
+    "parent": "viaggio",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "weekend a parigi"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "cocktail",
+    "kind": "nodo",
+    "label": "per un cocktail",
+    "query_terms": [
+      "cocktail",
+      "aperitivo elegante"
+    ],
+    "parent": "serata elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "vernissage",
+      "inaugurazione"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "colloquio",
+    "kind": "nodo",
+    "label": "per un colloquio di lavoro",
+    "query_terms": [
+      "colloqui*"
+    ],
+    "parent": "lavoro formale",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "selezione",
+      "assessment"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "commissioni",
+    "kind": "nodo",
+    "label": "per commissioni e passeggiate",
+    "query_terms": [
+      "spesa",
+      "commissioni",
+      "passeggiat*"
+    ],
+    "parent": "tempo libero",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "giro in centro",
+      "shopping"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "compleanno",
+    "kind": "nodo",
+    "label": "per una festa di compleanno",
+    "query_terms": [
+      "compleanno",
+      "festa di compleanno"
+    ],
+    "parent": "uscita con amici",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "festa a casa di amici",
+      "festa"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "concerto",
+    "kind": "nodo",
+    "label": "per un concerto o un festival",
+    "query_terms": [
+      "concert*",
+      "festival"
+    ],
+    "parent": "uscita con amici",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "live",
+      "rave"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "corsa",
+    "kind": "nodo",
+    "label": "per la corsa",
+    "query_terms": [
+      "corsa",
+      "running",
+      "jogging",
+      "maratona",
+      "correre"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "trail running"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "crociera",
+    "kind": "nodo",
+    "label": "per una crociera",
+    "query_terms": [
+      "crociera"
+    ],
+    "parent": "mare",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [
+      "caldo"
+    ],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "serata del comandante"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "danza",
+    "kind": "nodo",
+    "label": "per la danza",
+    "query_terms": [
+      "danza",
+      "ballo",
+      "hip hop"
+    ],
+    "parent": "palestra",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "zumba"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "discoteca",
+    "kind": "nodo",
+    "label": "per la discoteca",
+    "query_terms": [
+      "discotec*",
+      "disco",
+      "club"
+    ],
+    "parent": "uscita con amici",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "serata in un locale"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "elegante",
+    "kind": "nodo",
+    "label": "per un'occasione elegante",
+    "query_terms": [],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "equitazione",
+    "kind": "nodo",
+    "label": "per l'equitazione",
+    "query_terms": [
+      "equitazione",
+      "cavallo",
+      "maneggio"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "evento di lavoro",
+    "kind": "nodo",
+    "label": "per un evento di lavoro",
+    "query_terms": [
+      "conferenz*",
+      "convegn*",
+      "fiera"
+    ],
+    "parent": "lavoro formale",
+    "technical": false,
+    "implied_formality": [
+      "smart casual",
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "presentazione",
+      "evento aziendale"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "funerale",
+    "kind": "nodo",
+    "label": "per un funerale",
+    "query_terms": [
+      "funeral*",
+      "lutto"
+    ],
+    "parent": "cerimonia",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "commemorazione",
+      "veglia"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "gala",
+    "kind": "nodo",
+    "label": "per un gala",
+    "query_terms": [
+      "gala",
+      "black tie"
+    ],
+    "parent": "serata elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "evento di beneficenza"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "golf",
+    "kind": "nodo",
+    "label": "per il golf",
+    "query_terms": [
+      "golf"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "immersioni surf",
+    "kind": "nodo",
+    "label": "per immersioni e surf",
+    "query_terms": [
+      "immersion*",
+      "sub",
+      "snorkeling",
+      "surf",
+      "kitesurf"
+    ],
+    "parent": "sport acquatici",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "laurea",
+    "kind": "nodo",
+    "label": "per una laurea",
+    "query_terms": [
+      "laurea",
+      "discussione della tesi"
+    ],
+    "parent": "cerimonia",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "proclamazione"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "lavoro formale",
+    "kind": "nodo",
+    "label": "per il lavoro",
+    "query_terms": [
+      "per lavorare",
+      "da lavoro"
+    ],
+    "parent": "elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "lavoro"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "mare",
+    "kind": "nodo",
+    "label": "per il mare",
+    "query_terms": [
+      "mare",
+      "spiaggia"
+    ],
+    "parent": "vacanza",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [
+      "caldo"
+    ],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "lido",
+      "isola"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "matrimonio",
+    "kind": "nodo",
+    "label": "per un matrimonio",
+    "query_terms": [
+      "matrimoni*",
+      "nozze"
+    ],
+    "parent": "cerimonia",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "sposalizio",
+      "si sposa"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "matrimonio di giorno",
+    "kind": "nodo",
+    "label": "per un matrimonio in spiaggia o di giorno",
+    "query_terms": [
+      "matrimonio in spiaggia",
+      "matrimonio di giorno"
+    ],
+    "parent": "matrimonio",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [
+      "caldo"
+    ],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "matrimonio all'aperto",
+      "matrimonio in campagna"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "matrimonio invitato",
+    "kind": "nodo",
+    "label": "da invitato a un matrimonio",
+    "query_terms": [
+      "invitat* a un matrimonio",
+      "invitat* al matrimonio",
+      "ospite al matrimonio"
+    ],
+    "parent": "matrimonio",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "vado a un matrimonio"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "montagna",
+    "kind": "nodo",
+    "label": "per la montagna",
+    "query_terms": [
+      "montagna",
+      "baita",
+      "settimana bianca",
+      "vacanza in montagna"
+    ],
+    "parent": "attivita all'aperto",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [
+      "freddo"
+    ],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "gita sulla neve",
+      "rifugio"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "nuoto",
+    "kind": "nodo",
+    "label": "per il nuoto",
+    "query_terms": [
+      "nuoto",
+      "nuotare",
+      "vasche"
+    ],
+    "parent": "sport acquatici",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "piscina"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "palestra",
+    "kind": "nodo",
+    "label": "per la palestra",
+    "query_terms": [
+      "palestra",
+      "gym",
+      "fitness",
+      "crossfit",
+      "allenament*",
+      "pesi"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "workout"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "primo appuntamento",
+    "kind": "nodo",
+    "label": "per un primo appuntamento",
+    "query_terms": [
+      "primo appuntamento",
+      "appuntamento"
+    ],
+    "parent": "uscita con amici",
+    "technical": false,
+    "implied_formality": [
+      "smart casual",
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "uscita a due"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "racchetta",
+    "kind": "nodo",
+    "label": "per tennis e padel",
+    "query_terms": [
+      "tennis",
+      "padel"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "squash",
+      "ping pong"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "sci",
+    "kind": "nodo",
+    "label": "per sci e snowboard",
+    "query_terms": [
+      "sci",
+      "sciare",
+      "snowboard",
+      "pista da sci"
+    ],
+    "parent": "montagna",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [
+      "neve",
+      "freddo"
+    ],
+    "implied_features": [
+      "impermeabile",
+      "termico"
+    ],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "ciaspole",
+      "sci alpinismo"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "scuola",
+    "kind": "nodo",
+    "label": "per la scuola",
+    "query_terms": [
+      "scuola",
+      "accompagnare a scuola"
+    ],
+    "parent": "tempo libero",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "riunione con le maestre"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "serata elegante",
+    "kind": "nodo",
+    "label": "per una serata elegante",
+    "query_terms": [
+      "serata elegante",
+      "cena elegante"
+    ],
+    "parent": "elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "uscita elegante"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "sport acquatici",
+    "kind": "nodo",
+    "label": "per gli sport acquatici",
+    "query_terms": [
+      "sport acquatici"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "sport di squadra",
+    "kind": "nodo",
+    "label": "per gli sport di squadra",
+    "query_terms": [
+      "sport di squadra"
+    ],
+    "parent": "sportivo",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "sportivo",
+    "kind": "nodo",
+    "label": "per fare sport",
+    "query_terms": [],
+    "parent": null,
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "sposa sposo",
+    "kind": "nodo",
+    "label": "da sposa o da sposo",
+    "query_terms": [
+      "abito da sposa",
+      "abiti da sposa",
+      "sposa",
+      "sposo",
+      "abito da sposo"
+    ],
+    "parent": "matrimonio",
+    "technical": true,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "mi sposo"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "teatro",
+    "kind": "nodo",
+    "label": "per il teatro o l'opera",
+    "query_terms": [
+      "teatro",
+      "opera"
+    ],
+    "parent": "serata elegante",
+    "technical": false,
+    "implied_formality": [
+      "elegante",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "balletto",
+      "prima"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "tempo libero",
+    "kind": "nodo",
+    "label": "per il tempo libero",
+    "query_terms": [
+      "tempo libero",
+      "tutti i giorni",
+      "quotidian*",
+      "weekend"
+    ],
+    "parent": "casual",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "testimone",
+    "kind": "nodo",
+    "label": "da testimone di nozze",
+    "query_terms": [
+      "testimone di nozze",
+      "testimone"
+    ],
+    "parent": "matrimonio",
+    "technical": false,
+    "implied_formality": [
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "trekking",
+    "kind": "nodo",
+    "label": "per il trekking",
+    "query_terms": [
+      "trekking",
+      "escursion*",
+      "hiking",
+      "sentier*"
+    ],
+    "parent": "attivita all'aperto",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico",
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "camminata in montagna"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "ufficio",
+    "kind": "nodo",
+    "label": "per l'ufficio",
+    "query_terms": [
+      "ufficio",
+      "lavoro in ufficio"
+    ],
+    "parent": "lavoro formale",
+    "technical": false,
+    "implied_formality": [
+      "smart casual",
+      "elegante"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "appuntamento in banca",
+      "incontro con un cliente"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "ufficio moderno",
+    "kind": "nodo",
+    "label": "per l'ufficio smart casual",
+    "query_terms": [
+      "business casual",
+      "casual friday"
+    ],
+    "parent": "lavoro formale",
+    "technical": false,
+    "implied_formality": [
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "startup",
+      "coworking",
+      "smart casual"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "universita",
+    "kind": "nodo",
+    "label": "per l'università",
+    "query_terms": [
+      "universit*",
+      "lezione"
+    ],
+    "parent": "tempo libero",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "esame orale"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "uscita con amici",
+    "kind": "nodo",
+    "label": "per uscire con gli amici",
+    "query_terms": [
+      "uscire con gli amici",
+      "uscita con gli amici",
+      "con gli amici"
+    ],
+    "parent": "casual",
+    "technical": false,
+    "implied_formality": [
+      "casual",
+      "smart casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "serata tra amici"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "vacanza",
+    "kind": "nodo",
+    "label": "per la vacanza",
+    "query_terms": [
+      "vacanz*"
+    ],
+    "parent": null,
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "viaggio",
+    "kind": "nodo",
+    "label": "per il viaggio",
+    "query_terms": [
+      "viaggi*",
+      "in valigia"
+    ],
+    "parent": "vacanza",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "vacanza"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "viaggio lungo",
+    "kind": "nodo",
+    "label": "per un viaggio lungo",
+    "query_terms": [
+      "volo lungo",
+      "aereo",
+      "viaggio in auto"
+    ],
+    "parent": "viaggio",
+    "technical": false,
+    "implied_formality": [
+      "casual"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "intercontinentale"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  },
+  {
+    "key": "yoga",
+    "kind": "nodo",
+    "label": "per yoga e pilates",
+    "query_terms": [
+      "yoga",
+      "pilates"
+    ],
+    "parent": "palestra",
+    "technical": true,
+    "implied_formality": [
+      "sportivo tecnico"
+    ],
+    "implied_conditions": [],
+    "implied_features": [],
+    "from_features": [],
+    "excluded_subcategories": [],
+    "gemini_terms": [
+      "stretching",
+      "barre"
+    ],
+    "category_terms": [],
+    "indoor": false,
+    "opposite_conditions": []
+  }
+]

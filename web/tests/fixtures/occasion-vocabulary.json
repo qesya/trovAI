@@ -1,0 +1,242 @@
+[
+  {
+    "key": "trekking",
+    "label": "da trekking",
+    "parent": "outdoor",
+    "query_terms": [
+      "trekking",
+      "escursion*",
+      "hiking",
+      "sentier*",
+      "camminat* in montagna"
+    ]
+  },
+  {
+    "key": "montagna",
+    "label": "per la montagna e la neve",
+    "parent": "outdoor",
+    "query_terms": [
+      "montagna",
+      "neve",
+      "settimana bianca",
+      "alta quota",
+      "baita"
+    ]
+  },
+  {
+    "key": "sci",
+    "label": "da sci",
+    "parent": "montagna",
+    "query_terms": [
+      "sci",
+      "sciare",
+      "snowboard*",
+      "pista da sci"
+    ]
+  },
+  {
+    "key": "campeggio",
+    "label": "da campeggio",
+    "parent": "outdoor",
+    "query_terms": [
+      "campeggio",
+      "camping",
+      "tenda"
+    ]
+  },
+  {
+    "key": "palestra",
+    "label": "da palestra",
+    "parent": "sportivo",
+    "query_terms": [
+      "palestra",
+      "allenament*",
+      "fitness",
+      "pesi",
+      "crossfit"
+    ]
+  },
+  {
+    "key": "corsa",
+    "label": "da corsa",
+    "parent": "sportivo",
+    "query_terms": [
+      "corsa",
+      "running",
+      "correre",
+      "jogging",
+      "maratona"
+    ]
+  },
+  {
+    "key": "calcio",
+    "label": "da calcio",
+    "parent": "sportivo",
+    "query_terms": [
+      "calcio",
+      "calcetto"
+    ]
+  },
+  {
+    "key": "tennis",
+    "label": "da tennis o padel",
+    "parent": "sportivo",
+    "query_terms": [
+      "tennis",
+      "padel"
+    ]
+  },
+  {
+    "key": "yoga",
+    "label": "da yoga o pilates",
+    "parent": "sportivo",
+    "query_terms": [
+      "yoga",
+      "pilates"
+    ]
+  },
+  {
+    "key": "ciclismo",
+    "label": "da ciclismo",
+    "parent": "sportivo",
+    "query_terms": [
+      "ciclismo",
+      "bici*",
+      "mountain bike",
+      "mtb"
+    ]
+  },
+  {
+    "key": "nuoto",
+    "label": "da piscina e nuoto",
+    "parent": "sportivo",
+    "query_terms": [
+      "nuoto",
+      "nuotare",
+      "piscina"
+    ]
+  },
+  {
+    "key": "cerimonia",
+    "label": "per una cerimonia",
+    "parent": "elegante",
+    "query_terms": [
+      "cerimoni*",
+      "battesim*",
+      "comunion*",
+      "cresim*",
+      "laurea"
+    ]
+  },
+  {
+    "key": "matrimonio",
+    "label": "per un matrimonio",
+    "parent": "cerimonia",
+    "query_terms": [
+      "matrimoni*",
+      "nozze",
+      "sposalizio",
+      "invitat* a un matrimonio"
+    ]
+  },
+  {
+    "key": "ufficio",
+    "label": "per l'ufficio",
+    "parent": "elegante",
+    "query_terms": [
+      "ufficio",
+      "lavoro in ufficio",
+      "business",
+      "smart casual"
+    ]
+  },
+  {
+    "key": "cena di lavoro",
+    "label": "per una cena di lavoro",
+    "parent": "ufficio",
+    "query_terms": [
+      "cena di lavoro",
+      "cena aziendale",
+      "cena con clienti",
+      "pranzo di lavoro"
+    ]
+  },
+  {
+    "key": "colloquio",
+    "label": "per un colloquio di lavoro",
+    "parent": "ufficio",
+    "query_terms": [
+      "colloqui*"
+    ]
+  },
+  {
+    "key": "serata elegante",
+    "label": "per una serata elegante",
+    "parent": "elegante",
+    "query_terms": [
+      "serata elegante",
+      "cena elegante",
+      "teatro",
+      "gala",
+      "cocktail",
+      "opera"
+    ]
+  },
+  {
+    "key": "uscita con amici",
+    "label": "per uscire con gli amici",
+    "parent": null,
+    "query_terms": [
+      "amici",
+      "bar",
+      "aperitiv*",
+      "pub",
+      "uscire",
+      "uscita",
+      "serata informale"
+    ]
+  },
+  {
+    "key": "mare",
+    "label": "per il mare",
+    "parent": null,
+    "query_terms": [
+      "mare",
+      "spiaggia",
+      "vacanza al mare"
+    ]
+  },
+  {
+    "key": "viaggio",
+    "label": "da viaggio",
+    "parent": null,
+    "query_terms": [
+      "viaggi*",
+      "vacanz*",
+      "aereo",
+      "in valigia"
+    ]
+  },
+  {
+    "key": "casa",
+    "label": "per stare in casa",
+    "parent": null,
+    "query_terms": [
+      "casa",
+      "relax",
+      "divano",
+      "stare in casa"
+    ]
+  },
+  {
+    "key": "tempo libero",
+    "label": "per il tempo libero",
+    "parent": null,
+    "query_terms": [
+      "tempo libero",
+      "weekend",
+      "tutti i giorni",
+      "quotidian*"
+    ]
+  }
+]

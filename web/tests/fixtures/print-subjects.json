@@ -1,0 +1,675 @@
+[
+  {
+    "key": "essere vivente",
+    "parent": null,
+    "synonyms": [
+      "esseri viventi",
+      "creatura",
+      "creature",
+      "living being"
+    ]
+  },
+  {
+    "key": "animale",
+    "parent": "essere vivente",
+    "synonyms": [
+      "animali",
+      "animal",
+      "animals"
+    ]
+  },
+  {
+    "key": "cavallo",
+    "parent": "animale",
+    "synonyms": [
+      "puledro",
+      "horse",
+      "pony"
+    ]
+  },
+  {
+    "key": "cane",
+    "parent": "animale",
+    "synonyms": [
+      "cucciolo",
+      "dog",
+      "puppy"
+    ]
+  },
+  {
+    "key": "gatto",
+    "parent": "animale",
+    "synonyms": [
+      "gattino",
+      "cat",
+      "kitten"
+    ]
+  },
+  {
+    "key": "tigre",
+    "parent": "animale",
+    "synonyms": [
+      "tiger"
+    ]
+  },
+  {
+    "key": "puma",
+    "parent": "animale",
+    "synonyms": [
+      "cougar",
+      "coguaro"
+    ]
+  },
+  {
+    "key": "giaguaro",
+    "parent": "animale",
+    "synonyms": [
+      "jaguar"
+    ]
+  },
+  {
+    "key": "coccodrillo",
+    "parent": "animale",
+    "synonyms": [
+      "crocodile",
+      "alligatore",
+      "alligator"
+    ]
+  },
+  {
+    "key": "leone",
+    "parent": "animale",
+    "synonyms": [
+      "lion"
+    ]
+  },
+  {
+    "key": "orso",
+    "parent": "animale",
+    "synonyms": [
+      "bear"
+    ]
+  },
+  {
+    "key": "lupo",
+    "parent": "animale",
+    "synonyms": [
+      "wolf"
+    ]
+  },
+  {
+    "key": "volpe",
+    "parent": "animale",
+    "synonyms": [
+      "fox"
+    ]
+  },
+  {
+    "key": "uccello",
+    "parent": "animale",
+    "synonyms": [
+      "bird",
+      "rondine"
+    ]
+  },
+  {
+    "key": "aquila",
+    "parent": "uccello",
+    "synonyms": [
+      "eagle"
+    ]
+  },
+  {
+    "key": "stormo",
+    "parent": "uccello",
+    "synonyms": [
+      "flock"
+    ]
+  },
+  {
+    "key": "farfalla",
+    "parent": "animale",
+    "synonyms": [
+      "butterfly"
+    ]
+  },
+  {
+    "key": "pesce",
+    "parent": "animale",
+    "synonyms": [
+      "fish"
+    ]
+  },
+  {
+    "key": "squalo",
+    "parent": "pesce",
+    "synonyms": [
+      "shark"
+    ]
+  },
+  {
+    "key": "banco di pesci",
+    "parent": "pesce",
+    "synonyms": [
+      "school of fish"
+    ]
+  },
+  {
+    "key": "gregge",
+    "parent": "animale",
+    "synonyms": [
+      "flock of sheep"
+    ]
+  },
+  {
+    "key": "mandria",
+    "parent": "animale",
+    "synonyms": [
+      "bestiame",
+      "herd",
+      "cattle"
+    ]
+  },
+  {
+    "key": "delfino",
+    "parent": "animale",
+    "synonyms": [
+      "dolphin"
+    ]
+  },
+  {
+    "key": "serpente",
+    "parent": "animale",
+    "synonyms": [
+      "snake"
+    ]
+  },
+  {
+    "key": "dinosauro",
+    "parent": "animale",
+    "synonyms": [
+      "dinosaur",
+      "t rex"
+    ]
+  },
+  {
+    "key": "unicorno",
+    "parent": "animale",
+    "synonyms": [
+      "unicorn"
+    ]
+  },
+  {
+    "key": "drago",
+    "parent": "animale",
+    "synonyms": [
+      "dragon"
+    ]
+  },
+  {
+    "key": "persona",
+    "parent": "essere vivente",
+    "synonyms": [
+      "persone",
+      "people",
+      "person"
+    ]
+  },
+  {
+    "key": "folla",
+    "parent": "persona",
+    "synonyms": [
+      "gente",
+      "moltitudine",
+      "pubblico",
+      "crowd"
+    ]
+  },
+  {
+    "key": "bambino",
+    "parent": "persona",
+    "synonyms": [
+      "bambina",
+      "bimbo",
+      "bimba",
+      "ragazzino",
+      "kid",
+      "child"
+    ]
+  },
+  {
+    "key": "donna",
+    "parent": "persona",
+    "synonyms": [
+      "ragazza",
+      "woman",
+      "girl"
+    ]
+  },
+  {
+    "key": "uomo",
+    "parent": "persona",
+    "synonyms": [
+      "ragazzo",
+      "man",
+      "boy"
+    ]
+  },
+  {
+    "key": "volto",
+    "parent": "persona",
+    "synonyms": [
+      "viso",
+      "faccia",
+      "ritratto",
+      "face",
+      "portrait"
+    ]
+  },
+  {
+    "key": "personaggio",
+    "parent": null,
+    "synonyms": [
+      "cartone animato",
+      "fumetto",
+      "character",
+      "cartoon"
+    ]
+  },
+  {
+    "key": "paesaggio",
+    "parent": null,
+    "synonyms": [
+      "panorama",
+      "landscape"
+    ]
+  },
+  {
+    "key": "mare",
+    "parent": "paesaggio",
+    "synonyms": [
+      "oceano",
+      "sea",
+      "ocean"
+    ]
+  },
+  {
+    "key": "spiaggia",
+    "parent": "paesaggio",
+    "synonyms": [
+      "beach"
+    ]
+  },
+  {
+    "key": "onda",
+    "parent": "mare",
+    "synonyms": [
+      "wave"
+    ]
+  },
+  {
+    "key": "montagna",
+    "parent": "paesaggio",
+    "synonyms": [
+      "vetta",
+      "alpi",
+      "mountain"
+    ]
+  },
+  {
+    "key": "bosco",
+    "parent": "paesaggio",
+    "synonyms": [
+      "foresta",
+      "forest"
+    ]
+  },
+  {
+    "key": "citta",
+    "parent": "paesaggio",
+    "synonyms": [
+      "skyline",
+      "city"
+    ]
+  },
+  {
+    "key": "deserto",
+    "parent": "paesaggio",
+    "synonyms": [
+      "desert"
+    ]
+  },
+  {
+    "key": "lago",
+    "parent": "paesaggio",
+    "synonyms": [
+      "lake"
+    ]
+  },
+  {
+    "key": "isola",
+    "parent": "paesaggio",
+    "synonyms": [
+      "island"
+    ]
+  },
+  {
+    "key": "natura",
+    "parent": null,
+    "synonyms": [
+      "nature"
+    ]
+  },
+  {
+    "key": "pianta",
+    "parent": "essere vivente",
+    "synonyms": [
+      "piante",
+      "vegetale",
+      "vegetali",
+      "plant",
+      "plants"
+    ]
+  },
+  {
+    "key": "fiore",
+    "parent": "pianta",
+    "synonyms": [
+      "flower"
+    ]
+  },
+  {
+    "key": "albero",
+    "parent": "pianta",
+    "synonyms": [
+      "tree"
+    ]
+  },
+  {
+    "key": "palma",
+    "parent": "albero",
+    "synonyms": [
+      "palm"
+    ]
+  },
+  {
+    "key": "foglia",
+    "parent": "pianta",
+    "synonyms": [
+      "leaf"
+    ]
+  },
+  {
+    "key": "sole",
+    "parent": "natura",
+    "synonyms": [
+      "sun"
+    ]
+  },
+  {
+    "key": "luna",
+    "parent": "natura",
+    "synonyms": [
+      "moon"
+    ]
+  },
+  {
+    "key": "stella",
+    "parent": "natura",
+    "synonyms": [
+      "star"
+    ]
+  },
+  {
+    "key": "pianeta",
+    "parent": "natura",
+    "synonyms": [
+      "planet",
+      "spazio",
+      "space"
+    ]
+  },
+  {
+    "key": "sport",
+    "parent": null,
+    "synonyms": [
+      "sportivo"
+    ]
+  },
+  {
+    "key": "calcio",
+    "parent": "sport",
+    "synonyms": [
+      "pallone",
+      "pallone da calcio",
+      "calciatore",
+      "football",
+      "soccer"
+    ]
+  },
+  {
+    "key": "basket",
+    "parent": "sport",
+    "synonyms": [
+      "pallacanestro",
+      "basketball"
+    ]
+  },
+  {
+    "key": "tennis",
+    "parent": "sport",
+    "synonyms": []
+  },
+  {
+    "key": "surf",
+    "parent": "sport",
+    "synonyms": [
+      "surfista",
+      "tavola da surf",
+      "surfer"
+    ]
+  },
+  {
+    "key": "skateboard",
+    "parent": "sport",
+    "synonyms": [
+      "skate",
+      "skater"
+    ]
+  },
+  {
+    "key": "boxe",
+    "parent": "sport",
+    "synonyms": [
+      "pugilato",
+      "boxing"
+    ]
+  },
+  {
+    "key": "veicolo",
+    "parent": null,
+    "synonyms": [
+      "mezzo di trasporto",
+      "vehicle"
+    ]
+  },
+  {
+    "key": "auto",
+    "parent": "veicolo",
+    "synonyms": [
+      "automobile",
+      "macchina",
+      "car"
+    ]
+  },
+  {
+    "key": "moto",
+    "parent": "veicolo",
+    "synonyms": [
+      "motocicletta",
+      "motorbike",
+      "motorcycle"
+    ]
+  },
+  {
+    "key": "bicicletta",
+    "parent": "veicolo",
+    "synonyms": [
+      "bici",
+      "bike",
+      "bicycle"
+    ]
+  },
+  {
+    "key": "aereo",
+    "parent": "veicolo",
+    "synonyms": [
+      "airplane",
+      "plane"
+    ]
+  },
+  {
+    "key": "barca",
+    "parent": "veicolo",
+    "synonyms": [
+      "barca a vela",
+      "nave",
+      "veliero",
+      "boat",
+      "ship"
+    ]
+  },
+  {
+    "key": "flotta",
+    "parent": "barca",
+    "synonyms": [
+      "flottiglia",
+      "fleet"
+    ]
+  },
+  {
+    "key": "treno",
+    "parent": "veicolo",
+    "synonyms": [
+      "train"
+    ]
+  },
+  {
+    "key": "cibo",
+    "parent": null,
+    "synonyms": [
+      "food"
+    ]
+  },
+  {
+    "key": "pizza",
+    "parent": "cibo",
+    "synonyms": []
+  },
+  {
+    "key": "frutta",
+    "parent": "cibo",
+    "synonyms": [
+      "frutto",
+      "fruit"
+    ]
+  },
+  {
+    "key": "gelato",
+    "parent": "cibo",
+    "synonyms": [
+      "ice cream"
+    ]
+  },
+  {
+    "key": "edificio",
+    "parent": null,
+    "synonyms": [
+      "palazzo",
+      "building"
+    ]
+  },
+  {
+    "key": "simbolo",
+    "parent": null,
+    "synonyms": [
+      "symbol"
+    ]
+  },
+  {
+    "key": "cuore",
+    "parent": "simbolo",
+    "synonyms": [
+      "heart"
+    ]
+  },
+  {
+    "key": "teschio",
+    "parent": "simbolo",
+    "synonyms": [
+      "skull"
+    ]
+  },
+  {
+    "key": "croce",
+    "parent": "simbolo",
+    "synonyms": [
+      "cross"
+    ]
+  },
+  {
+    "key": "fulmine",
+    "parent": "simbolo",
+    "synonyms": [
+      "lightning"
+    ]
+  },
+  {
+    "key": "smile",
+    "parent": "simbolo",
+    "synonyms": [
+      "smiley",
+      "faccina",
+      "emoji"
+    ]
+  },
+  {
+    "key": "musica",
+    "parent": null,
+    "synonyms": [
+      "music"
+    ]
+  },
+  {
+    "key": "chitarra",
+    "parent": "musica",
+    "synonyms": [
+      "guitar"
+    ]
+  },
+  {
+    "key": "oggetto",
+    "parent": null,
+    "synonyms": [
+      "object"
+    ]
+  },
+  {
+    "key": "logo del marchio",
+    "parent": null,
+    "synonyms": [
+      "logo",
+      "logo del brand",
+      "brand logo",
+      "marchio"
+    ]
+  },
+  {
+    "key": "astratto",
+    "parent": null,
+    "synonyms": [
+      "forme geometriche",
+      "abstract"
+    ]
+  }
+]

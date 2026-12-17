@@ -1,0 +1,590 @@
+{
+  "schema": "trovai_eval",
+  "description": "Domande difficili: grafiche, loghi, soggetti, negazioni, grandezze e frasi complesse. 'regole': devono uscire tutti gli attesi, nessun vietato e (se c'e') 'last' dopo gli altri. I prodotti si indicano con il titolo ('titolo:...') o lo SKU. Attese scritte dal report eval_checks del 17/12: da correggere se il catalogo cambia.",
+  "queries": [
+    {
+      "id": "G01",
+      "type": "regole",
+      "question": "scarpe con un puma",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black"
+      ],
+      "note": "logo Puma = logo e disegno"
+    },
+    {
+      "id": "G02",
+      "type": "regole",
+      "question": "sneakers con il disegno di un felino",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black"
+      ],
+      "note": "'felino' non e' nell'albero: Gemini deve arrivare a puma o animale"
+    },
+    {
+      "id": "G03",
+      "type": "regole",
+      "question": "scarpe con un albero",
+      "expected": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "albero Timberland: logo e disegno"
+    },
+    {
+      "id": "G04",
+      "type": "regole",
+      "question": "scarpe con una pianta",
+      "expected": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "albero sotto pianta"
+    },
+    {
+      "id": "G05",
+      "type": "regole",
+      "question": "scarpe con il disegno della natura",
+      "expected": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "pianta anche sotto natura (secondo nodo sopra)"
+    },
+    {
+      "id": "G06",
+      "type": "regole",
+      "question": "qualcosa con uno squalo",
+      "expected": [
+        "titolo:Sprayground Wallet Disappearing Shark",
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ],
+      "last": [
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ],
+      "note": "prima il piu' grande: portafoglio 67%, trolley 41%"
+    },
+    {
+      "id": "G07",
+      "type": "regole",
+      "question": "portafoglio con uno squalo",
+      "expected": [
+        "titolo:Sprayground Wallet Disappearing Shark"
+      ],
+      "vietati": [
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ]
+    },
+    {
+      "id": "G08",
+      "type": "regole",
+      "question": "qualcosa con un pesce",
+      "expected": [
+        "titolo:Sprayground Wallet Disappearing Shark",
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ],
+      "note": "squalo sotto pesce"
+    },
+    {
+      "id": "G09",
+      "type": "regole",
+      "question": "uno squalo grande",
+      "expected": [
+        "titolo:Sprayground Wallet Disappearing Shark",
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ],
+      "note": "tutti e due da un terzo del capo in su"
+    },
+    {
+      "id": "G10",
+      "type": "impossibili",
+      "question": "uno squalo piccolo",
+      "note": "nessuno squalo sotto il 15% del capo"
+    },
+    {
+      "id": "G11",
+      "type": "regole",
+      "question": "accappatoio con un cavallo",
+      "expected": [
+        "titolo:Polo Ralph Lauren Accappatoio Cotton Terry Long Bianco"
+      ]
+    },
+    {
+      "id": "G12",
+      "type": "regole",
+      "question": "qualcosa con un uomo a cavallo",
+      "expected": [
+        "titolo:Polo Ralph Lauren Accappatoio Cotton Terry Long Bianco"
+      ],
+      "note": "due soggetti nella stessa grafica"
+    },
+    {
+      "id": "G13",
+      "type": "regole",
+      "question": "magliette con un cuore",
+      "expected": [
+        "titolo:Arte Antwerp T-Shirt Cor Nera"
+      ],
+      "vietati": [
+        "titolo:Diesel T-Shirt T-Boxt-N14 Avorio"
+      ]
+    },
+    {
+      "id": "G14",
+      "type": "regole",
+      "question": "jeans con un cuore ricamato",
+      "expected": [
+        "titolo:Arte Antwerp Jeans Cor Uniform Denim Neri"
+      ]
+    },
+    {
+      "id": "G15",
+      "type": "regole",
+      "question": "jeans con la scritta ARTE",
+      "expected": [
+        "titolo:Arte Antwerp Jeans Cor Uniform Denim Neri"
+      ]
+    },
+    {
+      "id": "G16",
+      "type": "regole",
+      "question": "camicia con una stella ricamata",
+      "expected": [
+        "titolo:Laneus Camicia Overshirt Wool Boxy Fit Blu"
+      ]
+    },
+    {
+      "id": "G17",
+      "type": "impossibili",
+      "question": "camicia con una stella stampata",
+      "note": "la stella c'e' ma e' ricamata: la tecnica filtra"
+    },
+    {
+      "id": "G18",
+      "type": "regole",
+      "question": "scarpe con una volpe",
+      "expected": [
+        "titolo:Crocs Classic Clog Pokemon Poke Ball Multicolor"
+      ],
+      "note": "toppa Eevee letta come volpe"
+    },
+    {
+      "id": "G19",
+      "type": "regole",
+      "question": "scarpe con un animale",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black",
+        "titolo:Crocs Classic Clog Pokemon Poke Ball Multicolor"
+      ],
+      "vietati": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "animali: puma e volpe; l'albero non e' un animale"
+    },
+    {
+      "id": "G20",
+      "type": "regole",
+      "question": "scarpe con un essere vivente",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black",
+        "titolo:Crocs Classic Clog Pokemon Poke Ball Multicolor",
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "animali e piante"
+    },
+    {
+      "id": "G21",
+      "type": "impossibili",
+      "question": "felpa con il disegno di una persona"
+    },
+    {
+      "id": "G22",
+      "type": "regole",
+      "question": "trolley con il logo a forma di squalo",
+      "expected": [
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ],
+      "vietati": [
+        "titolo:Sprayground Wallet Disappearing Shark"
+      ],
+      "note": "#marchio: il portafoglio ha uno squalo disegnato, non il logo"
+    },
+    {
+      "id": "G23",
+      "type": "regole",
+      "question": "qualcosa che ha come logo un animale",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black",
+        "titolo:Polo Ralph Lauren Accappatoio Cotton Terry Long Bianco",
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern"
+      ],
+      "vietati": [
+        "titolo:Sprayground Wallet Disappearing Shark",
+        "titolo:Crocs Classic Clog Pokemon Poke Ball Multicolor",
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "loghi con animali; volpe Crocs e squalo del portafoglio sono disegni"
+    },
+    {
+      "id": "G24",
+      "type": "regole",
+      "question": "qualcosa con il logo di un essere vivente",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black",
+        "titolo:Polo Ralph Lauren Accappatoio Cotton Terry Long Bianco",
+        "titolo:Sprayground Trolley Carry-On New Ai Pattern",
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "vietati": [
+        "titolo:Sprayground Wallet Disappearing Shark",
+        "titolo:Crocs Classic Clog Pokemon Poke Ball Multicolor"
+      ]
+    },
+    {
+      "id": "G25",
+      "type": "impossibili",
+      "question": "qualcosa con uno squalo ma non come logo",
+      "note": "Sprayground ha lo squalo nel logo: tutti i suoi prodotti fuori (anche il portafoglio)"
+    },
+    {
+      "id": "G26",
+      "type": "impossibili",
+      "question": "scarpe con il disegno di un albero che non sia un logo",
+      "note": "ogni albero su un Timberland e' il logo"
+    },
+    {
+      "id": "G27",
+      "type": "impossibili",
+      "question": "accappatoio con un cavallo, non come logo",
+      "note": "Polo Ralph Lauren ha il cavallo nel logo"
+    },
+    {
+      "id": "G28",
+      "type": "impossibili",
+      "question": "scarpe con un animale ma non come logo",
+      "note": "volpe Crocs: Crocs ha un coccodrillo (animale) nel logo -> tutta la marca fuori; Puma idem"
+    },
+    {
+      "id": "G29",
+      "type": "impossibili",
+      "question": "un coccodrillo ma non il logo Lacoste",
+      "note": "nessun coccodrillo disegnato in catalogo; Lacoste non c'e'"
+    },
+    {
+      "id": "G30",
+      "type": "regole",
+      "question": "scarpe che non abbiano un albero come logo",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black"
+      ],
+      "vietati": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "via solo i prodotti con il logo-albero visibile"
+    },
+    {
+      "id": "G31",
+      "type": "regole",
+      "question": "scarpe senza alberi",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black"
+      ],
+      "vietati": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ]
+    },
+    {
+      "id": "G32",
+      "type": "regole",
+      "question": "qualcosa senza un cavallo come logo",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black"
+      ],
+      "vietati": [
+        "titolo:Polo Ralph Lauren Accappatoio Cotton Terry Long Bianco"
+      ],
+      "note": "non e' 'senza logo': Puma (logo puma) resta"
+    },
+    {
+      "id": "G33",
+      "type": "regole",
+      "question": "t-shirt con logo grande",
+      "expected": [
+        "titolo:Diesel T-Shirt T-Boxt-N14 Avorio"
+      ],
+      "vietati": [
+        "titolo:Arte Antwerp T-Shirt Cor Nera"
+      ]
+    },
+    {
+      "id": "G34",
+      "type": "regole",
+      "question": "magliette con un logo piccolo",
+      "expected": [
+        "titolo:Arte Antwerp T-Shirt Cor Nera"
+      ],
+      "vietati": [
+        "titolo:Diesel T-Shirt T-Boxt-N14 Avorio"
+      ]
+    },
+    {
+      "id": "G35",
+      "type": "regole",
+      "question": "zaino con logo grande",
+      "expected": [
+        "titolo:Rains Zaino Texel Cargo W3 Nero",
+        "titolo:Sprayground Backpack Boujee Bag 2"
+      ],
+      "vietati": [
+        "titolo:Oakley Zaino Latitude Flex Pack Dark Umber"
+      ]
+    },
+    {
+      "id": "G36",
+      "type": "regole",
+      "question": "zaino con un logo piccolo",
+      "expected": [
+        "titolo:Oakley Zaino Latitude Flex Pack Dark Umber"
+      ],
+      "vietati": [
+        "titolo:Rains Zaino Texel Cargo W3 Nero",
+        "titolo:Sprayground Backpack Boujee Bag 2"
+      ],
+      "note": "logo piccolo detto da Gemini (riquadro scartato prima della correzione)"
+    },
+    {
+      "id": "G37",
+      "type": "regole",
+      "question": "berretto con logo ricamato",
+      "expected": [
+        "titolo:Diesel Berretto K-Coder Avorio"
+      ]
+    },
+    {
+      "id": "G38",
+      "type": "regole",
+      "question": "polo con logo ricamato",
+      "expected": [
+        "titolo:Diesel Polo K-Vilnius Nera"
+      ],
+      "vietati": [
+        "titolo:Diana Studio Polo Lana Con Bottoni Nera"
+      ],
+      "note": "la polo Diana e' ricamata ma senza logo"
+    },
+    {
+      "id": "G39",
+      "type": "regole",
+      "question": "felpa con logo piccolo sul petto",
+      "expected": [
+        "titolo:Oakley Felpa Con Cappuccio Dual Graphite"
+      ],
+      "vietati": [
+        "titolo:Laneus Felpa Con Cappuccio Boxy Jacquard Blu"
+      ],
+      "note": "Laneus: loghi sulla manica"
+    },
+    {
+      "id": "G40",
+      "type": "regole",
+      "question": "felpa con logo sulla manica",
+      "expected": [
+        "titolo:Laneus Felpa Con Cappuccio Boxy Jacquard Blu"
+      ],
+      "vietati": [
+        "titolo:Oakley Felpa Con Cappuccio Dual Graphite"
+      ]
+    },
+    {
+      "id": "G41",
+      "type": "regole",
+      "question": "borsa The North Face con logo bianco",
+      "expected": [
+        "titolo:The North Face Borsa Base Camp Duffel Extra Small Nera"
+      ]
+    },
+    {
+      "id": "G42",
+      "type": "regole",
+      "question": "gilet con logo ricamato sul petto",
+      "expected": [
+        "titolo:The North Face Vest Nuptse Retro 1996 Nero"
+      ]
+    },
+    {
+      "id": "G43",
+      "type": "regole",
+      "question": "slip con logo grande",
+      "expected": [
+        "titolo:Polo Ralph Lauren Slip 3-Pack Nero"
+      ]
+    },
+    {
+      "id": "G44",
+      "type": "regole",
+      "question": "felpe senza logo",
+      "expected": [],
+      "vietati": [
+        "titolo:Oakley Felpa Con Cappuccio Dual Graphite",
+        "titolo:Laneus Felpa Con Cappuccio Boxy Jacquard Blu"
+      ],
+      "note": "nessun atteso noto: conta solo che le felpe con logo non escano"
+    },
+    {
+      "id": "X01",
+      "type": "regole",
+      "question": "vorrei delle ciabatte, marroni, numero 43, possibilmente sotto i 100 euro",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "note": "A10 scritta lunga"
+    },
+    {
+      "id": "X02",
+      "type": "regole",
+      "question": "ciabbate marone n 43",
+      "expected": [
+        "ean:4067707977185"
+      ],
+      "note": "A10 con errori di battitura"
+    },
+    {
+      "id": "X03",
+      "type": "regole",
+      "question": "felpa con capucio blu",
+      "expected": [
+        "ean:8056662547904"
+      ],
+      "note": "A02 con errori"
+    },
+    {
+      "id": "X04",
+      "type": "regole",
+      "question": "non mi interessano le felpe nere: cerco una felpa grigia, taglia S, massimo 150€",
+      "expected": [
+        "ean:8051731162194"
+      ],
+      "note": "A01 con una negazione in piu'"
+    },
+    {
+      "id": "X05",
+      "type": "regole",
+      "question": "scarpe per la pioggia ma non stivali",
+      "expected": [
+        "ean:5063421501612",
+        "ean:0195022002719"
+      ],
+      "vietati": [
+        "ean:5063447331439",
+        "ean:7333250704286"
+      ],
+      "note": "D07 meno D08"
+    },
+    {
+      "id": "X06",
+      "type": "regole",
+      "question": "occhiali da sole gialli oppure marroni",
+      "expected": [
+        "ean:5713658005093",
+        "ean:5713658005123",
+        "ean:5713658006588",
+        "ean:5713658007394"
+      ],
+      "note": "C25 + C24"
+    },
+    {
+      "id": "X07",
+      "type": "regole",
+      "question": "un giubbotto imbottito, nero, col cappuccio, niente marrone",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8056891346330",
+        "ean:5715793079229"
+      ],
+      "note": "D15"
+    },
+    {
+      "id": "X08",
+      "type": "regole",
+      "question": "mi servono degli scarponcini o sneakers impermeabili per il trekking",
+      "expected": [
+        "ean:0195022002719"
+      ],
+      "note": "O02/D12"
+    },
+    {
+      "id": "X09",
+      "type": "regole",
+      "question": "Timberland da barca da donna",
+      "expected": [
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "vietati": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone"
+      ],
+      "note": "genere + marca + tipo"
+    },
+    {
+      "id": "X10",
+      "type": "regole",
+      "question": "sneakers Puma con il logo nero",
+      "expected": [
+        "titolo:Puma Sneakers Speedcat Ballet White/Black"
+      ]
+    },
+    {
+      "id": "X11",
+      "type": "regole",
+      "question": "trolley da cabina Sprayground",
+      "expected": [
+        "ean:0195029076119",
+        "ean:0195029076089"
+      ],
+      "note": "D13 con marca"
+    },
+    {
+      "id": "X12",
+      "type": "impossibili",
+      "question": "felpa Lacoste con coccodrillo",
+      "note": "marca assente"
+    },
+    {
+      "id": "X13",
+      "type": "regole",
+      "question": "scarpe Timberland senza logo",
+      "expected": [],
+      "vietati": [
+        "titolo:Timberland Scarpa Boat Authentic Marrone",
+        "titolo:Timberland Scarpa Da Barca Woman Authentic Rootbeer",
+        "titolo:Timberland Scarpa Da Barca Women's Stone Street Burgundy",
+        "titolo:Timberland Scarpe Da Barca Women's Noreen Medium Brown"
+      ],
+      "note": "le Timberland con il logo-albero visibile non escono (una Authentic senza logo letto puo' uscire)"
+    }
+  ]
+}

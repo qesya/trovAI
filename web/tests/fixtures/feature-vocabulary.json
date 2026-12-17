@@ -1,0 +1,907 @@
+[
+  {
+    "key": "impermeabile",
+    "kind": "caratteristica",
+    "label": "impermeabile",
+    "query_terms": [
+      "impermeabil*",
+      "waterproof",
+      "water proof",
+      "rainproof",
+      "gore tex",
+      "goretex",
+      "gtx",
+      "pioggia",
+      "piov*",
+      "resistent* all acqua",
+      "resiste all acqua",
+      "a prova d acqua",
+      "idrorepellent*",
+      "anti acqua",
+      "antiacqua",
+      "water resistant"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "antivento",
+    "kind": "caratteristica",
+    "label": "antivento",
+    "query_terms": [
+      "antivento",
+      "anti vento",
+      "frangivento",
+      "windproof",
+      "wind proof",
+      "windstopper",
+      "wind resistant",
+      "resistent* al vento",
+      "per il vento",
+      "contro il vento",
+      "ventos*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "termico",
+    "kind": "caratteristica",
+    "label": "termico",
+    "query_terms": [
+      "termic*",
+      "thermal",
+      "thermo",
+      "isolant*",
+      "isolamento termico"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "traspirante",
+    "kind": "caratteristica",
+    "label": "traspirante",
+    "query_terms": [
+      "traspir*",
+      "breathable",
+      "lascia respirare",
+      "lasciano respirare"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "antiscivolo",
+    "kind": "caratteristica",
+    "label": "antiscivolo",
+    "query_terms": [
+      "antiscivolo",
+      "anti scivolo",
+      "non scivol*",
+      "antislip",
+      "anti slip",
+      "slip resistant",
+      "grip"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "elasticizzato",
+    "kind": "caratteristica",
+    "label": "elasticizzato",
+    "query_terms": [
+      "elasticizzat*",
+      "stretch",
+      "elasticita"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "lavabile in lavatrice",
+    "kind": "caratteristica",
+    "label": "lavabile in lavatrice",
+    "query_terms": [
+      "lavabil* in lavatrice",
+      "si lava in lavatrice",
+      "lavatrice",
+      "machine washable"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "imbottito",
+    "kind": "caratteristica",
+    "label": "imbottito",
+    "query_terms": [
+      "imbottit*",
+      "imbottitura",
+      "padded",
+      "insulated",
+      "ovattat*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "prestazioni"
+  },
+  {
+    "key": "cappuccio",
+    "kind": "caratteristica",
+    "label": "con cappuccio",
+    "query_terms": [
+      "cappucci*",
+      "incappucciat*",
+      "hood",
+      "hooded",
+      "hoodie*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "collo"
+  },
+  {
+    "key": "zip",
+    "kind": "caratteristica",
+    "label": "con zip",
+    "query_terms": [
+      "zip",
+      "zip up",
+      "full zip",
+      "half zip",
+      "cerniera",
+      "cerniere",
+      "lampo",
+      "chiusura lampo",
+      "zippat*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "chiusura"
+  },
+  {
+    "key": "lacci",
+    "kind": "caratteristica",
+    "label": "con lacci",
+    "query_terms": [
+      "lacci",
+      "laccio",
+      "stringhe",
+      "stringat*",
+      "allacciat*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "chiusura"
+  },
+  {
+    "key": "tasche",
+    "kind": "caratteristica",
+    "label": "con tasche",
+    "query_terms": [
+      "tasca",
+      "tasche",
+      "taschino",
+      "taschini"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "dettagli"
+  },
+  {
+    "key": "collo alto",
+    "kind": "caratteristica",
+    "label": "a collo alto",
+    "query_terms": [
+      "collo alto",
+      "turtleneck",
+      "mock neck",
+      "lupett*",
+      "dolcevit*",
+      "roll neck",
+      "rollneck"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "collo"
+  },
+  {
+    "key": "vita alta",
+    "kind": "caratteristica",
+    "label": "a vita alta",
+    "query_terms": [
+      "vita alta",
+      "high waist*",
+      "high rise"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "vita"
+  },
+  {
+    "key": "a righe",
+    "kind": "caratteristica",
+    "label": "a righe",
+    "query_terms": [
+      "a righe",
+      "rigat*",
+      "striped",
+      "stripes"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "a quadri",
+    "kind": "caratteristica",
+    "label": "a quadri",
+    "query_terms": [
+      "a quadri",
+      "quadrettat*",
+      "scozzes*",
+      "tartan"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "a fiori",
+    "kind": "caratteristica",
+    "label": "a fiori",
+    "query_terms": [
+      "a fiori",
+      "fiorat*",
+      "floreal*",
+      "floral"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "girocollo",
+    "kind": "caratteristica",
+    "label": "girocollo",
+    "query_terms": [
+      "girocoll*",
+      "collo rotond*",
+      "collo tond*",
+      "scollo rotond*",
+      "scollo tond*",
+      "collo basso",
+      "crew neck",
+      "crewneck",
+      "round neck"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "collo"
+  },
+  {
+    "key": "scollo a v",
+    "kind": "caratteristica",
+    "label": "con scollo a V",
+    "query_terms": [
+      "scollo a v",
+      "collo a v",
+      "scollatura a v",
+      "v neck",
+      "vneck"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "collo"
+  },
+  {
+    "key": "colletto",
+    "kind": "caratteristica",
+    "label": "con colletto",
+    "query_terms": [
+      "colletto",
+      "collett*",
+      "collo polo",
+      "colletto polo",
+      "collo a camicia",
+      "collo classico",
+      "collar",
+      "polo collar",
+      "shirt collar"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "collo"
+  },
+  {
+    "key": "maniche corte",
+    "kind": "caratteristica",
+    "label": "a maniche corte",
+    "query_terms": [
+      "manic* cort*",
+      "mezz* manic*",
+      "short sleeve*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "maniche"
+  },
+  {
+    "key": "maniche lunghe",
+    "kind": "caratteristica",
+    "label": "a maniche lunghe",
+    "query_terms": [
+      "manic* lung*",
+      "long sleeve*",
+      "longsleeve"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "maniche"
+  },
+  {
+    "key": "senza maniche",
+    "kind": "caratteristica",
+    "label": "senza maniche",
+    "query_terms": [
+      "senza maniche",
+      "smanicat*",
+      "sleeveless"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "maniche"
+  },
+  {
+    "key": "maniche a tre quarti",
+    "kind": "caratteristica",
+    "label": "a maniche a tre quarti",
+    "query_terms": [
+      "manic* a tre quarti",
+      "manic* 3 4",
+      "three quarter sleeve*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "maniche"
+  },
+  {
+    "key": "bottoni",
+    "kind": "caratteristica",
+    "label": "con bottoni",
+    "query_terms": [
+      "bottoni",
+      "abbottonat*",
+      "con i bottoni",
+      "button up",
+      "button down"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "chiusura"
+  },
+  {
+    "key": "strappo",
+    "kind": "caratteristica",
+    "label": "con chiusura a strappo",
+    "query_terms": [
+      "strappo",
+      "velcro",
+      "chiusura a strappo"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "chiusura"
+  },
+  {
+    "key": "slip on",
+    "kind": "caratteristica",
+    "label": "slip-on (da infilare)",
+    "query_terms": [
+      "slip on",
+      "slipon",
+      "da infilare",
+      "senza allacciatura"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "chiusura"
+  },
+  {
+    "key": "slim",
+    "kind": "caratteristica",
+    "label": "slim (aderente)",
+    "query_terms": [
+      "slim",
+      "slim fit",
+      "aderent*",
+      "attillat*",
+      "stretto",
+      "stretti",
+      "skinny"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "vestibilita"
+  },
+  {
+    "key": "regular",
+    "kind": "caratteristica",
+    "label": "regular (vestibilita' classica)",
+    "query_terms": [
+      "regular",
+      "regular fit",
+      "vestibilita regolare",
+      "vestibilita classica"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "vestibilita"
+  },
+  {
+    "key": "oversize",
+    "kind": "caratteristica",
+    "label": "oversize (ampio)",
+    "query_terms": [
+      "oversize*",
+      "over size",
+      "ampi*",
+      "loose",
+      "relaxed",
+      "boxy",
+      "baggy"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "vestibilita"
+  },
+  {
+    "key": "crop",
+    "kind": "caratteristica",
+    "label": "corto (crop)",
+    "query_terms": [
+      "crop",
+      "cropped",
+      "corto in vita",
+      "sopra l ombelico"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "lunghezza"
+  },
+  {
+    "key": "midi",
+    "kind": "caratteristica",
+    "label": "lunghezza midi",
+    "query_terms": [
+      "midi",
+      "sotto il ginocchio",
+      "a meta polpaccio"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "lunghezza"
+  },
+  {
+    "key": "maxi",
+    "kind": "caratteristica",
+    "label": "lungo (maxi)",
+    "query_terms": [
+      "maxi",
+      "lung* fino ai piedi",
+      "lung* fino alla caviglia"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "lunghezza"
+  },
+  {
+    "key": "vita bassa",
+    "kind": "caratteristica",
+    "label": "a vita bassa",
+    "query_terms": [
+      "vita bassa",
+      "low rise",
+      "low waist"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "vita"
+  },
+  {
+    "key": "tinta unita",
+    "kind": "caratteristica",
+    "label": "in tinta unita",
+    "query_terms": [
+      "tinta unita",
+      "monocolor*",
+      "senza fantasi*",
+      "plain"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "a pois",
+    "kind": "caratteristica",
+    "label": "a pois",
+    "query_terms": [
+      "pois",
+      "a pois",
+      "a pallini",
+      "polka dot*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "animalier",
+    "kind": "caratteristica",
+    "label": "animalier",
+    "query_terms": [
+      "animalier",
+      "leopardat*",
+      "zebrat*",
+      "maculat*",
+      "pitonat*",
+      "leopard*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "mimetico",
+    "kind": "caratteristica",
+    "label": "mimetico",
+    "query_terms": [
+      "mimetic*",
+      "camouflage",
+      "camo"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "jacquard",
+    "kind": "caratteristica",
+    "label": "jacquard",
+    "query_terms": [
+      "jacquard*",
+      "jaquard*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "fantasia"
+  },
+  {
+    "key": "tessuto a coste",
+    "kind": "caratteristica",
+    "label": "a coste",
+    "query_terms": [
+      "a coste",
+      "costine",
+      "costin*",
+      "lavorazione a coste",
+      "tessuto a coste",
+      "rib knit",
+      "ribbed",
+      "a costa"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "lavorazione"
+  },
+  {
+    "key": "trapuntato",
+    "kind": "caratteristica",
+    "label": "trapuntato",
+    "query_terms": [
+      "trapuntat*",
+      "quilted",
+      "matelasse*",
+      "matelassé"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "lavorazione"
+  },
+  {
+    "key": "con stampa",
+    "kind": "caratteristica",
+    "label": "con stampa o grafica",
+    "query_terms": [
+      "stampa",
+      "stampat*",
+      "grafic*",
+      "print",
+      "printed",
+      "con disegno",
+      "con scritta"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "decorazioni"
+  },
+  {
+    "key": "ricamato",
+    "kind": "caratteristica",
+    "label": "con ricamo",
+    "query_terms": [
+      "ricam*",
+      "embroider*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "decorazioni"
+  },
+  {
+    "key": "con logo",
+    "kind": "caratteristica",
+    "label": "con logo in vista",
+    "query_terms": [
+      "logo",
+      "loghi",
+      "logo in vista",
+      "logo visibile",
+      "logato",
+      "logata",
+      "logati",
+      "logate",
+      "logo stampat*",
+      "stampa del logo",
+      "stampa logo",
+      "logo print",
+      "printed logo"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "decorazioni",
+    "contiene": [
+      "logo piccolo",
+      "logo standard",
+      "logo grande"
+    ]
+  },
+  {
+    "key": "logo piccolo",
+    "kind": "caratteristica",
+    "label": "con logo piccolo",
+    "query_terms": [
+      "logo piccol*",
+      "piccol* logo",
+      "mini logo",
+      "small logo",
+      "micro logo",
+      "logo discret*",
+      "logo piccino"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "logo"
+  },
+  {
+    "key": "logo standard",
+    "kind": "caratteristica",
+    "label": "con logo standard",
+    "query_terms": [
+      "logo standard",
+      "logo medi*",
+      "logo normal*",
+      "logo classic*",
+      "logo di media grandezza"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "logo"
+  },
+  {
+    "key": "logo grande",
+    "kind": "caratteristica",
+    "label": "con logo grande",
+    "query_terms": [
+      "logo grand*",
+      "grand* logo",
+      "maxi logo",
+      "big logo",
+      "logo oversize",
+      "logone",
+      "logo enorme",
+      "logo in evidenza"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "logo"
+  },
+  {
+    "key": "con applicazioni",
+    "kind": "caratteristica",
+    "label": "con applicazioni",
+    "query_terms": [
+      "applicazion*",
+      "topp*",
+      "patch*",
+      "borchi*",
+      "paillettes",
+      "paillette",
+      "strass",
+      "perline"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "decorazioni"
+  },
+  {
+    "key": "coulisse",
+    "kind": "caratteristica",
+    "label": "con coulisse",
+    "query_terms": [
+      "coulisse",
+      "cordino",
+      "cordin*",
+      "drawstring",
+      "laccetti"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "dettagli"
+  },
+  {
+    "key": "foderato",
+    "kind": "caratteristica",
+    "label": "foderato",
+    "query_terms": [
+      "foderat*",
+      "fodera",
+      "con la fodera",
+      "lined"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "dettagli"
+  },
+  {
+    "key": "elegante",
+    "kind": "stile",
+    "label": "elegante",
+    "query_terms": [
+      "elegant*",
+      "matrimonio",
+      "cerimoni*",
+      "formale",
+      "raffinat*",
+      "di classe",
+      "gala",
+      "cocktail",
+      "sartorial*"
+    ],
+    "opposites": [
+      "sportivo",
+      "streetwear",
+      "outdoor"
+    ],
+    "simili": [],
+    "gruppo": null
+  },
+  {
+    "key": "sportivo",
+    "kind": "stile",
+    "label": "sportivo",
+    "query_terms": [
+      "sportiv*",
+      "palestra",
+      "running",
+      "corsa",
+      "allenamento",
+      "fitness",
+      "sport"
+    ],
+    "opposites": [
+      "elegante"
+    ],
+    "simili": [
+      "outdoor",
+      "streetwear"
+    ],
+    "gruppo": null
+  },
+  {
+    "key": "streetwear",
+    "kind": "stile",
+    "label": "streetwear",
+    "query_terms": [
+      "streetwear",
+      "street style",
+      "urban*"
+    ],
+    "opposites": [
+      "elegante"
+    ],
+    "simili": [
+      "sportivo"
+    ],
+    "gruppo": null
+  },
+  {
+    "key": "outdoor",
+    "kind": "stile",
+    "label": "outdoor",
+    "query_terms": [
+      "outdoor",
+      "trekking",
+      "montagna",
+      "escursion*",
+      "hiking"
+    ],
+    "opposites": [
+      "elegante"
+    ],
+    "simili": [
+      "sportivo"
+    ],
+    "gruppo": null
+  },
+  {
+    "key": "estivo",
+    "kind": "caratteristica",
+    "label": "estivo",
+    "query_terms": [
+      "estat*",
+      "estiv*",
+      "al mare",
+      "per il mare",
+      "spiaggia",
+      "per il caldo"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "stagione"
+  },
+  {
+    "key": "invernale",
+    "kind": "caratteristica",
+    "label": "invernale",
+    "query_terms": [
+      "invern*",
+      "sulla neve",
+      "per la neve"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "stagione"
+  },
+  {
+    "key": "primaverile",
+    "kind": "caratteristica",
+    "label": "primaverile",
+    "query_terms": [
+      "primaver*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "stagione"
+  },
+  {
+    "key": "autunnale",
+    "kind": "caratteristica",
+    "label": "autunnale",
+    "query_terms": [
+      "autunn*"
+    ],
+    "opposites": [],
+    "simili": [],
+    "gruppo": "stagione"
+  }
+]

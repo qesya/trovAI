@@ -1,0 +1,13 @@
+# Impostazioni locali del sito TrovAI. Non pubblicare mai questo file su GitHub.
+
+# Chiave Gemini: la stessa che usa la pipeline.
+GEMINI_API_KEY=INCOLLA_QUI_LA_CHIAVE_GEMINI
+GEMINI_MODEL=gemini-3.1-flash-lite
+
+# Database Supabase: la stessa stringa di connessione della pipeline
+# (Session pooler, porta 5432), con la password vera e senza parentesi quadre.
+DATABASE_URL=INCOLLA_QUI_LA_STRINGA_DI_CONNESSIONE
+
+APP_DEBUG=true
+SITE_NAME=TrovAI
+AWIN_LINK_BUILDER_ENABLED=false

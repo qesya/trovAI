@@ -1,0 +1,219 @@
+{
+  "date": "2026-11-24T18:14:16.171Z",
+  "schema": "trovai_eval",
+  "gemini": true,
+  "vectors": true,
+  "model": "gemini-3.1-flash-lite",
+  "compared_with": "2026-11-23T01-01-06.json",
+  "summary": {
+    "descrittive": {
+      "domande": 2,
+      "precisione_primi_5": 0.4,
+      "atteso_nei_primi_5": 0.5,
+      "posizione_media_primo_atteso": 2,
+      "mrr": 0.25,
+      "nessun_risultato_per_errore": 1,
+      "impossibili_corrette": null,
+      "senza_gemini": 2,
+      "con_vettori": 0,
+      "rimandate": 1,
+      "sbagliate": 0
+    },
+    "totale": {
+      "domande": 2,
+      "precisione_primi_5": 0.4,
+      "atteso_nei_primi_5": 0.5,
+      "posizione_media_primo_atteso": 2,
+      "mrr": 0.25,
+      "nessun_risultato_per_errore": 1,
+      "impossibili_corrette": null,
+      "senza_gemini": 2,
+      "con_vettori": 0,
+      "rimandate": 1,
+      "sbagliate": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "type": "descrittive",
+      "question": "piumino",
+      "expected": [
+        "ean:5400892247746",
+        "ean:8503419653291",
+        "ean:8056891346330",
+        "ean:5715793079229",
+        "ean:0197804097241",
+        "ean:5711453563022"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": false,
+      "ms": 19474,
+      "results": 8,
+      "saysNone": false,
+      "precision": 0.8,
+      "firstRank": 2,
+      "message": "Ho trovato 8 articoli compatibili, ordinati per pertinenza.",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "sottocategoria": null,
+        "product_type": "abbigliamento",
+        "required_features": "imbottito",
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": null,
+        "occasion_nodes": null,
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": null,
+        "occasion_order": null
+      },
+      "top": [
+        {
+          "sku": "ean:4573693013184",
+          "title": "Gilet Crewneck Button",
+          "expected": false
+        },
+        {
+          "sku": "ean:8056891346330",
+          "title": "Giacca Puff Storm",
+          "expected": true
+        },
+        {
+          "sku": "ean:5400892247746",
+          "title": "Giacca Puffer Hooded",
+          "expected": true
+        },
+        {
+          "sku": "ean:0197804097241",
+          "title": "Gilet Nuptse Retro 1996",
+          "expected": true
+        },
+        {
+          "sku": "ean:8503419653291",
+          "title": "Giacca Bomber Puffer Stand Collar Neck Down",
+          "expected": true
+        },
+        {
+          "sku": "ean:5715793079229",
+          "title": "Giacca Long Puffer Sarna Long W4T4",
+          "expected": true
+        },
+        {
+          "sku": "ean:5711453563022",
+          "title": "Giacca Puffer Sapax",
+          "expected": true
+        },
+        {
+          "sku": "ean:4573693013610",
+          "title": "Gilet Crewneck Button Down",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "type": "descrittive",
+      "question": "outfit da montagna",
+      "expected": [
+        "ean:0195022002719",
+        "ean:0199727040830",
+        "ean:0197804097241",
+        "ean:5400892247746",
+        "ean:5715793079229",
+        "ean:8056891346330",
+        "ean:8503419653291"
+      ],
+      "gemini": false,
+      "vectors": false,
+      "alternatives": false,
+      "retry": true,
+      "ms": 12729,
+      "results": 0,
+      "saysNone": true,
+      "precision": 0,
+      "firstRank": null,
+      "message": "In questo momento tantissime persone stanno usando la ricerca intelligente. Sto riprovando…",
+      "filters": {
+        "search_keywords": null,
+        "in_stock_only": true,
+        "excluded_color": null,
+        "excluded_material": null,
+        "excluded_brand": null,
+        "excluded_sottocategoria": null,
+        "excluded_product_type": null,
+        "excluded_merchant": null,
+        "excluded_gender": null,
+        "required_features": null,
+        "excluded_features": null,
+        "styles": null,
+        "excluded_styles": null,
+        "similar_styles": null,
+        "opposite_styles": null,
+        "occasions": null,
+        "excluded_occasions": null,
+        "occasion_scope": null,
+        "occasion_steps": null,
+        "other_features": null,
+        "unwanted_features": null,
+        "type_terms": null,
+        "similar_terms": null,
+        "facet_mode": true,
+        "formality": null,
+        "excluded_formality": null,
+        "aesthetics": null,
+        "excluded_aesthetics": null,
+        "conditions": null,
+        "excluded_conditions": null,
+        "preferred_features": "invernale",
+        "occasion_nodes": "montagna",
+        "excluded_occasion_nodes": null,
+        "occasion_confidence": "alta",
+        "occasion_order": {
+          "exact": [
+            "montagna",
+            "sci"
+          ],
+          "general": [
+            "attivita all'aperto"
+          ],
+          "related": [
+            "campeggio",
+            "trekking"
+          ],
+          "conditions": [
+            "freddo"
+          ]
+        }
+      },
+      "top": []
+    }
+  ]
+}
