@@ -1,14 +1,15 @@
 import "server-only";
-import { GoogleGenAI, Type, type Schema } from "@google/genai";
+import { Type, type Schema } from "@google/genai";
+import { type ColorTreeRow, applyColorTree } from "../colors.ts";
 import type { Filters } from "../types";
 import { getSetting, requireSetting } from "./config";
 import { query } from "./db";
+import { filtersFromAI } from "./filters-call.ts";
 import { type CategoryTerm, compileCategoryTerms } from "./fallback.ts";
 import { compileVocabulary, type FeatureGroup, type VocabularyEntry } from "./features.ts";
 import { cacheKey, createResponseCache, normalizeQuestion } from "./gemini-cache.ts";
-import { describeGeminiError } from "./gemini-errors.ts";
-import { clientsFor, type GeminiClients, withFallback } from "./gemini-fallback.ts";
-import { buildPrompt, buildSimilarPrompt, type SimilarInfo, type Vocabulary } from "./gemini-prompt.ts";
+import { type AIClient, aiClient, lenientJson } from "./ai-client.ts";
+import { aiShadeNames, buildPrompt, buildSimilarPrompt, type SimilarInfo, type Vocabulary } from "./gemini-prompt.ts";
 import { compilePrintTree, type PrintSubjectRow } from "./prints.ts";
 import { withCatalogProductType } from "./search-core";
 
@@ -16,15 +17,15 @@ export type { Vocabulary } from "./gemini-prompt.ts";
 
 // Estrazione dei filtri strutturati con Gemini (porting di extract_all_feed_parameters).
 
-const MODEL = getSetting("GEMINI_MODEL", "gemini-3.1-flash-lite")!;
-
-let clients: GeminiClients<GoogleGenAI> | null = null;
-function getClients(): GeminiClients<GoogleGenAI> {
-  if (!clients) {
-    clients = clientsFor(requireSetting("GEMINI_API_KEY"), getSetting("GEMINI_FALLBACK_API_KEY"),
-      (apiKey) => new GoogleGenAI({ apiKey }));
+// Client unico (ai-client.ts): modello, tempo massimo, nuovi tentativi, controllo dello schema.
+const clients = new Map<string, AIClient>();
+function clientFor(point: "filtri" | "domande_simili"): AIClient {
+  let client = clients.get(point);
+  if (!client) {
+    client = aiClient(point, requireSetting("GEMINI_API_KEY"), { fallbackKey: getSetting("GEMINI_FALLBACK_API_KEY") });
+    clients.set(point, client);
   }
-  return clients;
+  return client;
 }
 
 const str: Schema = { type: Type.STRING, nullable: true };
@@ -123,8 +124,19 @@ export async function catalogVocabulary(): Promise<Vocabulary> {
   );
   // Colori simili e nomi delle sfumature: ci sono solo con la pipeline aggiornata.
   const colorTables = new Set((await query<{ table_name: string }>(
-    "SELECT table_name FROM information_schema.columns WHERE table_schema = current_schema() AND ((table_name = 'color_similarity' AND column_name = 'similar_colors') OR (table_name = 'catalog_search' AND column_name = 'color_names'))",
+    "SELECT table_name FROM information_schema.columns WHERE table_schema = current_schema() AND ((table_name = 'color_similarity' AND column_name = 'similar_colors') OR (table_name = 'color_vocabulary' AND column_name = 'ambiguous_terms') OR (table_name = 'catalog_search' AND column_name = 'color_names'))",
   )).map((row) => row.table_name));
+  // Albero dei colori (tabella color_vocabulary della pipeline): se c'e', sostituisce quello di
+  // riserva in tutto il sito; se non si legge, resta quello di riserva.
+  if (colorTables.has("color_vocabulary")) {
+    try {
+      applyColorTree(await query<ColorTreeRow>(
+        "SELECT key, parent, shade, terms, ambiguous_terms, tones_sure, tones_possible FROM color_vocabulary WHERE enabled ORDER BY position, key",
+      ));
+    } catch (error) {
+      console.warn("Albero dei colori non letto, uso quello di riserva:", String(error).slice(0, 200));
+    }
+  }
   const similarRows = colorTables.has("color_similarity")
     ? await query<{ color: string; similar_colors: string[] }>("SELECT color, similar_colors FROM color_similarity WHERE enabled")
     : [];
@@ -187,6 +199,7 @@ function filterProperties(vocab: Vocabulary): Record<string, Schema> {
     ...FILTER_PROPERTIES,
     product_type: choice(vocab.productTypes),
     sottocategoria: choice(vocab.subcategories),
+    color_shade_name: choice(aiShadeNames(vocab.colors, vocab.colorNames ?? {})),
   };
 }
 
@@ -225,6 +238,7 @@ const FILTER_PROPERTIES: Record<string, Schema> = {
   color_tone: { type: Type.STRING, enum: ["chiaro", "medio", "scuro"], nullable: true },
   excluded_color_tone: { type: Type.STRING, enum: ["chiaro", "medio", "scuro"], nullable: true },
   color_shade: { type: Type.STRING, enum: ["chiaro", "medio", "scuro"], nullable: true },
+  color_word: str,
   size: str,
   material: str,
   material_logic: logic,
@@ -290,40 +304,16 @@ export async function extractFilters(
   }
   // Solo per i test: simula Gemini che non risponde (sovraccarico).
   if (getSetting("GEMINI_OUTAGE") === "1") return null;
-  const prompt = buildPrompt(userQuery, chatHistory, vocab);
+  // Senza chiave: ricerca a parole chiave, mai un errore tecnico all'utente.
+  if (!geminiConfigured()) return null;
   // Memoria: stessa domanda (senza differenze di maiuscole e spazi), stessa cronologia e
   // stesse liste del catalogo -> stessi filtri. GEMINI_CACHE=off la spegne (valutazione).
-  const useCache = getSetting("GEMINI_CACHE") !== "off";
-  const key = cacheKey(MODEL, buildPrompt(normalizeQuestion(userQuery), chatHistory.trim(), vocab));
-  const remembered = useCache ? responses.get(key) : undefined;
-  if (remembered) return remembered;
-  const maxRetries = 3;
-  for (let attempt = 0; attempt < maxRetries; attempt++) {
-    try {
-      const response = await withFallback(getClients(), (client) => client.models.generateContent({
-        model: MODEL,
-        contents: prompt,
-        // Temperatura 0: la stessa domanda da' sempre gli stessi filtri.
-        config: { responseMimeType: "application/json", responseSchema: responseSchema(vocab), temperature: 0 },
-      }));
-      const parsed = JSON.parse(response.text ?? "{}");
-      // Rete di sicurezza: la tipologia deve essere quella della sottocategoria nel catalogo.
-      if (!parsed || typeof parsed !== "object") return null;
-      const filters = withCatalogProductType(parsed as Filters, vocab.typeOfSubcategory);
-      if (useCache) responses.set(key, filters);
-      return filters;
-    } catch (error) {
-      // Sovraccarico o limite al minuto: si riprova. Limite giornaliero: inutile riprovare.
-      const info = describeGeminiError(error);
-      if (info.retryable && attempt < maxRetries - 1) {
-        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
-        continue;
-      }
-      console.error("Estrazione Gemini non riuscita:", info.text);
-      return null;
-    }
-  }
-  return null;
+  return filtersFromAI(() => clientFor("filtri"), {
+    prompt: buildPrompt(userQuery, chatHistory, vocab),
+    cachePrompt: buildPrompt(normalizeQuestion(userQuery), chatHistory.trim(), vocab),
+    schema: responseSchema(vocab),
+    typeOfSubcategory: vocab.typeOfSubcategory,
+  }, getSetting("GEMINI_CACHE") !== "off" ? responses : null);
 }
 
 const similarAnswers = createResponseCache<{ label: string; filters: Filters; part?: string }[]>();
@@ -339,7 +329,14 @@ export async function similarQuestions(
   if (getSetting("GEMINI_OUTAGE") === "1" || !geminiConfigured()) return null;
   const prompt = buildSimilarPrompt(question, chatHistory, vocab, info);
   const useCache = getSetting("GEMINI_CACHE") !== "off";
-  const key = cacheKey(MODEL, buildSimilarPrompt(normalizeQuestion(question), chatHistory.trim(), vocab, info));
+  let client: AIClient;
+  try {
+    client = clientFor("domande_simili");
+  } catch (error) {  // fornitore non valido: la ricerca resta valida, senza domande simili
+    console.error("Domande simili non disponibili:", String(error).slice(0, 200));
+    return null;
+  }
+  const key = cacheKey(client.model, buildSimilarPrompt(normalizeQuestion(question), chatHistory.trim(), vocab, info));
   const remembered = useCache ? similarAnswers.get(key) : undefined;
   if (remembered) return remembered;
   const schema: Schema = {
@@ -360,14 +357,13 @@ export async function similarQuestions(
     },
     required: ["domande"],
   };
-  for (let attempt = 0; attempt < 2; attempt++) {
+  {
     try {
-      const response = await withFallback(getClients(), (client) => client.models.generateContent({
-        model: MODEL,
+      const response = await client.generateContent({
         contents: prompt,
         config: { responseMimeType: "application/json", responseSchema: schema, temperature: 0 },
-      }));
-      const parsed = JSON.parse(response.text ?? "{}") as { domande?: { articolo?: unknown; domanda?: unknown; filtri?: unknown }[] };
+      });
+      const parsed = lenientJson(response.text ?? "{}") as { domande?: { articolo?: unknown; domanda?: unknown; filtri?: unknown }[] };
       const list = (parsed.domande ?? [])
         .filter((d) => typeof d.domanda === "string" && d.domanda.trim() && d.filtri && typeof d.filtri === "object")
         .slice(0, info.max * 2)
@@ -379,14 +375,8 @@ export async function similarQuestions(
       if (useCache) similarAnswers.set(key, list);
       return list;
     } catch (error) {
-      const info2 = describeGeminiError(error);
-      if (info2.retryable && attempt === 0) {
-        await new Promise((r) => setTimeout(r, 2000));
-        continue;
-      }
-      console.error("Domande simili Gemini non riuscite:", info2.text);
+      console.error("Domande simili con l'IA non riuscite:", String(error).slice(0, 300));
       return null;
     }
   }
-  return null;
 }

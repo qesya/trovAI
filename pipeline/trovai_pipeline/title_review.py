@@ -19,7 +19,8 @@ from google.genai import types
 
 from trovai_pipeline.config import load_secrets, project_root
 from trovai_pipeline.database import connect_database, database_settings
-from trovai_pipeline.gemini import RateLimiter, call_with_retry, gemini_client
+from trovai_pipeline.ai_client import ai_client, ai_settings
+from trovai_pipeline.gemini import RateLimiter
 from trovai_pipeline.schema import ensure_prodotti_table
 from trovai_pipeline.feed_cleaner import (
     _AGE_GROUP_RULES,
@@ -33,13 +34,9 @@ from trovai_pipeline.feed_cleaner import (
 from trovai_pipeline.awin_sync import feed_enrichment_settings
 
 
-MODEL_NAME = "gemini-3.5-flash-lite"
-# Free Tier: 15 generate_content requests/minuto per questo modello. Venti
-# prodotti in una richiesta riducono il numero totale di chiamate; 4,3 secondi
-# fra le richieste mantengono il ritmo sotto il limite anche su esecuzioni lunghe.
+# Venti prodotti in una richiesta riducono il numero totale di chiamate. Modello, ritmo e nuovi
+# tentativi vengono dalla configurazione del client unico (ai_client: IA_MODELLO_TITOLI...).
 BATCH_SIZE = 20
-MIN_SECONDS_BETWEEN_REQUESTS = 4.3
-MAX_RATE_LIMIT_RETRIES = 4
 TRAILING_WORDS = {"in", "di", "da", "con", "per", "e", "ed", "o", "and", "or", "with", "for", "made"}
 
 
@@ -156,9 +153,8 @@ Righe da controllare:\n""" + json.dumps(payload, ensure_ascii=False)
 
 def review_batch_with_retry(client: genai.Client, rows: list[dict[str, Any]], model: str,
                             limiter: RateLimiter | None = None) -> dict[int, dict[str, Any]]:
-    """Rispetta il rate limit e ritenta il medesimo blocco, senza saltarlo."""
-    return call_with_retry(lambda: review_batch(client, rows, model), limiter=limiter,
-                           max_retries=MAX_RATE_LIMIT_RETRIES)
+    """Un blocco: ritmo e nuovi tentativi sugli errori temporanei sono nel client unico (ai_client)."""
+    return review_batch(client, rows, model)
 
 
 def _safe_suggestion(value: Any, rules: Iterable[tuple[str, ...]]) -> str | None:
@@ -199,7 +195,7 @@ def run_review(*, apply: bool, limit: int) -> dict[str, int]:
     # Questo revisore e' indipendente dal modello configurato per importare il
     # feed: utilizza il modello Flash-Lite attualmente disponibile ai progetti
     # nuovi, salvo una scelta esplicita nel file dei segreti.
-    model = str(secrets.get("TITLE_REVIEW_MODEL", MODEL_NAME)).strip() or MODEL_NAME
+    model = ai_settings(secrets).model_for("titoli")
     stats = {"scanned": 0, "already_completed": 0, "queued": 0, "reviewed": 0, "updated": 0, "rejected": 0, "failed": 0}
 
     with connect_database(settings) as conn:
@@ -241,8 +237,8 @@ def run_review(*, apply: bool, limit: int) -> dict[str, int]:
         if not api_key:
             raise RuntimeError("Manca una chiave Gemini per la revisione titoli. Configura GEMINI_VISION_API_KEY o GEMINI_FEED_API_KEY.")
 
-        client = gemini_client(api_key)
-        limiter = RateLimiter(MIN_SECONDS_BETWEEN_REQUESTS)
+        client = ai_client("titoli", api_key)
+        limiter = None
         for start in range(0, len(candidates), BATCH_SIZE):
             batch = candidates[start:start + BATCH_SIZE]
             try:

@@ -36,7 +36,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Mapping
 
-from trovai_pipeline.database import write_with_reconnect
+from trovai_pipeline.database import prepare_schema, write_with_reconnect
 
 KINDS = ("caratteristica", "stile")
 SOURCES = ("testo", "gemini", "foto", "dati")
@@ -1004,6 +1004,10 @@ def ensure_feature_schema(conn) -> None:
     from trovai_pipeline.catalog_prints import ensure_print_schema
 
     ensure_print_schema(conn)
+    # Elenchi chiusi per grafiche e stili (Fase 1.2): pronti, non ancora usati.
+    from trovai_pipeline.tag_vocabularies import ensure_tag_vocabularies
+
+    ensure_tag_vocabularies(conn)
     # Tipi di articolo in cui la grandezza del logo non conta (logo_sizes.py).
     from trovai_pipeline.logo_sizes import ensure_logo_size_schema
 
@@ -1993,8 +1997,15 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
     graphic_keys = set(GRAPHIC_FEATURES) | set(LOGO_FEATURES)
     overridden = {(int(pid), feature): sha for pid, feature, sha in conn.execute(
         "SELECT product_id, feature, text_sha256 FROM catalog_feature_overrides").fetchall()}
+    from trovai_pipeline.pipeline_state import step_state
+
+    # Stato per prodotto (fatto / fallito / da rivedere): i "da rivedere" si saltano, con
+    # --solo-falliti si trattano solo i falliti.
+    state = step_state(conn, "caratteristiche")
     todo: list[tuple[int, str, str, list[Entry]]] = []
     for product_id, shop_text in sorted(shop_texts.items()):
+        if not state.selects(product_id):
+            continue
         # Gemini legge anche i materiali dichiarati e quello che si vede nelle foto: se cambiano,
         # si rilegge. I materiali sono dati del negozio (prova come il testo).
         text = shop_text + (f"\n{MATERIALS_PREFIX}{materials[product_id]}" if materials.get(product_id) else "")
@@ -2019,6 +2030,7 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
                        and not (product_id in neutral and e.key in SIZES)]
         if not needed or not comparable(text):
             stats.gia_controllati += 1
+            state.done([product_id])
             continue
         todo.append((product_id, text, sha, needed))
     if limit > 0:
@@ -2036,6 +2048,7 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
         except Exception as exc:  # errore registrato e conteggiato: i prodotti verranno ripresi
             stats.blocchi_falliti += 1
             failed_in_a_row += 1
+            state.failed([item[0] for item in batch], exc)
             from trovai_pipeline.gemini import is_temporary_error
 
             if is_temporary_error(exc):  # Gemini occupato o internet assente: non e' un errore del catalogo
@@ -2044,6 +2057,7 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
             else:
                 print(f"ERRORE Gemini caratteristiche {start + 1}-{start + len(batch)}: {type(exc).__name__}: "
                       f"{str(exc)[:200]}")
+            conn.commit()  # lo stato dei falliti resta salvato anche se ci si ferma qui
             if failed_in_a_row >= MAX_FAILED_BATCHES_IN_A_ROW:
                 raise RuntimeError("Gemini o internet non rispondono da alcuni minuti: caratteristiche interrotte, "
                                    "il lavoro fatto e' salvato.") from exc
@@ -2056,6 +2070,7 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
             image_of.setdefault(pid, []).append((pid, data, mime))
         for product_id, text, sha, needed in batch:
             if str(product_id) not in items:
+                state.failed([product_id], "nessuna risposta per questo prodotto")
                 continue  # senza risposta: verra' ripreso
             allowed = {e.key for e in needed}
             answer = items[str(product_id)]
@@ -2178,6 +2193,7 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
                 continue
             stats.prodotti_controllati += 1
             stats.voci_controllate += len(allowed)
+            state.done([product_id])
     stats.voci_aggiunte = len(promote_proposals(conn))
     stats.voci_di_gemini_senza_rilettura += mark_gemini_voices_checked(conn)
     stats.voci_in_contrasto_tolte = resolve_exclusive_features(conn)
@@ -2191,10 +2207,9 @@ def gemini_generate(api_key: str, model: str) -> Callable[[str], str]:
     """Chiamata a Gemini con risposta JSON a schema fisso e nuovi tentativi sugli errori temporanei."""
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
-    client = gemini_client(api_key)
-    limiter = RateLimiter()
+    client = ai_client("caratteristiche", api_key)
     schema = types.Schema(type=types.Type.ARRAY, items=types.Schema(
         type=types.Type.OBJECT, required=["id"], properties={
             "id": types.Schema(type=types.Type.STRING),
@@ -2243,14 +2258,14 @@ def gemini_generate(api_key: str, model: str) -> Callable[[str], str]:
                 })),
             })),
         }))
-    return _json_generator(client, model, schema, limiter)
+    return _json_generator(client, model, schema)
 
 
-def _json_generator(client: Any, model: str, schema: Any, limiter: Any) -> Callable[..., str]:
-    """generate(prompt, images=()): risposta JSON a schema fisso; le foto vanno dopo il testo."""
+def _json_generator(client: Any, model: str, schema: Any) -> Callable[..., str]:
+    """generate(prompt, images=()): risposta JSON a schema fisso; le foto vanno dopo il testo.
+    ``client`` e' un client unico (ai_client): ritmo, tempo massimo, nuovi tentativi e controllo
+    dello schema sono li'."""
     from google.genai import types
-
-    from trovai_pipeline.gemini import call_with_retry
 
     config = types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema, temperature=0)
 
@@ -2259,8 +2274,7 @@ def _json_generator(client: Any, model: str, schema: Any, limiter: Any) -> Calla
         from trovai_pipeline.catalog_facets import photo_parts
 
         contents += photo_parts(images, types)
-        response = call_with_retry(lambda: client.models.generate_content(model=model, contents=contents, config=config),
-                                   limiter=limiter)
+        response = client.models.generate_content(model=model, contents=contents, config=config)
         return response.text or "[]"
 
     return generate
@@ -2270,7 +2284,7 @@ def gemini_generate_feature_check(api_key: str, model: str) -> Callable[..., str
     """Seconda lettura della sola foto quando foto e negozio non sono d'accordo."""
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
     schema = types.Schema(type=types.Type.ARRAY, items=types.Schema(
         type=types.Type.OBJECT, required=["value", "presente", "confidenza"], properties={
@@ -2278,14 +2292,14 @@ def gemini_generate_feature_check(api_key: str, model: str) -> Callable[..., str
             "presente": types.Schema(type=types.Type.BOOLEAN),
             "confidenza": types.Schema(type=types.Type.INTEGER, minimum=0, maximum=100),
         }))
-    return _json_generator(gemini_client(api_key), model, schema, RateLimiter())
+    return _json_generator(ai_client("controllo_caratteristica", api_key), model, schema)
 
 
 def gemini_generate_boxes(api_key: str, model: str) -> Callable[..., str]:
     """Seconda domanda per i soli riquadri che mancano (grafica e capo), con le foto dei prodotti."""
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
     box = types.Schema(type=types.Type.ARRAY, items=types.Schema(type=types.Type.INTEGER))
     schema = types.Schema(type=types.Type.ARRAY, items=types.Schema(
@@ -2302,18 +2316,18 @@ def gemini_generate_boxes(api_key: str, model: str) -> Callable[..., str]:
                         type=types.Type.OBJECT, required=["nome", "riquadro"], properties={
                             "nome": types.Schema(type=types.Type.STRING), "riquadro": box}))})),
         }))
-    return _json_generator(gemini_client(api_key), model, schema, RateLimiter())
+    return _json_generator(ai_client("riquadri", api_key), model, schema)
 
 
 def gemini_logo_color_reread(api_key: str, model: str) -> Callable[[str, bytes, str], str]:
     """Seconda lettura del solo ritaglio del logo quando pixel e Gemini non danno lo stesso colore."""
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
     schema = types.Schema(type=types.Type.OBJECT, properties={
         "colori": types.Schema(type=types.Type.ARRAY, items=types.Schema(type=types.Type.STRING))})
-    generate = _json_generator(gemini_client(api_key), model, schema, RateLimiter())
+    generate = _json_generator(ai_client("colore_logo", api_key), model, schema)
     return lambda prompt, data, mime: generate(prompt, [(0, data, mime)])
 
 
@@ -2358,7 +2372,7 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
     with connect_database(settings) as conn:
         from trovai_pipeline.normalized_catalog import ensure_normalized_schema
 
-        ensure_normalized_schema(conn)  # crea le tabelle e la vista con features e styles
+        prepare_schema(conn, ensure_normalized_schema)  # crea le tabelle e la vista con features e styles
         result = apply_feature_rules(conn)
         if reread_graphics and use_gemini:
             result["grafiche_da_rileggere"] = forget_graphic_readings(conn)
@@ -2380,18 +2394,27 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
             from trovai_pipeline.image_embeddings import download_image
 
             check = gemini_generate_feature_check(api_key, model)
+            # --solo-falliti: si rifanno solo i prodotti falliti o da rivedere. Saltati i passaggi su tutto
+            # il catalogo che non riguardano loro (tipi di articolo, marche, ricontrolli sulle foto, stili
+            # vicini, etichette sospette); restano le regole sul database e quanto serve ai prodotti ripresi.
+            from trovai_pipeline.pipeline_state import only_failed
+
+            whole_catalog = not only_failed()
             # Tipi di articolo nuovi: il logo puo' essere piccolo o grande? (una chiamata per tutti)
             from trovai_pipeline.logo_sizes import classify_new_types, drop_sizes_on_neutral, gemini_generate_logo_sizes
 
-            result.update(classify_new_types(conn, gemini_generate_logo_sizes(api_key, model)))
+            if whole_catalog:
+                result.update(classify_new_types(conn, gemini_generate_logo_sizes(api_key, model)))
             result["grandezze_logo_tolte"] = result.get("grandezze_logo_tolte", 0) + drop_sizes_on_neutral(conn)
             # Marche nuove: cosa raffigura il loro logo, cercato sul web una volta per marca (prima di leggere
             # le grafiche, che lo usano per decidere se una figura e' il logo).
             from trovai_pipeline.brand_symbols import (find_brand_symbols, gemini_generate_brand_symbols,
                                                        gemini_generate_brand_symbols_offline)
 
-            result.update(find_brand_symbols(conn, gemini_generate_brand_symbols(api_key, model), reread=reread_brands,
-                                             offline=gemini_generate_brand_symbols_offline(api_key, model)))
+            if whole_catalog:
+                result.update(find_brand_symbols(conn, gemini_generate_brand_symbols(api_key, model),
+                                                 reread=reread_brands,
+                                                 offline=gemini_generate_brand_symbols_offline(api_key, model)))
             generate = gemini_generate(api_key, model)
             result.update(with_second_pass(lambda: enrich_features_with_gemini(
                 conn, generate, limit=limit, download=download_image, check_generate=check).as_dict()))
@@ -2403,13 +2426,16 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
             result["grandezze_logo_misurate"] = result.get("grandezze_logo_misurate", 0) + apply_measured_logo_sizes(conn)
             conn.commit()
             # Tutti i prodotti: voci del testo smentite dalla foto (seconda lettura solo dove serve).
-            result.update(check_shop_against_photo(conn, check, download_image))
+            if whole_catalog:
+                result.update(check_shop_against_photo(conn, check, download_image))
             # Vettori delle descrizioni delle stampe: sul sito ordinano le stampe che passano i filtri.
             result["vettori_stampe"] = _embed_prints(conn, secrets, limit)
             # Colore dei loghi controllato sui pixel del ritaglio (seconda lettura solo se non coincide).
             from trovai_pipeline.catalog_prints import check_logo_colors
 
-            result.update(check_logo_colors(conn, download_image, gemini_logo_color_reread(api_key, model), limit=limit))
+            if whole_catalog:
+                result.update(check_logo_colors(conn, download_image, gemini_logo_color_reread(api_key, model),
+                                                limit=limit))
             # Le vecchie occasioni (catalog_occasions.py) non si leggono piu': il sito usa l'albero
             # delle facce. Di quel file restano il controllo con i vettori e la domanda di ricontrollo.
             # Facce (Gemini con testo e foto), controllo con i vettori, condizioni dalle caratteristiche.
@@ -2417,28 +2443,28 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
 
             # Anche qui Gemini riceve la foto vera di ogni prodotto, non solo la sua descrizione.
             result.update(enrich_facets(conn, gemini_generate_facets(api_key, model), limit=limit,
-                                        review_generate=review_generator(api_key, model, review=True),
+                                        review_generate=review_generator(api_key, model, review=True)
+                                        if whole_catalog else None,
                                         download=download_image,
-                                        similar_generate=gemini_generate_similar_styles(api_key, model)))
+                                        similar_generate=gemini_generate_similar_styles(api_key, model)
+                                        if whole_catalog else None))
     return result
 
 
 def _embed_prints(conn, secrets: Mapping[str, str], limit: int) -> int:
     from trovai_pipeline.catalog_prints import embed_print_images, embed_prints
-    from trovai_pipeline.gemini import call_with_retry, gemini_client
+    from trovai_pipeline.ai_client import ai_client
     from trovai_pipeline.image_embeddings import create_embedding, create_text_embedding, download_image
     from trovai_pipeline.pipeline import visual_api_keys
 
     embedding_key, _ = visual_api_keys(secrets)
     if not embedding_key:
         return 0
-    client = gemini_client(embedding_key)
-    done = embed_prints(conn, lambda text: call_with_retry(lambda: create_text_embedding(client, text), minimum_wait=0.7),
-                        limit=limit)
+    client = ai_client("vettori", embedding_key)
+    done = embed_prints(conn, lambda text: create_text_embedding(client, text), limit=limit)
     # Ritaglio di ogni grafica che si vede nella foto: vettore d'immagine (colori e stile veri).
-    return done + embed_print_images(
-        conn, lambda data, mime: call_with_retry(lambda: create_embedding(client, data, mime), minimum_wait=0.7),
-        download_image, limit=limit)
+    return done + embed_print_images(conn, lambda data, mime: create_embedding(client, data, mime),
+                                     download_image, limit=limit)
 
 
 def main() -> None:

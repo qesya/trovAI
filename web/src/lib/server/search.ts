@@ -10,7 +10,7 @@ import { facetRankings, styleMatches } from "./catalog-query.ts";
 import { flag, getSetting } from "./config";
 import { catalogVocabulary, extractFilters, geminiConfigured, similarQuestions, type Vocabulary } from "./gemini";
 import type { SimilarInfo } from "./gemini-prompt.ts";
-import { BUSY_MESSAGE, coverage, withCategoryFromVocabulary } from "./fallback.ts";
+import { BUSY_MESSAGE, coverage, simpleQuestion, withCategoryFromVocabulary } from "./fallback.ts";
 import {
   categoryMatches, withCategoryAfterModelDropped, withNamedSubcategoryChecked, withoutCategoryKeywords,
   withTypeTermsFromVocabulary,
@@ -45,6 +45,7 @@ import {
   queryAndRank,
   semanticText,
   withColorsFromQuery,
+  withShadeFromAI,
   withGenderFromQuery,
   withMaterialFromQuery,
   withModelChecked,
@@ -200,6 +201,8 @@ export async function prepareFilters(query: string, rawFilters: Filters, keyword
     filtersData = withMaterialFromQuery(query, filtersData, materials);
     // Nome di sfumatura del catalogo ("vinaccia", "testa di moro") che il sito non conosce gia'.
     filtersData = withColorNameFromCatalog(query, filtersData, vocab.colorNames ?? {});
+    // Sfumatura scelta da Gemini tra quelle dei prodotti ("verde salvia"): vale solo se esiste.
+    filtersData = withShadeFromAI(filtersData, vocab.colorNames ?? {});
     // Esclusioni: tutto cio' che si puo' chiedere si puo' escludere ("non di pelle",
     // "non Diesel", "che non siano sneakers", "non da donna"); valgono per ogni voce.
     filtersData = withSharedFiltersInSubQueries(withExclusionsFromQuery(query, filtersData, {
@@ -258,8 +261,23 @@ export async function prepareFilters(query: string, rawFilters: Filters, keyword
     filtersData = withFeaturesChecked(query, filtersData, null);
     if (!filtersData.sub_queries?.length) filtersData = withLogoTechnique(query, filtersData);
     filtersData = withPrintFilters(query, filtersData, null);
+    // Sfumature dei prodotti non lette: resta solo una sfumatura dell'albero.
+    filtersData = withShadeFromAI(filtersData, {});
   }
   if (keywordsOnly) {
+    // Gemini configurato ma non risponde: risultati solo per le domande semplici (tipo di capo,
+    // un colore, taglia, prezzo, genere, marca). Il resto aspetta Gemini: mai risultati sbagliati.
+    if (geminiConfigured()) {
+      const simple = vocab ? simpleQuestion(query, filtersData, {
+        categories: vocab.categories ?? null, brands: vocab.brands ?? [], merchants: vocab.merchants ?? [],
+        subcategories: vocab.subcategories, productTypes: vocab.productTypes, materials: vocab.materials,
+        features: vocab.features, prints: vocab.prints ?? null,
+      }) : { simple: false, reason: "catalogo non disponibile" };
+      if (!simple.simple) {
+        console.warn(JSON.stringify({ ricerca_a_parole: "non usata", motivo: simple.reason }));
+        return { filters: filtersData, vocab, early: { message: BUSY_MESSAGE, products: [], filters: filtersData, retry: true } };
+      }
+    }
     const checked = await keywordSearchChecked(query, filtersData, vocab);
     // Gemini non risponde e la domanda ha parole che senza Gemini non si capiscono:
     // meglio chiedere di attendere che mostrare risultati sbagliati.

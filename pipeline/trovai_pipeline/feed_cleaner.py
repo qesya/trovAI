@@ -13,7 +13,8 @@ from typing import Any, Iterable, Mapping, Optional
 from google import genai  # noqa: F401  (i test sostituiscono genai.Client)
 from google.genai import types
 
-from trovai_pipeline.gemini import gemini_client
+from trovai_pipeline.ai_client import ai_client
+from trovai_pipeline.color_vocabulary import color_rules, default_color_tree, shade_rules
 
 
 # Incrementare questa versione fa riesaminare la semantica del prodotto quando
@@ -75,7 +76,9 @@ _SUBCATEGORY_PRODUCT_TYPES = {
 }
 # Anche forme femminili e plurali ("borsa nera", "sneakers bianche"): prima
 # restavano nel titolo visibile e non venivano riconosciute come colore.
-_COLOR_RULES = (("nero", "nero", "nera", "neri", "nere", "black", "blacked out", "all black", "triple black", "total black"), ("bianco", "bianco", "bianca", "bianchi", "bianche", "white", "all white", "triple white", "total white"), ("grigio", "grigio", "grigia", "grigi", "grigie", "grey", "gray", "greige", "antracite", "anthracite", "charcoal", "argento", "argentato", "argentata", "silver"), ("blu", "blu", "blue", "navy", "azzurro", "azzurra", "azzurri", "azzurre", "celeste", "indaco", "indigo", "cobalto"), ("rosso", "rosso", "rossa", "rossi", "rosse", "red", "bordeaux", "borgogna", "burgundy", "maroon"), ("verde", "verde", "verdi", "green", "militare", "army", "oliva", "olive"), ("giallo", "giallo", "gialla", "gialli", "gialle", "yellow", "oro", "dorato", "dorata", "gold"), ("rosa", "rosa", "pink", "fucsia", "fuchsia"), ("viola", "viola", "purple", "lilla", "lilac", "lavanda", "lavender"), ("arancione", "arancione", "orange"), ("marrone", "marrone", "brown", "havana", "tortoise", "tartaruga", "tartarugato", "tartarugata"), ("beige", "beige", "cream", "panna", "avorio", "ivory", "ecru", "camel", "sabbia", "sand", "taupe"), ("multicolore", "multicolore", "multicolor", "multi colour"))
+# Colori: dall'albero dei colori (color_vocabulary.py; la tabella color_vocabulary li cambia
+# con use_color_tree). Ogni regola: colore base e tutte le sue parole, sfumature comprese.
+_COLOR_RULES = color_rules(default_color_tree())
 # Modificatori di colore. In inglese precedono il colore ("Dark Grey", "Medium
 # Brown"), in italiano lo seguono ("Blu Scuro"). Distinguere la lingua evita di
 # leggere come colore la misura di "Duffel Medium Nera" (misura + colore).
@@ -89,10 +92,14 @@ _ENGLISH_COLOR_TERMS = (
 )
 _ENGLISH_COLOR_PATTERN = "|".join(sorted(_ENGLISH_COLOR_TERMS, key=len, reverse=True))
 _ALL_COLOR_PATTERN = "|".join(sorted((re.escape(term) for _, *terms in _COLOR_RULES for term in terms), key=len, reverse=True))
-_COLOR_WITH_MODIFIERS = re.compile(
-    rf"(?i)(?<!\w)(?:{_COLOR_MODIFIERS_EN}\s+(?=(?:{_ENGLISH_COLOR_PATTERN})(?!\w)))?(?:{_ALL_COLOR_PATTERN})"
-    rf"(?:\s+(?:{_COLOR_MODIFIERS_IT}|melange|mélange))?(?!\w)"
-)
+def _color_with_modifiers(color_pattern: str) -> re.Pattern[str]:
+    return re.compile(
+        rf"(?i)(?<!\w)(?:{_COLOR_MODIFIERS_EN}\s+(?=(?:{_ENGLISH_COLOR_PATTERN})(?!\w)))?(?:{color_pattern})"
+        rf"(?:\s+(?:{_COLOR_MODIFIERS_IT}|melange|mélange))?(?!\w)"
+    )
+
+
+_COLOR_WITH_MODIFIERS = _color_with_modifiers(_ALL_COLOR_PATTERN)
 _COLOR_TERMS_PATTERN = "|".join(sorted((re.escape(term) for _, *terms in _COLOR_RULES for term in terms), key=len, reverse=True))
 
 
@@ -245,23 +252,8 @@ _COLOR_DETECTION_RULES = _COLOR_RULES
 # vengono conservati per ordinare i risultati (prima i bordeaux per chi chiede
 # "bordeaux", prima i rossi veri per chi chiede "rossi"). Stessi nomi delle famiglie
 # usati dal sito (web/src/lib/colors.ts, SHADE_NAMES).
-_SHADE_NAME_RULES = (
-    ("bordeaux", "rosso", "scuro", "bordeaux", "borgogna", "burgundy", "maroon"),
-    ("navy", "blu", "scuro", "navy", "blu navy", "blu notte"),
-    ("azzurro", "blu", "chiaro", "azzurro", "azzurra", "azzurri", "azzurre", "celeste", "light blue", "sky blue"),
-    ("indaco", "blu", "scuro", "indaco", "indigo"),
-    ("cobalto", "blu", "medio", "cobalto"),
-    ("antracite", "grigio", "scuro", "antracite", "anthracite", "charcoal"),
-    ("argento", "grigio", "chiaro", "argento", "argentato", "argentata", "silver"),
-    ("militare", "verde", "scuro", "militare", "army"),
-    ("oliva", "verde", "medio", "oliva", "olive"),
-    ("panna", "beige", "chiaro", "panna", "cream", "avorio", "ivory", "ecru"),
-    ("sabbia", "beige", "chiaro", "sabbia", "sand"),
-    ("cammello", "beige", "medio", "camel", "cammello"),
-    ("taupe", "beige", "medio", "taupe"),
-    ("lilla", "viola", "chiaro", "lilla", "lilac", "lavanda", "lavender"),
-    ("fucsia", "rosa", "medio", "fucsia", "fuchsia"),
-)
+_COLOR_TREE: list[dict[str, Any]] = default_color_tree()
+_SHADE_NAME_RULES = shade_rules(_COLOR_TREE)
 # Aggettivi di sfumatura accanto al colore ("Dark Brown", "blu scuro", "Light Grey").
 _SHADE_MODIFIERS = (("scuro", "dark", "deep", "scuro", "scura", "scuri", "scure"),
                     ("chiaro", "light", "pale", "chiaro", "chiara", "chiari", "chiare"))
@@ -1335,6 +1327,29 @@ _FIELD_VOCABULARY = {
 }
 
 
+def current_color_tree() -> list[dict[str, Any]]:
+    """L'albero dei colori in uso (quello del database, se letto con use_color_tree)."""
+    return list(_COLOR_TREE)
+
+
+def use_color_tree(tree) -> None:
+    """Usa l'albero dei colori letto dal database (tabella color_vocabulary) al posto di quello
+    predefinito: ricalcola le regole e i riconoscitori che dipendono dai colori."""
+    global _COLOR_RULES, _COLOR_DETECTION_RULES, _SHADE_NAME_RULES, _ALL_COLOR_PATTERN, _COLOR_WITH_MODIFIERS
+    global _COLOR_TERMS_PATTERN, _COLOR_TERMS, _COLOR_TREE
+    tree = list(tree)
+    if not any(not row.get("parent") for row in tree):
+        return  # albero vuoto o rotto: resta quello di prima
+    _COLOR_TREE = tree
+    _COLOR_RULES = _COLOR_DETECTION_RULES = color_rules(tree)
+    _SHADE_NAME_RULES = shade_rules(tree)
+    _ALL_COLOR_PATTERN = _COLOR_TERMS_PATTERN = "|".join(
+        sorted((re.escape(term) for _, *terms in _COLOR_RULES for term in terms), key=len, reverse=True))
+    _COLOR_WITH_MODIFIERS = _color_with_modifiers(_ALL_COLOR_PATTERN)
+    _COLOR_TERMS = tuple(term for _, *terms in _COLOR_RULES for term in terms if " " not in term)
+    _FIELD_VOCABULARY["color"] = _COLOR_RULES
+
+
 def verified_gemini_value(field: str, answer: Any, product: CleanProduct) -> Optional[str]:
     """Accetta un valore di Gemini solo con prova verificabile e certezza alta.
 
@@ -1409,7 +1424,7 @@ def parse_json_list(text: Optional[str]) -> list:
 def enrich_with_gemini(products: list[CleanProduct], api_key: str, model: str) -> EnrichmentBatch:
     if not products:
         return EnrichmentBatch()
-    client = gemini_client(api_key)
+    client = ai_client("pulizia_feed", api_key)
     payload = [
         {
             "hash": item.content_hash,
@@ -1495,16 +1510,18 @@ MODELLO (senza prova, ma con regole rigide):
 
 """.replace("__SUBCATEGORIES__", ", ".join(sorted(_ALLOWED_SUBCATEGORIES))).replace(
         "__MATERIALS__", ", ".join(rule[0] for rule in _MATERIAL_RULES)) + json.dumps(payload, ensure_ascii=False)
-    # Nessun try/except generico: gli errori (anche un 429 di quota) risalgono
-    # al chiamante, che ritenta i limiti di quota e registra gli altri fallimenti.
-    response = client.models.generate_content(
-        model=model, contents=prompt,
-        config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=_GEMINI_RESPONSE_SCHEMA),
-    )
+    # Nessun try/except generico: gli errori temporanei li ritenta il client unico; gli altri
+    # risalgono al chiamante, che registra i fallimenti.
     try:
+        response = client.models.generate_content(
+            model=model, contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json",
+                                               response_schema=_GEMINI_RESPONSE_SCHEMA),
+        )
         parsed = parse_json_list(response.text)
     except ValueError:
-        # Risposta illeggibile: si divide il blocco e si ritenta ogni meta',
+        # Risposta illeggibile, troncata o fuori schema anche dopo la correzione (AIInvalidResponse
+        # e' un ValueError): si divide il blocco e si ritenta ogni meta',
         # invece di perdere tutti i prodotti del blocco.
         if len(products) == 1:
             raise

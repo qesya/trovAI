@@ -19,6 +19,15 @@
     ]
   },
   {
+    "key": "felino",
+    "parent": "animale",
+    "synonyms": [
+      "felini",
+      "feline",
+      "big cat"
+    ]
+  },
+  {
     "key": "cavallo",
     "parent": "animale",
     "synonyms": [
@@ -38,7 +47,7 @@
   },
   {
     "key": "gatto",
-    "parent": "animale",
+    "parent": "felino",
     "synonyms": [
       "gattino",
       "cat",
@@ -47,14 +56,14 @@
   },
   {
     "key": "tigre",
-    "parent": "animale",
+    "parent": "felino",
     "synonyms": [
       "tiger"
     ]
   },
   {
     "key": "puma",
-    "parent": "animale",
+    "parent": "felino",
     "synonyms": [
       "cougar",
       "coguaro"
@@ -62,7 +71,7 @@
   },
   {
     "key": "giaguaro",
-    "parent": "animale",
+    "parent": "felino",
     "synonyms": [
       "jaguar"
     ]
@@ -78,7 +87,7 @@
   },
   {
     "key": "leone",
-    "parent": "animale",
+    "parent": "felino",
     "synonyms": [
       "lion"
     ]
@@ -670,6 +679,883 @@
     "synonyms": [
       "forme geometriche",
       "abstract"
+    ]
+  },
+  {
+    "key": "leopardo",
+    "parent": "felino",
+    "synonyms": []
+  },
+  {
+    "key": "pantera",
+    "parent": "felino",
+    "synonyms": [
+      "panther",
+      "pantera nera"
+    ]
+  },
+  {
+    "key": "ghepardo",
+    "parent": "felino",
+    "synonyms": [
+      "cheetah"
+    ]
+  },
+  {
+    "key": "rettile",
+    "parent": "animale",
+    "synonyms": [
+      "rettili",
+      "reptile"
+    ]
+  },
+  {
+    "key": "lucertola",
+    "parent": "rettile",
+    "synonyms": [
+      "geco",
+      "lizard",
+      "gecko"
+    ]
+  },
+  {
+    "key": "camaleonte",
+    "parent": "rettile",
+    "synonyms": [
+      "chameleon"
+    ]
+  },
+  {
+    "key": "tartaruga marina",
+    "parent": "rettile",
+    "synonyms": [
+      "testuggine",
+      "turtle",
+      "sea turtle"
+    ]
+  },
+  {
+    "key": "insetto",
+    "parent": "animale",
+    "synonyms": [
+      "insetti",
+      "insect",
+      "bug"
+    ]
+  },
+  {
+    "key": "ape",
+    "parent": "insetto",
+    "synonyms": [
+      "calabrone",
+      "honeybee"
+    ]
+  },
+  {
+    "key": "coccinella",
+    "parent": "insetto",
+    "synonyms": [
+      "ladybug"
+    ]
+  },
+  {
+    "key": "libellula",
+    "parent": "insetto",
+    "synonyms": [
+      "dragonfly"
+    ]
+  },
+  {
+    "key": "ragno",
+    "parent": "animale",
+    "synonyms": [
+      "spider",
+      "ragnatela"
+    ]
+  },
+  {
+    "key": "scorpione",
+    "parent": "animale",
+    "synonyms": [
+      "scorpion"
+    ]
+  },
+  {
+    "key": "animale marino",
+    "parent": "animale",
+    "synonyms": [
+      "animali marini",
+      "sea creature"
+    ]
+  },
+  {
+    "key": "polpo",
+    "parent": "animale marino",
+    "synonyms": [
+      "piovra",
+      "octopus"
+    ]
+  },
+  {
+    "key": "medusa",
+    "parent": "animale marino",
+    "synonyms": [
+      "jellyfish"
+    ]
+  },
+  {
+    "key": "granchio",
+    "parent": "animale marino",
+    "synonyms": [
+      "crab"
+    ]
+  },
+  {
+    "key": "balena",
+    "parent": "animale marino",
+    "synonyms": [
+      "whale"
+    ]
+  },
+  {
+    "key": "orca",
+    "parent": "animale marino",
+    "synonyms": [
+      "orca whale",
+      "killer whale"
+    ]
+  },
+  {
+    "key": "gufo",
+    "parent": "uccello",
+    "synonyms": [
+      "civetta",
+      "owl"
+    ]
+  },
+  {
+    "key": "pappagallo",
+    "parent": "uccello",
+    "synonyms": [
+      "parrot",
+      "ara"
+    ]
+  },
+  {
+    "key": "pinguino",
+    "parent": "uccello",
+    "synonyms": [
+      "penguin"
+    ]
+  },
+  {
+    "key": "fenicottero",
+    "parent": "uccello",
+    "synonyms": [
+      "flamingo"
+    ]
+  },
+  {
+    "key": "cigno",
+    "parent": "uccello",
+    "synonyms": [
+      "swan"
+    ]
+  },
+  {
+    "key": "corvo",
+    "parent": "uccello",
+    "synonyms": [
+      "cornacchia",
+      "raven"
+    ]
+  },
+  {
+    "key": "colibri",
+    "parent": "uccello",
+    "synonyms": [
+      "hummingbird"
+    ]
+  },
+  {
+    "key": "gallo",
+    "parent": "uccello",
+    "synonyms": [
+      "rooster",
+      "gallina"
+    ]
+  },
+  {
+    "key": "coniglio",
+    "parent": "animale",
+    "synonyms": [
+      "coniglietto",
+      "lepre",
+      "bunny",
+      "rabbit"
+    ]
+  },
+  {
+    "key": "panda",
+    "parent": "animale",
+    "synonyms": []
+  },
+  {
+    "key": "koala",
+    "parent": "animale",
+    "synonyms": []
+  },
+  {
+    "key": "elefante",
+    "parent": "animale",
+    "synonyms": [
+      "elephant"
+    ]
+  },
+  {
+    "key": "giraffa",
+    "parent": "animale",
+    "synonyms": [
+      "giraffe"
+    ]
+  },
+  {
+    "key": "zebra",
+    "parent": "animale",
+    "synonyms": []
+  },
+  {
+    "key": "scimmia",
+    "parent": "animale",
+    "synonyms": [
+      "monkey",
+      "scimpanze",
+      "gorilla"
+    ]
+  },
+  {
+    "key": "cervo",
+    "parent": "animale",
+    "synonyms": [
+      "renna",
+      "alce",
+      "deer",
+      "reindeer"
+    ]
+  },
+  {
+    "key": "toro",
+    "parent": "animale",
+    "synonyms": [
+      "bull",
+      "bufalo"
+    ]
+  },
+  {
+    "key": "mucca",
+    "parent": "animale",
+    "synonyms": [
+      "cow"
+    ]
+  },
+  {
+    "key": "maiale",
+    "parent": "animale",
+    "synonyms": [
+      "pig",
+      "maialino"
+    ]
+  },
+  {
+    "key": "pecora",
+    "parent": "animale",
+    "synonyms": [
+      "agnello",
+      "sheep",
+      "lamb"
+    ]
+  },
+  {
+    "key": "capra",
+    "parent": "animale",
+    "synonyms": []
+  },
+  {
+    "key": "rana",
+    "parent": "animale",
+    "synonyms": [
+      "frog",
+      "rospo"
+    ]
+  },
+  {
+    "key": "fenice",
+    "parent": "animale",
+    "synonyms": [
+      "phoenix"
+    ]
+  },
+  {
+    "key": "astronauta",
+    "parent": "persona",
+    "synonyms": [
+      "astronaut",
+      "cosmonauta"
+    ]
+  },
+  {
+    "key": "pirata",
+    "parent": "persona",
+    "synonyms": [
+      "pirate"
+    ]
+  },
+  {
+    "key": "cowboy",
+    "parent": "persona",
+    "synonyms": []
+  },
+  {
+    "key": "ninja",
+    "parent": "persona",
+    "synonyms": []
+  },
+  {
+    "key": "samurai",
+    "parent": "persona",
+    "synonyms": []
+  },
+  {
+    "key": "cavaliere",
+    "parent": "persona",
+    "synonyms": [
+      "knight",
+      "armatura"
+    ]
+  },
+  {
+    "key": "clown",
+    "parent": "persona",
+    "synonyms": [
+      "pagliaccio"
+    ]
+  },
+  {
+    "key": "angelo",
+    "parent": "personaggio",
+    "synonyms": [
+      "angel",
+      "cherubino"
+    ]
+  },
+  {
+    "key": "diavolo",
+    "parent": "personaggio",
+    "synonyms": [
+      "demone",
+      "devil",
+      "demon"
+    ]
+  },
+  {
+    "key": "sirena",
+    "parent": "personaggio",
+    "synonyms": [
+      "mermaid"
+    ]
+  },
+  {
+    "key": "robot",
+    "parent": "personaggio",
+    "synonyms": [
+      "androide",
+      "cyborg"
+    ]
+  },
+  {
+    "key": "alieno",
+    "parent": "personaggio",
+    "synonyms": [
+      "alien",
+      "extraterrestre",
+      "ufo"
+    ]
+  },
+  {
+    "key": "fantasma",
+    "parent": "personaggio",
+    "synonyms": [
+      "ghost",
+      "spettro"
+    ]
+  },
+  {
+    "key": "mostro",
+    "parent": "personaggio",
+    "synonyms": [
+      "monster"
+    ]
+  },
+  {
+    "key": "supereroe",
+    "parent": "personaggio",
+    "synonyms": [
+      "superhero",
+      "supereroina"
+    ]
+  },
+  {
+    "key": "scheletro",
+    "parent": "simbolo",
+    "synonyms": [
+      "skeleton",
+      "ossa"
+    ]
+  },
+  {
+    "key": "girasole",
+    "parent": "fiore",
+    "synonyms": [
+      "sunflower"
+    ]
+  },
+  {
+    "key": "tulipano",
+    "parent": "fiore",
+    "synonyms": [
+      "tulip"
+    ]
+  },
+  {
+    "key": "cactus",
+    "parent": "pianta",
+    "synonyms": [
+      "cacti",
+      "succulenta"
+    ]
+  },
+  {
+    "key": "fungo",
+    "parent": "pianta",
+    "synonyms": [
+      "funghi",
+      "mushroom"
+    ]
+  },
+  {
+    "key": "quadrifoglio",
+    "parent": "pianta",
+    "synonyms": [
+      "trifoglio",
+      "clover",
+      "shamrock"
+    ]
+  },
+  {
+    "key": "foglia di cannabis",
+    "parent": "pianta",
+    "synonyms": [
+      "marijuana",
+      "cannabis",
+      "weed"
+    ]
+  },
+  {
+    "key": "nuvola",
+    "parent": "natura",
+    "synonyms": [
+      "nuvole",
+      "cloud"
+    ]
+  },
+  {
+    "key": "arcobaleno",
+    "parent": "natura",
+    "synonyms": [
+      "rainbow"
+    ]
+  },
+  {
+    "key": "fiocco di neve",
+    "parent": "natura",
+    "synonyms": [
+      "snowflake"
+    ]
+  },
+  {
+    "key": "fiamma",
+    "parent": "natura",
+    "synonyms": [
+      "fuoco",
+      "fiamme",
+      "fire",
+      "flames"
+    ]
+  },
+  {
+    "key": "cielo stellato",
+    "parent": "natura",
+    "synonyms": [
+      "starry sky",
+      "notte stellata"
+    ]
+  },
+  {
+    "key": "galassia",
+    "parent": "pianeta",
+    "synonyms": [
+      "galaxy",
+      "nebulosa",
+      "universo"
+    ]
+  },
+  {
+    "key": "vulcano",
+    "parent": "paesaggio",
+    "synonyms": [
+      "volcano"
+    ]
+  },
+  {
+    "key": "cascata",
+    "parent": "paesaggio",
+    "synonyms": [
+      "waterfall"
+    ]
+  },
+  {
+    "key": "hockey",
+    "parent": "sport",
+    "synonyms": []
+  },
+  {
+    "key": "karate",
+    "parent": "sport",
+    "synonyms": [
+      "arti marziali",
+      "judo",
+      "kung fu",
+      "martial arts"
+    ]
+  },
+  {
+    "key": "camion",
+    "parent": "veicolo",
+    "synonyms": [
+      "truck",
+      "furgone"
+    ]
+  },
+  {
+    "key": "autobus",
+    "parent": "veicolo",
+    "synonyms": [
+      "bus",
+      "pullman"
+    ]
+  },
+  {
+    "key": "razzo",
+    "parent": "veicolo",
+    "synonyms": [
+      "rocket",
+      "navicella",
+      "astronave",
+      "spaceship"
+    ]
+  },
+  {
+    "key": "elicottero",
+    "parent": "veicolo",
+    "synonyms": [
+      "helicopter"
+    ]
+  },
+  {
+    "key": "trattore",
+    "parent": "veicolo",
+    "synonyms": [
+      "tractor"
+    ]
+  },
+  {
+    "key": "pianoforte",
+    "parent": "musica",
+    "synonyms": [
+      "piano",
+      "tastiera"
+    ]
+  },
+  {
+    "key": "microfono",
+    "parent": "musica",
+    "synonyms": [
+      "microphone"
+    ]
+  },
+  {
+    "key": "cuffie",
+    "parent": "musica",
+    "synonyms": [
+      "headphones"
+    ]
+  },
+  {
+    "key": "nota musicale",
+    "parent": "musica",
+    "synonyms": [
+      "note musicali",
+      "music note"
+    ]
+  },
+  {
+    "key": "tamburo",
+    "parent": "musica",
+    "synonyms": [
+      "drum",
+      "batteria musicale"
+    ]
+  },
+  {
+    "key": "disco in vinile",
+    "parent": "musica",
+    "synonyms": [
+      "giradischi"
+    ]
+  },
+  {
+    "key": "hamburger",
+    "parent": "cibo",
+    "synonyms": [
+      "burger"
+    ]
+  },
+  {
+    "key": "sushi",
+    "parent": "cibo",
+    "synonyms": []
+  },
+  {
+    "key": "ciambella",
+    "parent": "cibo",
+    "synonyms": [
+      "donut",
+      "doughnut"
+    ]
+  },
+  {
+    "key": "torta",
+    "parent": "cibo",
+    "synonyms": [
+      "cake",
+      "cupcake",
+      "pasticcino"
+    ]
+  },
+  {
+    "key": "tazza di caffe",
+    "parent": "cibo",
+    "synonyms": [
+      "tazzina di caffe",
+      "coffee cup"
+    ]
+  },
+  {
+    "key": "birra",
+    "parent": "cibo",
+    "synonyms": [
+      "boccale di birra"
+    ]
+  },
+  {
+    "key": "banana",
+    "parent": "frutta",
+    "synonyms": []
+  },
+  {
+    "key": "ananas",
+    "parent": "frutta",
+    "synonyms": [
+      "pineapple"
+    ]
+  },
+  {
+    "key": "anguria",
+    "parent": "frutta",
+    "synonyms": [
+      "cocomero",
+      "watermelon"
+    ]
+  },
+  {
+    "key": "castello",
+    "parent": "edificio",
+    "synonyms": [
+      "castle",
+      "fortezza"
+    ]
+  },
+  {
+    "key": "torre",
+    "parent": "edificio",
+    "synonyms": [
+      "tower"
+    ]
+  },
+  {
+    "key": "ponte",
+    "parent": "edificio",
+    "synonyms": [
+      "bridge"
+    ]
+  },
+  {
+    "key": "faro",
+    "parent": "edificio",
+    "synonyms": [
+      "lighthouse"
+    ]
+  },
+  {
+    "key": "piramide",
+    "parent": "edificio",
+    "synonyms": [
+      "pyramid"
+    ]
+  },
+  {
+    "key": "simbolo della pace",
+    "parent": "simbolo",
+    "synonyms": [
+      "peace",
+      "peace and love"
+    ]
+  },
+  {
+    "key": "yin yang",
+    "parent": "simbolo",
+    "synonyms": [
+      "yin e yang"
+    ]
+  },
+  {
+    "key": "infinito",
+    "parent": "simbolo",
+    "synonyms": [
+      "infinity"
+    ]
+  },
+  {
+    "key": "occhio",
+    "parent": "simbolo",
+    "synonyms": [
+      "occhi",
+      "eye"
+    ]
+  },
+  {
+    "key": "rosa dei venti",
+    "parent": "simbolo",
+    "synonyms": [
+      "bussola",
+      "compass"
+    ]
+  },
+  {
+    "key": "bandiera",
+    "parent": "simbolo",
+    "synonyms": [
+      "flag"
+    ]
+  },
+  {
+    "key": "corona",
+    "parent": "oggetto",
+    "synonyms": [
+      "crown",
+      "diadema"
+    ]
+  },
+  {
+    "key": "spada",
+    "parent": "oggetto",
+    "synonyms": [
+      "sword",
+      "pugnale",
+      "dagger",
+      "coltello"
+    ]
+  },
+  {
+    "key": "freccia",
+    "parent": "oggetto",
+    "synonyms": [
+      "frecce",
+      "arrow"
+    ]
+  },
+  {
+    "key": "ancora nautica",
+    "parent": "oggetto",
+    "synonyms": [
+      "anchor"
+    ]
+  },
+  {
+    "key": "chiave",
+    "parent": "oggetto",
+    "synonyms": [
+      "chiavi",
+      "key"
+    ]
+  },
+  {
+    "key": "macchina fotografica",
+    "parent": "oggetto",
+    "synonyms": [
+      "fotocamera",
+      "camera"
+    ]
+  },
+  {
+    "key": "videogioco",
+    "parent": "oggetto",
+    "synonyms": [
+      "joystick",
+      "controller",
+      "gamepad",
+      "console"
+    ]
+  },
+  {
+    "key": "dado",
+    "parent": "oggetto",
+    "synonyms": [
+      "dadi",
+      "dice"
+    ]
+  },
+  {
+    "key": "carta da gioco",
+    "parent": "oggetto",
+    "synonyms": [
+      "carte da gioco",
+      "playing card",
+      "asso"
+    ]
+  },
+  {
+    "key": "libro",
+    "parent": "oggetto",
+    "synonyms": [
+      "libri"
+    ]
+  },
+  {
+    "key": "lampadina",
+    "parent": "oggetto",
+    "synonyms": [
+      "light bulb"
     ]
   }
 ]

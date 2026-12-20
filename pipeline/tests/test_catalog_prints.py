@@ -226,5 +226,8 @@ def test_plants_are_living_beings_and_also_nature():
     assert ancestors("cavallo", DEFAULT_SUBJECTS) == ["cavallo", "animale", "essere vivente"]
     assert ancestors("sole", DEFAULT_SUBJECTS) == ["sole", "natura"]
     lines = tree_for_prompt(DEFAULT_SUBJECTS).splitlines()
-    assert "- natura: luna, pianeta, sole, stella; anche: pianta" in lines
-    assert any(line.startswith("- essere vivente: ") and "pianta (albero (palma), fiore, foglia)" in line for line in lines)
+    # L'albero cresce (Fase 1.3): conta che le piante stiano sia sotto essere vivente sia sotto natura.
+    natura = next(line for line in lines if line.startswith("- natura: "))
+    assert {"luna", "sole", "stella"} <= set(natura.split(": ", 1)[1].split("; ")[0].replace(",", " ").split())
+    assert natura.endswith("; anche: pianta")
+    assert any(line.startswith("- essere vivente: ") and "pianta (albero (palma)," in line for line in lines)

@@ -31,7 +31,7 @@ def profile(**overrides) -> VisualProfile:
         materiale_visivo="denim", confidenza_materiale="alta", finiture=["opaco"],
         dettagli=[{"tipo": "logo", "colore": "nero", "posizione": "fianco"}], testo_visibile=["LOGO"],
         forma=["manici corti"], stile=["casual"], stagione=[], descrizione_visiva="Borsa gialla opaca.",
-        confidenza_generale=92,
+        confidenza_generale=92, sfumatura="medio",
     )
     values.update(overrides)
     return VisualProfile.model_validate(values)
@@ -60,9 +60,11 @@ class FakeGemini:
 
         def check_color(data, mime):
             self.check_calls += 1
-            return ColorCheck.model_validate(self.check_result or {
+            # La tonalita' e' obbligatoria: se il test non la indica, e' quella della prima lettura.
+            return ColorCheck.model_validate({
                 "colore_principale": self.result.colore_principale, "confidenza": 95,
-                "sfumatura": self.result.sfumatura, "confidenza_sfumatura": self.result.confidenza_sfumatura})
+                "sfumatura": self.result.sfumatura, "confidenza_sfumatura": self.result.confidenza_sfumatura,
+                **(self.check_result or {})})
 
         # Ogni URL ha la sua "immagine": due offerte con lo stesso URL condividono la foto.
         return VisualClients(embed=embed, analyze=analyze, download=lambda url: (url.encode(), "image/jpeg"),
@@ -145,8 +147,10 @@ def test_vectors_and_tags_fill_only_empty_fields(database, feed, make_row):
 def test_profile_values_are_kept_in_the_vocabulary():
     from trovai_pipeline.visual_enrichment import normalize_profile
 
-    raw = profile(colori_secondari=[{"colore": "Gold", "quota": 20}, {"colore": "multitarget", "quota": 20}], fantasia="scozzese",
-                  dettagli=[{"tipo": "stampa", "colore": "multitarget", "posizione": "tasca"}]).model_dump()
+    # Letture salvate prima che i colori madre fossero fissi nello schema: si ripuliscono lo stesso.
+    raw = profile(fantasia="scozzese").model_dump()
+    raw["colori_secondari"] = [{"colore": "Gold", "quota": 20}, {"colore": "multitarget", "quota": 20}]
+    raw["dettagli"] = [{"tipo": "stampa", "colore": "multitarget", "posizione": "tasca"}]
     clean = normalize_profile(raw)
     assert clean["colori_secondari"] == [{"colore": "giallo", "quota": 20}]
     assert clean["dettagli"][0]["colore"] == "sconosciuto"
@@ -457,10 +461,11 @@ def test_visual_shade_always_saved_with_its_confidence_but_only_for_the_search_c
     assert visual_shade({**sure, "confidenza_sfumatura": 80}, ["rosso"]) == ("scuro", "buona")
     assert visual_shade({**sure, "confidenza_generale": 85}, ["rosso"]) == ("scuro", "buona")
     assert visual_shade({**sure, "confidenza_sfumatura": 50}, ["rosso"]) == ("scuro", "media")
-    # Il colore di ricerca e' un altro (il negozio ha vinto su un colore lontano), multicolore,
-    # tonalita' non letta: niente tonalita' dalla foto.
+    # Multicolore: la tonalita' d'insieme (Gemini la da' sempre).
+    assert visual_shade({**sure, "colore_principale": "multicolore"}, []) == ("scuro", "alta")
+    # Il colore di ricerca e' un altro (il negozio ha vinto su un colore lontano), tonalita' non
+    # letta (letture vecchie): niente tonalita' dalla foto.
     assert visual_shade(sure, ["blu"]) == (None, None)
-    assert visual_shade({**sure, "colore_principale": "multicolore"}, []) == (None, None)
     assert visual_shade({**sure, "sfumatura": "non_determinabile"}, ["rosso"]) == (None, None)
     # Colore della foto non affidabile: sicura solo la tonalita' su cui le due letture concordano.
     agreed = {**sure, "verifica_colore": {"sfumatura": "scuro", "confidenza_sfumatura": 90}}
@@ -529,7 +534,8 @@ def test_photo_readings_that_disagree_make_the_color_uncertain(database, feed, m
                                sfumatura="scuro", confidenza_sfumatura=95))
     with connect_database(database) as conn:
         enrich_catalog_images(conn, grey.clients())
-    assert query(database, row_sql) == [("grigio", ["grigio"], [], None, "grigio")]
+    # La tonalita' c'e' sempre (qui poco sicura): si salva con la sua confidenza.
+    assert query(database, row_sql) == [("grigio", ["grigio"], [], "medio", "grigio")]
     # Nuova analisi della stessa foto: nero, anch'esso sicuro. Il colore non cambia: diventa incerto.
     with connect_database(database) as conn:
         conn.execute("UPDATE catalog_image_ai_assets SET visual_tags_version = 'vecchia'")
@@ -892,12 +898,13 @@ def test_far_photo_readings_give_no_color(database, feed, make_row):
     feed([make_row(id="f-2", title="Felpa Logo", image_link="https://x.example/f2.jpg")])
     awin_sync.bootstrap_clean_catalog(limit=10, ai_limit=0, export_csv=None, replace_catalog=True)
     # Prima lettura nero, verifica bianco, entrambe sicure: nessun colore, nemmeno "probabile".
-    gemini = FakeGemini(profile(sottocategoria="felpe", colore_principale="nero", colori_secondari=[]),
-                        check={"colore_principale": "bianco", "confidenza": 95})
+    gemini = FakeGemini(profile(sottocategoria="felpe", colore_principale="nero", colori_secondari=[], sfumatura="scuro"),
+                        check={"colore_principale": "bianco", "confidenza": 95, "sfumatura": "chiaro"})
     with connect_database(database) as conn:
         enrich_catalog_images(conn, gemini.clients())
+    # La tonalita' resta quella della prima lettura, solo probabile: il prodotto ne ha sempre una.
     assert query(database, "SELECT color, search_colors, visual_colors, uncertain_colors, shade FROM catalog_search") == [
-        (None, [], [], [], None)]
+        (None, [], [], [], "scuro")]
     assert query(database, "SELECT color_resolution FROM offer_visual_enrichments") == [("letture_foto_lontane",)]
 
 
@@ -998,7 +1005,8 @@ def _per_image(results: dict[str, VisualProfile]) -> VisualClients:
     clients = fake.clients()
     clients.analyze = lambda data, mime, context="": results[data.decode()]
     clients.check_color = lambda data, mime: ColorCheck.model_validate(
-        {"colore_principale": results[data.decode()].colore_principale, "confidenza": 95})
+        {"colore_principale": results[data.decode()].colore_principale, "confidenza": 95,
+         "sfumatura": results[data.decode()].sfumatura})
     return clients
 
 
@@ -1139,3 +1147,18 @@ def test_white_shop_light_beige_photo_keeps_white():
     tags = profile(colore_principale="beige", colori_secondari=[], sfumatura="chiaro",
                    confidenza_sfumatura=95).model_dump()
     assert decide_search_colors("bianco", None, tags, None) == (["bianco", "beige"], "feed_con_colore_vicino")
+
+
+def test_parent_colors_are_fixed_in_the_schema():
+    # Gemini puo' scegliere solo un colore madre della palette: mai uno nuovo come "salvia".
+    import pydantic
+    import pytest
+
+    from trovai_pipeline.visual_enrichment import PALETTE
+
+    with pytest.raises(pydantic.ValidationError):
+        profile(colore_principale="salvia")
+    schema = profile().model_json_schema()
+    assert schema["properties"]["colore_principale"]["enum"] == list(PALETTE)
+    # La sfumatura invece e' libera: va sotto il colore madre scelto.
+    assert profile(colore_principale="verde", nome_sfumatura="verde salvia").nome_sfumatura == "verde salvia"

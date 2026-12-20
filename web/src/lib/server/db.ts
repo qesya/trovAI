@@ -1,7 +1,7 @@
 import "server-only";
 import { Pool, types, type QueryResultRow } from "pg";
 import { getSetting } from "./config";
-import { databasePoolConfig } from "./database-pool-config";
+import { databasePoolConfig, keepPoolAlive } from "./database-pool-config";
 
 // PostgreSQL restituisce NUMERIC e BIGINT come stringhe: prezzi e ID servono come numeri.
 types.setTypeParser(types.builtins.NUMERIC, (value) => Number.parseFloat(value));
@@ -26,6 +26,7 @@ export function getPool(): Pool {
           password: getSetting("POSTGRES_PASSWORD"),
           max: 5,
         });
+    keepPoolAlive(pool);
   }
   return pool;
 }
@@ -65,11 +66,12 @@ export async function query<T extends QueryResultRow>(
     await client.query(`BEGIN; SET LOCAL search_path TO "${schema}", public`);
     const result = await client.query<T>(toPositional(sql), params as unknown[]);
     await client.query("COMMIT");
+    client.release();
     return result.rows;
   } catch (error) {
-    await client.query("ROLLBACK").catch(() => undefined);
+    // Connessione caduta: il ROLLBACK fallisce e la connessione non torna nel gruppo.
+    const broken = await client.query("ROLLBACK").then(() => false, () => true);
+    client.release(broken);
     throw error;
-  } finally {
-    client.release();
   }
 }

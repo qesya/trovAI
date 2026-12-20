@@ -88,3 +88,30 @@ def test_photos_only_on_an_older_catalog_adds_the_names_column(database, feed, m
             sinonimi_colore=[], confidenza_nome_sfumatura=95, confidenza_generale=95)).clients())
     rows = query(database, "SELECT visual_color_names FROM merchant_offers")
     assert rows == [(["bordeaux"],)]
+
+
+def test_names_of_another_parent_color_are_dropped():
+    # "navy" e "oliva" nell'albero sono sotto blu e verde: per un rosso non valgono.
+    wrong = names(nome_sfumatura="navy", sinonimi_colore=["oliva", "vinaccia"])
+    assert visual_color_names(wrong, ["rosso"]) == ["vinaccia"]
+    # Una sfumatura nuova (non nell'albero) va sotto il colore madre letto.
+    assert visual_color_names(names(nome_sfumatura="rosso ciliegia", sinonimi_colore=[]), ["rosso"]) == ["rosso ciliegia"]
+
+
+def test_photo_prompt_carries_the_database_tree():
+    from trovai_pipeline import feed_cleaner
+    from trovai_pipeline.color_vocabulary import default_color_tree
+    from trovai_pipeline.visual_enrichment import photo_prompt
+
+    prompt = photo_prompt("felpa rossa")
+    assert "- rosso: bordeaux (scuro, borgogna" in prompt
+    assert "Mai una sfumatura che\n  nell'albero appartiene a un altro colore madre" in prompt
+    assert prompt.endswith("Prodotto secondo il negozio: felpa rossa")
+    # L'albero letto dal database sostituisce quello predefinito.
+    tree = default_color_tree() + [dict(key="salvia", parent="verde", shade="chiaro", terms=["salvia", "sage"],
+                                        ambiguous_terms=[], tones_sure=[], tones_possible=[])]
+    try:
+        feed_cleaner.use_color_tree(tree)
+        assert "salvia (chiaro, sage)" in photo_prompt()
+    finally:
+        feed_cleaner.use_color_tree(default_color_tree())

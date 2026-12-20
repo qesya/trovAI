@@ -24,8 +24,9 @@ from pathlib import Path
 from typing import Callable, Iterable, Iterator, Mapping
 
 from trovai_pipeline.config import load_secrets, project_root
-from trovai_pipeline.database import connect_database, database_settings, own_object
-from trovai_pipeline.gemini import RateLimiter, call_with_retry
+from trovai_pipeline.database import connect_database, database_settings, own_object, prepare_schema
+from trovai_pipeline.ai_client import ai_settings
+from trovai_pipeline.gemini import RateLimiter
 from trovai_pipeline.schema import ensure_prodotti_table
 from trovai_pipeline import incremental
 from trovai_pipeline.feed_cleaner import (
@@ -210,8 +211,8 @@ def feed_enrichment_settings(secrets: Mapping[str, object]) -> tuple[str | None,
         ),
         None,
     )
-    model = str(secrets.get("FEED_ENRICHMENT_MODEL", "gemini-3.5-flash-lite")).strip()
-    return api_key, model or "gemini-3.5-flash-lite"
+    # Modello dalla configurazione: IA_MODELLO_PULIZIA_FEED, FEED_ENRICHMENT_MODEL o IA_MODELLO.
+    return api_key, ai_settings(secrets).model_for("pulizia_feed")
 
 
 @dataclass
@@ -236,7 +237,7 @@ def apply_enrichment(conn, products: list[CleanProduct], api_key: str | None, mo
 
 def _apply_cache_and_gemini(conn, products: list[CleanProduct], api_key: str | None, model: str, remaining_budget: int, *,
                      review_all: bool = False, force_fresh: bool = False,
-                     limiter: RateLimiter | None = None,
+                     limiter: RateLimiter | None = None,  # non piu' usato: ritmo nel client unico
                      enrich: Callable[[list[CleanProduct], str, str], dict[str, dict]] = enrich_with_gemini,
                      run_id: str | None = None, commit_progress: bool = False) -> EnrichmentResult:
     """Applica cache e Gemini. Rispetta la quota e conta i blocchi falliti.
@@ -280,13 +281,13 @@ def _apply_cache_and_gemini(conn, products: list[CleanProduct], api_key: str | N
         conn.commit()
     result.skipped_claimed = sum(1 for product in to_enrich if product.content_hash not in claimed)
     to_enrich = [product for product in to_enrich if product.content_hash in claimed]
-    limiter = limiter or RateLimiter()
     fresh: dict[str, dict] = {}
     for start in range(0, len(to_enrich), AI_BATCH_SIZE):
         batch = to_enrich[start:start + AI_BATCH_SIZE]
         hashes = [product.content_hash for product in batch]
         try:
-            batch_result = call_with_retry(lambda: enrich(batch, api_key, model), limiter=limiter)
+            # Ritmo e nuovi tentativi sugli errori temporanei: nel client unico (ai_client).
+            batch_result = enrich(batch, api_key, model)
         except Exception as exc:
             result.failed += len(batch)
             print(f"ERRORE Gemini blocco feed {start + 1}-{start + len(batch)}: {type(exc).__name__}: {exc}")
@@ -404,8 +405,7 @@ def bootstrap_clean_catalog(*, limit: int, ai_limit: int, export_csv: Path | Non
         writer.writeheader()
     try:
         with connect_database(settings) as conn:
-            ensure_schema(conn)
-            ensure_normalized_schema(conn)
+            prepare_schema(conn, ensure_schema, ensure_normalized_schema)
             bootstrap_run_id = "bootstrap-" + uuid.uuid4().hex
             # Ricostruzione completa senza cancellare: gli ID restano gli stessi
             # (vedi CatalogRebuild); si eliminano solo i prodotti non piu' scelti.
@@ -484,8 +484,7 @@ def refresh_display_titles() -> int:
     if settings.backend != "postgres":
         raise FeedSyncError("Configura PostgreSQL prima di aggiornare i titoli.")
     with connect_database(settings) as conn:
-        ensure_schema(conn)
-        ensure_normalized_schema(conn)
+        prepare_schema(conn, ensure_schema, ensure_normalized_schema)
         rows = conn.execute(
             "SELECT id, title, source_title, brand, color, material, gender, age_group "
             "FROM prodotti WHERE source = 'awin'"
@@ -636,7 +635,6 @@ def sync(*, apply: bool, ai_limit: int, export_csv: Path | None = None,
         raise FeedSyncError("Configura PostgreSQL prima di importare il feed.")
     run_id, stats = uuid.uuid4().hex, Counter()
     gemini_key, model = feed_enrichment_settings(secrets)
-    limiter = limiter or RateLimiter()
     seen_advertisers: set[int] = set()
     seen_identities: set[tuple[int, str]] = set()
     export_handle = export_csv.open("w", encoding="utf-8", newline="") if export_csv else None
@@ -650,9 +648,7 @@ def sync(*, apply: bool, ai_limit: int, export_csv: Path | None = None,
     run_started = False
     try:
       with connect_database(settings) as conn:
-        ensure_schema(conn)
-        ensure_normalized_schema(conn)
-        conn.commit()
+        prepare_schema(conn, ensure_schema, ensure_normalized_schema)
         if apply:
             if not incremental.try_sync_lock(conn):
                 raise FeedSyncError("Un'altra importazione del catalogo e' in corso: riprova quando e' terminata.")

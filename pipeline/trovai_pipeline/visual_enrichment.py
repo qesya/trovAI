@@ -36,9 +36,11 @@ from trovai_pipeline.feed_cleaner import (
     _SUBCATEGORY_PRODUCT_TYPES,
     _SUBCATEGORY_RULES,
     _known_canonical_value,
+    current_color_tree,
 )
-from trovai_pipeline.gemini import FREE_TIER_INTERVAL_SECONDS, RateLimiter, call_with_retry, gemini_client
-from trovai_pipeline.database import own_object
+from trovai_pipeline.color_vocabulary import prompt_tree_text
+from trovai_pipeline.ai_client import ai_client, ai_settings
+from trovai_pipeline.database import own_object, prepare_schema
 from trovai_pipeline.text_embeddings import ensure_text_schema
 from trovai_pipeline.image_embeddings import (
     DIMENSIONS,
@@ -50,7 +52,8 @@ from trovai_pipeline.image_embeddings import (
     download_image,
 )
 
-VISION_MODEL = "gemini-3.5-flash-lite"
+# Modelli dalla configurazione (IA_MODELLO_FOTO, IA_MODELLO_FOTO_COLORE, IA_MODELLO): salvati con i tag.
+VISION_MODEL = ai_settings().model_for("foto")
 # Cambia quando cambiano schema o regole dei tag: le immagini analizzate con una
 # versione precedente vengono rianalizzate (il vettore resta valido).
 VISUAL_TAGS_VERSION = "2026-12-02a"
@@ -106,13 +109,16 @@ def is_far_secondary_conflict(feed_color: str | None, profile: dict[str, Any], f
         return False
     return feed_color in visible_colors(profile) and not colors_compatible(
         feed_color, main, feed_shade, photo_shade(profile))
-REVIEW_MODEL = VISION_MODEL
+REVIEW_MODEL = ai_settings().model_for("foto_colore")
 # Cambia quando cambiano le istruzioni della seconda opinione: le seconde opinioni salvate con
 # istruzioni vecchie si rifanno (poche chiamate: solo i colori in contrasto).
 REVIEW_VERSION = "2026-12-05a"
 
 PALETTE = ("bianco", "nero", "grigio", "blu", "rosso", "verde", "giallo", "rosa", "viola",
            "arancione", "marrone", "beige", "oro", "argento", "multicolore", "sconosciuto")
+# I colori madre sono fissi: Gemini sceglie sempre uno di questi (oro e argento diventano giallo e
+# grigio). Una sfumatura nuova si mette sotto uno di loro, mai un colore madre nuovo.
+PaletteColor = Literal[PALETTE]  # type: ignore[valid-type]
 PATTERNS = ("tinta unita", "righe", "quadri", "pois", "floreale", "mimetica", "animalier",
             "stampa grafica", "logo grande", "colour block", "fantasia geometrica", "altro", "sconosciuto")
 SUBCATEGORIES = tuple(sorted({rule[0] for rule in _SUBCATEGORY_RULES}))
@@ -125,13 +131,13 @@ MATERIALS = tuple(rule[0] for rule in _MATERIAL_RULES)
 
 
 class SecondaryColor(BaseModel):
-    colore: str = Field(description="Colore della palette.")
+    colore: PaletteColor = Field(description="Colore della palette.")
     quota: int = Field(ge=0, le=100, description="Percentuale stimata della superficie visibile dell'articolo coperta da questo colore.")
 
 
 class VisualDetail(BaseModel):
     tipo: str = Field(description="Tipo di dettaglio in italiano: logo, stella, stampa, ricamo, zip, bottoni, tasca, cappuccio, borchie, lacci, fibbia...")
-    colore: str = Field(description="Colore del dettaglio, uno della palette, oppure 'sconosciuto'.")
+    colore: PaletteColor = Field(description="Colore del dettaglio, uno della palette, oppure 'sconosciuto'.")
     posizione: str = Field(description="Dove si trova: petto, manica, fianco, retro, punta, tallone, suola... oppure 'sconosciuta'.")
 
 
@@ -161,11 +167,11 @@ class VisualProfile(BaseModel):
     tipo_articolo: str = Field(description="Nome comune dell'articolo, es. 'maglione a collo alto', 'sneakers basse'.")
     sottocategoria: str = Field(description="Una delle sottocategorie ammesse, oppure 'sconosciuto'.")
     confidenza_sottocategoria: int = Field(ge=0, le=100)
-    colore_principale: str = Field(description="Colore dominante dell'articolo, uno della palette.")
+    colore_principale: PaletteColor = Field(description="Colore dominante dell'articolo, uno della palette.")
     colori_secondari: list[SecondaryColor] = Field(
         description="Altri colori che coprono una parte ben visibile dell'articolo (massimo 4), con la quota stimata.")
     fantasia: str = Field(description="Una delle fantasie ammesse.")
-    colori_fantasia: list[str] = Field(description="Colori delle righe, dei quadri o della stampa (vuota se tinta unita).")
+    colori_fantasia: list[PaletteColor] = Field(description="Colori delle righe, dei quadri o della stampa (vuota se tinta unita).")
     materiale_visivo: str = Field(description="Materiale apparente, uno di quelli ammessi, oppure 'sconosciuto'. Non e' la composizione ufficiale.")
     confidenza_materiale: Literal["alta", "media", "bassa", "sconosciuta"]
     finiture: list[str] = Field(description="Es. lucido, opaco, scamosciato, trapuntato, a coste, a maglia, effetto vissuto, imbottito.")
@@ -184,8 +190,8 @@ class VisualProfile(BaseModel):
         description="Solo in base al TIPO di capo, mai alla persona che lo indossa: 'donna' per capi quasi sempre "
                     "femminili (abito, gonna, tacchi alti, reggiseno), 'uomo' per capi quasi sempre maschili "
                     "(cravatta, boxer), altrimenti 'neutro'.")
-    sfumatura: Literal["chiaro", "medio", "scuro", "non_determinabile"] = Field(
-        default="non_determinabile",
+    # Obbligatoria: ogni colore ha sempre la sua tonalita' (anche i multicolore: quella d'insieme).
+    sfumatura: Literal["chiaro", "medio", "scuro"] = Field(
         description="Quanto e' chiaro o scuro il colore principale dell'articolo (es. azzurro -> chiaro, "
                     "blu navy -> scuro, rosso bordeaux -> scuro, grigio antracite -> scuro, grigio perla -> chiaro).")
     confidenza_sfumatura: int = Field(default=0, ge=0, le=100)
@@ -234,8 +240,8 @@ Regole rigorose:
   nei dettagli, con il loro colore.
 - sfumatura: quanto e' chiaro o scuro il colore principale dell'articolo (non lo sfondo, non la
   luce della foto). Scegli SEMPRE 'chiaro', 'medio' o 'scuro' ('medio' per tonalita' intermedie),
-  anche se hai qualche dubbio: in quel caso abbassa confidenza_sfumatura. 'non_determinabile' solo
-  per articoli multicolore. Confidenza alta solo se non ci sono dubbi.
+  anche se hai qualche dubbio: in quel caso abbassa confidenza_sfumatura. Anche per gli articoli
+  multicolore: la tonalita' d'insieme. Confidenza alta solo se non ci sono dubbi.
 - Colore ad albero: colore_principale e' il colore fondamentale della palette (rosso, marrone...),
   sfumatura e' la tonalita' (chiaro, medio, scuro), nome_sfumatura e sinonimi_colore sono i nomi
   precisi di QUELLA colorazione (bordeaux, cammello, blu navy...). I nomi devono descrivere davvero
@@ -258,7 +264,7 @@ class ColorReview(BaseModel):
     """Seconda opinione sul colore quando feed e foto sono in netto contrasto."""
 
     decisione: Literal["usa_foto", "entrambi", "mantieni_feed", "non_conclusivo"]
-    colore_foto: str = Field(description="Colore principale dell'articolo nella foto, uno della palette.")
+    colore_foto: PaletteColor = Field(description="Colore principale dell'articolo nella foto, uno della palette.")
     confidenza: int = Field(ge=0, le=100)
     motivazione_breve: str = Field(description="Una frase, basata solo sulla foto e sui colori confrontati.")
 
@@ -286,10 +292,9 @@ colore_foto: usa solo {", ".join(PALETTE)}.
 class ColorCheck(BaseModel):
     """Seconda lettura indipendente del colore principale (per i campi vuoti)."""
 
-    colore_principale: str = Field(description="Colore che copre la parte maggiore dell'articolo, uno della palette.")
+    colore_principale: PaletteColor = Field(description="Colore che copre la parte maggiore dell'articolo, uno della palette.")
     confidenza: int = Field(ge=0, le=100)
-    sfumatura: Literal["chiaro", "medio", "scuro", "non_determinabile"] = Field(
-        default="non_determinabile", description="Quanto e' chiaro o scuro quel colore.")
+    sfumatura: Literal["chiaro", "medio", "scuro"] = Field(description="Quanto e' chiaro o scuro quel colore.")
     confidenza_sfumatura: int = Field(default=0, ge=0, le=100)
 
 
@@ -299,8 +304,9 @@ maggiore dell'articolo (non dello sfondo, della modella o degli accessori).
 Usa solo: {", ".join(PALETTE)}. Se la luce, lo sfondo o il colore stesso rendono il
 giudizio incerto, abbassa la confidenza.
 Indica anche la sfumatura di quel colore: 'chiaro', 'medio' (tonalita' intermedia) o 'scuro'
-(non lo sfondo, non la luce della foto); 'non_determinabile' per articoli multicolore o se la
-foto non permette di capirlo. Confidenza della sfumatura alta solo se non ci sono dubbi.
+(non lo sfondo, non la luce della foto), sempre, anche se hai dubbi (allora abbassa la confidenza)
+e anche per gli articoli multicolore (la tonalita' d'insieme). Confidenza della sfumatura alta solo
+se non ci sono dubbi.
 """.strip()
 
 
@@ -332,8 +338,24 @@ def review_color(client: genai.Client, image_bytes: bytes, mime_type: str, feed_
     return ColorReview.model_validate(response.parsed)
 
 
+def photo_prompt(context: str = "", tree: list[dict[str, Any]] | None = None) -> str:
+    """Istruzioni per la foto con l'albero dei colori del database: Gemini dice se il colore e' una
+    sfumatura dell'albero, una sfumatura nuova (sotto il suo colore madre) o il colore base."""
+    tree_text = prompt_tree_text(tree if tree is not None else current_color_tree())
+    colors = f"""
+
+Albero dei colori del database (colore madre: sfumature, con la tonalita' tipica e i sinonimi):
+{tree_text}
+- colore_principale e' sempre il colore madre. Se la colorazione corrisponde bene a una sfumatura
+  dell'albero di quel colore, nome_sfumatura e' il suo nome esatto; se e' una sfumatura precisa che
+  l'albero non ha, scrivi il nome che le darebbe un negozio (va sotto colore_principale); se e' il
+  colore madre senza una sfumatura riconoscibile, nome_sfumatura resta ''. Mai una sfumatura che
+  nell'albero appartiene a un altro colore madre. La tonalita' (sfumatura) la decide la foto."""
+    return PROMPT + colors + (f"\n\nProdotto secondo il negozio: {context}" if context else "")
+
+
 def analyze_product_image(client: genai.Client, image_bytes: bytes, mime_type: str, context: str = "") -> VisualProfile:
-    prompt = PROMPT + (f"\n\nProdotto secondo il negozio: {context}" if context else "")
+    prompt = photo_prompt(context)
     response = client.models.generate_content(
         model=VISION_MODEL,
         contents=[prompt, types.Part.from_bytes(data=image_bytes, mime_type=mime_type)],
@@ -776,10 +798,17 @@ def visual_color_names(profile: dict[str, Any], search_colors: list[str]) -> lis
         return []
     if search_colors and color not in search_colors:
         return []
+    # Un nome che nell'albero appartiene a un altro colore madre ("navy" per un verde) non vale.
+    other_parent = {
+        term: row["parent"] for row in current_color_tree() if row.get("parent") and row["parent"] != color
+        for term in [row["key"], *row.get("terms", [])]
+    }
     names: list[str] = []
     for raw in [profile.get("nome_sfumatura") or "", *(profile.get("sinonimi_colore") or [])]:
         name = " ".join(str(raw).strip().lower().split())
         if not name or name in names or name == color or name in SHADES or len(name) > 40:
+            continue
+        if name in other_parent:
             continue
         names.append(name)
     return names[:MAX_COLOR_NAMES]
@@ -807,11 +836,11 @@ def visual_shade(profile: dict[str, Any], search_colors: list[str]) -> tuple[str
     Si salva sempre, anche poco sicura (con confidenza 'media'), ma solo se riguarda davvero quel
     colore: il colore principale della foto deve essere tra i colori di ricerca (o, se il prodotto non
     ha un colore confermato, e' quello probabile). Se il negozio ha vinto su un colore lontano della
-    foto, la tonalita' della foto non vale. Mai per i multicolore.
+    foto, la tonalita' della foto non vale. Per i multicolore e' la tonalita' d'insieme.
     """
     shade = profile.get("sfumatura")
     color = _palette_color(profile.get("colore_principale"))
-    if shade not in SHADES or not color or color == "multicolore":
+    if shade not in SHADES or not color:
         return None, None
     if search_colors and color not in search_colors:
         return None, None
@@ -825,7 +854,7 @@ def uncertain_photo_shade(profile: dict[str, Any]) -> tuple[str | None, str | No
     if agreed:
         return agreed, "alta"
     shade = profile.get("sfumatura")
-    if shade in SHADES and _palette_color(profile.get("colore_principale")) != "multicolore":
+    if shade in SHADES:
         return shade, "media"
     return None, None
 
@@ -1049,18 +1078,15 @@ class VisualClients:
 
 
 def gemini_clients(embedding_key: str, vision_key: str) -> VisualClients:
-    embedding_client = gemini_client(embedding_key)
-    vision_client = gemini_client(vision_key)
-    vision_limiter = RateLimiter(FREE_TIER_INTERVAL_SECONDS)
+    # Client unico: ritmo, tempo massimo e nuovi tentativi sugli errori temporanei sono li'.
+    embedding_client = ai_client("vettori", embedding_key)
+    vision_client = ai_client("foto", vision_key)
+    color_client = ai_client("foto_colore", vision_key)
     return VisualClients(
-        embed=lambda data, mime: call_with_retry(
-            lambda: create_embedding(embedding_client, data, mime), minimum_wait=0.7),
-        analyze=lambda data, mime, context="": call_with_retry(
-            lambda: analyze_product_image(vision_client, data, mime, context), limiter=vision_limiter),
-        review=lambda data, mime, feed_color, profile: call_with_retry(
-            lambda: review_color(vision_client, data, mime, feed_color, profile), limiter=vision_limiter),
-        check_color=lambda data, mime: call_with_retry(
-            lambda: check_main_color(vision_client, data, mime), limiter=vision_limiter),
+        embed=lambda data, mime: create_embedding(embedding_client, data, mime),
+        analyze=lambda data, mime, context="": analyze_product_image(vision_client, data, mime, context),
+        review=lambda data, mime, feed_color, profile: review_color(color_client, data, mime, feed_color, profile),
+        check_color=lambda data, mime: check_main_color(color_client, data, mime),
     )
 
 
@@ -1144,16 +1170,22 @@ def enrich_catalog_images(conn, clients: VisualClients, *, limit: int = 0, embed
     # dei colori di ricerca e ricrea le viste prima di scriverci.
     from trovai_pipeline.normalized_catalog import ensure_normalized_schema
 
-    ensure_normalized_schema(conn)
-    ensure_visual_schema(conn)
+    prepare_schema(conn, ensure_normalized_schema, ensure_visual_schema)
     # Ogni foto si salva appena analizzata: se la connessione cade a meta', il lavoro
     # gia' fatto (e pagato) resta e il comando successivo riprende da li'.
+    from trovai_pipeline.pipeline_state import step_state
+
+    # Stato per offerta (fatto / fallito / da rivedere): i "da rivedere" si saltano, con
+    # --solo-falliti si trattano solo i falliti.
+    state = step_state(conn, "foto", model=VISION_MODEL, prompt_version=VISUAL_TAGS_VERSION)
     conn.commit()
     stats = VisualStats()
     seen: set[str] = set()
     failed_downloads = 0
     for (offer_id, image_link, _catalog_color, shop_title, shop_subcategory, shop_colors, shop_color_name,
          shop_shade) in _offers(conn, limit):
+        if not state.selects(offer_id):
+            continue
         stats.offers += 1
         downloaded = False
         try:
@@ -1383,9 +1415,12 @@ def enrich_catalog_images(conn, clients: VisualClients, *, limit: int = 0, embed
             """, (offer_id, asset_id, feed_color, effective_color, conflict, resolution,
                   REVIEW_MODEL if review else None, json.dumps(review, ensure_ascii=False) if review else None,
                   json.dumps(filled, ensure_ascii=False), now))
+            state.done([offer_id])
             conn.commit()
         except Exception as exc:  # una foto difettosa non ferma le altre
             conn.rollback()
+            state.failed([offer_id], exc)
+            conn.commit()
             stats.failed += 1
             print(f"ERRORE immagine offerta {offer_id}: {str(exc)[:200]}")
             failed_downloads = 0 if downloaded else failed_downloads + 1

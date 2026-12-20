@@ -5,7 +5,7 @@
 // Gemini. I colori simili (marrone -> beige, tabella color_similarity) li propone Gemini tra le
 // domande simili.
 import type { Filters } from "../types";
-import { canonicalColor, shadeFamilyWords } from "../colors.ts";
+import { canonicalColor, shadeFamilyWords, shadeInQuery } from "../colors.ts";
 import { isNegated, normalize } from "../keywords.ts";
 
 export type Shade = "chiaro" | "medio" | "scuro";
@@ -31,7 +31,10 @@ export function withColorNameTerms(filters: Filters): Filters {
  * ``names``: nome -> colore fondamentale dei prodotti che lo hanno.
  */
 export function withColorNameFromCatalog(query: string, filters: Filters, names: Record<string, string>): Filters {
-  if (filters.color_shade_name || filters.sub_queries?.length || !Object.keys(names).length) return filters;
+  // Una sfumatura scritta dall'utente vince; quella scelta da Gemini cede al nome preciso del catalogo.
+  if ((filters.color_shade_name && shadeInQuery(query)?.name) || filters.sub_queries?.length || !Object.keys(names).length) {
+    return filters;
+  }
   const words = normalize(query).split(" ").filter(Boolean);
   let found: { name: string; at: number } | null = null;
   for (const name of Object.keys(names).sort((a, b) => b.length - a.length)) {

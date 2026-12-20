@@ -40,6 +40,9 @@ def ensure_color_similarity(conn) -> None:
             updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    from trovai_pipeline.database import private_tables
+
+    private_tables(conn, "color_similarity")  # come le altre tabelle: niente accesso dalle API pubbliche
     for color, similar in DEFAULT_SIMILAR_COLORS.items():
         conn.execute("""
             INSERT INTO color_similarity (color, similar_colors, origin) VALUES (?, CAST(? AS TEXT[]), 'predefinita')

@@ -305,7 +305,7 @@ def test_gemini_reads_formality_and_aesthetics_and_conditions_come_free(catalog)
     # Lista cambiata (un'estetica nuova): Gemini rilegge tutti.
     with connect_database(catalog) as conn:
         conn.execute("INSERT INTO facet_vocabulary (facet, key, label, guidance) "
-                     "VALUES ('estetica', 'y2k', 'Y2K', 'look anni 2000')")
+                     "VALUES ('estetica', 'kawaii', 'kawaii', 'look tenero giapponese')")
         enrich_facets(conn, generate)
     assert len(_ids_in(calls[-1])) == 3
     # Un valore spento sparisce dalla vista.
@@ -375,7 +375,8 @@ def test_web_fixture_matches_defaults():
         "excluded_subcategories": r.get("excluded_subcategories") or [], "gemini_terms": r.get("gemini_terms") or [],
         "category_terms": r.get("category_terms") or [], "indoor": bool(r.get("indoor")),
         "opposite_conditions": r.get("opposite_conditions") or [],
-    } for r in sorted(default_rows(), key=lambda r: (order[r["facet"]], r["key"]))]
+    } for r in sorted(default_rows(), key=lambda r: (order[r["facet"]], r["key"])) if r.get("enabled", True)]
+    # Le voci spente (estetiche nuove della Fase 1.2) non arrivano al sito.
     fixture = Path(__file__).parents[2] / "web" / "tests" / "fixtures" / "facet-vocabulary.json"
     assert json.loads(fixture.read_text(encoding="utf-8")) == expected
 
@@ -473,7 +474,7 @@ def test_similar_styles_once_per_list_and_manual_fixes_stay(catalog):
     with connect_database(catalog) as conn:
         first = catalog_facets.enrich_similar_styles(conn, generate)
         assert first["stili_vicini_chiamate"] == 2  # estetica e formalita'
-        near = dict(query(catalog, "SELECT key, simili FROM facet_vocabulary WHERE facet = 'estetica'"))
+        near = dict(query(catalog, "SELECT key, simili FROM facet_vocabulary WHERE facet = 'estetica' AND enabled"))
         assert all(len(v) == 2 and k not in v for k, v in near.items())
         # Stessa lista: nessuna chiamata.
         assert catalog_facets.enrich_similar_styles(conn, generate)["stili_vicini_chiamate"] == 0

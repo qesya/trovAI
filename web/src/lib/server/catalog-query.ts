@@ -3,6 +3,7 @@ import { canonicalColor, colorWordForms } from "../colors.ts";
 import { normalize, searchWords } from "../keywords.ts";
 import { excludedLogic, parseDesigns, type PrintDesign, PRINT_PLACES, printLogic, sizeCondition, type SubjectSize } from "./prints.ts";
 import { logoTechniqueVoice } from "./logo-colors.ts";
+import { AISettings } from "./ai-client.ts";
 
 // Ricerca nel catalogo normalizzato della pipeline (vista PostgreSQL `catalog_search`:
 // una riga per offerta di un negozio). Solo costruzione della query: l'esecuzione e'
@@ -634,8 +635,9 @@ export function buildCatalogQuery(filters: Filters, limit = 20, offset = 0, opti
   return { sql, params: [...selectParams, ...params, limit, offset] };
 }
 
-/** Devono essere uguali a MODEL_NAME e DIMENSIONS di pipeline/trovai_pipeline/image_embeddings.py. */
-export const EMBEDDING_MODEL = "gemini-embedding-2";
+/** Devono essere uguali a MODEL_NAME e DIMENSIONS di pipeline/trovai_pipeline/image_embeddings.py.
+ *  Il modello viene dalla configurazione (IA_MODELLO_VETTORI), come nella pipeline. */
+export const EMBEDDING_MODEL = new AISettings().embeddingModel;
 export const EMBEDDING_DIMENSIONS = 1536;
 
 /**

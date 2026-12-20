@@ -387,6 +387,16 @@ def write_with_reconnect(conn, write, *, attempts: int = 3):
     return None
 
 
+def prepare_schema(conn, *steps) -> None:
+    """Prepara tabelle e viste (``ensure_*``) in una transazione propria e la salva.
+
+    Su uno schema nuovo sono centinaia di istruzioni di fila: se la connessione cade a meta'
+    (rete, pooler di Supabase) nulla e' stato salvato, quindi si riconnette e si rifanno da capo.
+    Le funzioni ``ensure_*`` si possono ripetere senza danni (IF NOT EXISTS). Va chiamata prima
+    di qualunque altra scrittura della transazione."""
+    write_with_reconnect(conn, lambda: [step(conn) for step in steps])
+
+
 def connect_database(settings: DatabaseSettings):
     if settings.backend == "postgres":
         return PostgresConnection(settings)
@@ -461,9 +471,26 @@ def stop_cleanly(action, command: str, hint: str = "") -> None:
     """Esegue un comando della pipeline; se internet, Gemini o il database non rispondono (anche dopo
     le attese) mostra un messaggio semplice al posto delle righe di errore tecnico. Il lavoro fatto
     resta salvato: rilanciando, si riprende da dove ci si era fermati."""
+    lost_database = (psycopg.OperationalError,) if psycopg is not None else ()
     try:
         action()
+    except lost_database:
+        # Database caduto a meta' di una transazione anche dopo i nuovi tentativi.
+        print("\nINTERROTTO: la connessione al database e' caduta piu' volte di seguito.")
+        print(f"Controlla la connessione a internet e rilancia: {command}{hint}")
+        raise SystemExit(1) from None
     except RuntimeError as exc:  # anche DatabaseConfigurationError
         print(f"\nINTERROTTO: {exc}")
         print(f"Controlla la connessione a internet e rilancia: {command}{hint}")
         raise SystemExit(1) from None
+
+
+def private_tables(conn, *tables: str) -> None:
+    """Tabelle leggibili solo dal server (SQL diretto come proprietario): niente accesso dalle API
+    pubbliche di Supabase (ruoli anon e authenticated), come le altre tabelle del catalogo."""
+    api_roles = ["PUBLIC", *(row[0] for row in conn.execute(
+        "SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')").fetchall())]
+    for table in tables:
+        conn.execute(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY")
+        for role in api_roles:
+            conn.execute(f"REVOKE ALL ON TABLE {table} FROM {role}")

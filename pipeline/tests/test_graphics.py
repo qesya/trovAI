@@ -719,7 +719,7 @@ def test_brand_symbols_are_logos_and_designs_and_labels_are_never_logos(tees):
     prints = query(tees, f"""SELECT p.del_marchio, p.larghezza_relativa, array_agg(s.subject ORDER BY s.subject)
         FROM catalog_product_prints AS p JOIN catalog_print_subjects AS s ON s.print_id = p.id
         WHERE p.product_id = {product} GROUP BY p.id""")
-    assert prints == [(True, 0.125, ["animale", "essere vivente", "puma"])]  # largo 100 su 800: misurato come i loghi
+    assert prints == [(True, 0.125, ["animale", "essere vivente", "felino", "puma"])]  # largo 100 su 800: misurato come i loghi
     assert query(tees, f"SELECT count(*) FROM catalog_product_logos WHERE product_id = {product}") == [(2,)]
     assert query(tees, f"SELECT count(*) FROM catalog_product_logos WHERE product_id = {product} "
                        "AND print_id IS NOT NULL") == [(1,)]

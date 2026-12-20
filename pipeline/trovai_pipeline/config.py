@@ -28,6 +28,7 @@ KNOWN_KEYS = (
     "TITLE_REVIEW_MODEL",
     "GEMINI_INPUT_PRICE_PER_MTOK",
     "GEMINI_OUTPUT_PRICE_PER_MTOK",
+    "PIPELINE_TENTATIVI_PRODOTTO",
     "POSTGRES_HOST",
     "POSTGRES_PORT",
     "POSTGRES_DATABASE",
@@ -72,7 +73,8 @@ def load_secrets() -> dict[str, Any]:
     env_path = env_file_path()
     if env_path.is_file():
         values.update(parse_env_file(env_path.read_text(encoding="utf-8")))
-    for key in KNOWN_KEYS:
+    # Le impostazioni del client IA (IA_*) hanno anche nomi per singolo punto (IA_MODELLO_FOTO...).
+    for key in [*KNOWN_KEYS, *(name for name in os.environ if name.startswith("IA_"))]:
         env_value = os.environ.get(key)
         if env_value is not None and env_value.strip():
             values[key] = env_value.strip()

@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import gzip
 import io
+import json
 import sqlite3
 
 import pytest
@@ -76,21 +77,43 @@ def products_for_enrichment(make_row, count):
 
 
 def test_apply_enrichment_retries_quota_errors(cache_conn, make_row, monkeypatch):
-    monkeypatch.setattr("trovai_pipeline.gemini.time.sleep", lambda _: None)
+    """I nuovi tentativi sugli errori temporanei sono nel client unico: un 429 al minuto si
+    ritenta li' e il blocco arriva completo, senza un secondo giro di tentativi intorno."""
+    from trovai_pipeline import feed_cleaner
+
+    products = products_for_enrichment(make_row, 3)
+    calls = {"n": 0}
+
+    class FakeModels:
+        def generate_content(self, contents, **_):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("429 RESOURCE_EXHAUSTED Quota exceeded for metric x. Please retry in 0s.")
+            reply = [{"hash": p.content_hash, "color": {"value": "nero", "evidence": "Felpa", "certainty": "alta"}}
+                     for p in products]
+            return type("Response", (), {"text": json.dumps(reply), "usage_metadata": None})()
+
+    class FakeClient:
+        def __init__(self, **_):
+            self.models = FakeModels()
+
+    monkeypatch.setattr(feed_cleaner.genai, "Client", FakeClient)
+    result = apply_enrichment(cache_conn, products, "chiave", "modello", 10, review_all=True, force_fresh=True)
+    assert calls["n"] == 2 and (result.enriched, result.failed) == (3, 0)
+    assert cache_conn.execute("SELECT COUNT(*) FROM feed_enrichment_cache").fetchone()[0] == 3
+
+
+def test_a_failed_enrichment_block_is_counted_not_retried_again(cache_conn, make_row):
     products = products_for_enrichment(make_row, 3)
     calls = {"n": 0}
 
     def fake_enrich(batch, key, model):
         calls["n"] += 1
-        if calls["n"] == 1:
-            raise RuntimeError("429 RESOURCE_EXHAUSTED retry in 0s")
-        return {product.content_hash: {"color": "black"} for product in batch}
+        raise RuntimeError("429 RESOURCE_EXHAUSTED quota del giorno finita")
 
     result = apply_enrichment(cache_conn, products, "chiave", "modello", 10, review_all=True,
-                              force_fresh=True, limiter=no_wait_limiter(), enrich=fake_enrich)
-    assert (result.enriched, result.failed) == (3, 0)
-    assert all(product.color == "nero" for product in products)
-    assert cache_conn.execute("SELECT COUNT(*) FROM feed_enrichment_cache").fetchone()[0] == 3
+                              force_fresh=True, enrich=fake_enrich)
+    assert calls["n"] == 1 and (result.enriched, result.failed) == (0, 3)
 
 
 def test_apply_enrichment_counts_failures_instead_of_hiding_them(cache_conn, make_row, monkeypatch):

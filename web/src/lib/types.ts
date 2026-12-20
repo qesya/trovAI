@@ -45,6 +45,8 @@ export interface Filters {
   color_shade_label?: string | null;
   /** Famiglia della sfumatura richiesta ("bordeaux"), per trovare i prodotti con quel nome. */
   color_shade_name?: string | null;
+  /** Le parole della domanda che Gemini ha letto come colore ("salvia"): per verificarlo. */
+  color_word?: string | null;
   /**
    * Nomi della sfumatura che valgono come filtro (dalla famiglia del sito o dai nomi del
    * catalogo): il prodotto deve averne uno, dal negozio o letto da Gemini (color_names).

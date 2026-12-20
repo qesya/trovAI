@@ -294,11 +294,17 @@ def enrich_occasions_with_gemini(conn, generate: Callable[[str], str], *, limit:
     allowed = {o.key for o in occasions}
     signature = occasions_signature(occasions)
     done = dict(conn.execute("SELECT product_id, input_sha256 FROM catalog_occasion_checks").fetchall())
+    from trovai_pipeline.pipeline_state import step_state
+
+    state = step_state(conn, "occasioni")  # fatto / fallito / da rivedere per prodotto
     todo = []
     for product_id, item in sorted(product_inputs(conn).items()):
+        if not state.selects(product_id):
+            continue
         sha = input_sha(item, signature)
         if done.get(product_id) == sha:
             stats.gia_letti += 1
+            state.done([product_id])
             continue
         if not comparable(item["titolo"]) and not item["foto"]:
             continue
@@ -314,6 +320,8 @@ def enrich_occasions_with_gemini(conn, generate: Callable[[str], str], *, limit:
             stats.blocchi_falliti += 1
             failed_in_a_row += 1
             print(f"ERRORE Gemini occasioni {start + 1}-{start + len(batch)}: {type(exc).__name__}: {str(exc)[:200]}")
+            state.failed([pid for pid, _, _ in batch], exc)
+            conn.commit()
             if failed_in_a_row >= MAX_FAILED_BATCHES_IN_A_ROW:
                 raise RuntimeError("Gemini non risponde: occasioni interrotte, il lavoro fatto e' salvato.") from exc
             continue
@@ -322,7 +330,9 @@ def enrich_occasions_with_gemini(conn, generate: Callable[[str], str], *, limit:
             if isinstance(reply, list) else {}
         for product_id, _, sha in batch:
             if str(product_id) not in answers:
+                state.failed([product_id], "nessuna risposta per questo prodotto")
                 continue  # senza risposta: verra' ripreso
+            state.done([product_id])
             found = verified_occasions(answers[str(product_id)], allowed)
             conn.execute("DELETE FROM catalog_product_features WHERE product_id = ? AND source = ?", (product_id, SOURCE))
             conn.executemany("INSERT INTO catalog_product_features (product_id, feature, source) VALUES (?, ?, ?)"
@@ -478,10 +488,9 @@ def gemini_generate_occasions(api_key: str, model: str, *, review: bool = False)
     """
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, call_with_retry, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
-    client = gemini_client(api_key)
-    limiter = RateLimiter()
+    client = ai_client("occasioni", api_key)
     text = types.Schema(type=types.Type.STRING)
     if review:
         item = types.Schema(type=types.Type.OBJECT, required=["id", "confirmed"], properties={
@@ -496,8 +505,7 @@ def gemini_generate_occasions(api_key: str, model: str, *, review: bool = False)
                                          response_schema=types.Schema(type=types.Type.ARRAY, items=item), temperature=0)
 
     def generate(prompt: str) -> str:
-        response = call_with_retry(lambda: client.models.generate_content(model=model, contents=prompt, config=config),
-                                   limiter=limiter)
+        response = client.models.generate_content(model=model, contents=prompt, config=config)
         return response.text or "[]"
 
     return generate

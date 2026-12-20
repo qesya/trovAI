@@ -1,8 +1,7 @@
 import "server-only";
-import { GoogleGenAI } from "@google/genai";
-import { clientsFor, type GeminiClients, withFallback } from "./gemini-fallback.ts";
+import { type AIClient, aiClient } from "./ai-client.ts";
 import { getSetting } from "./config";
-import { buildSimilarityQuery, EMBEDDING_DIMENSIONS, EMBEDDING_MODEL } from "./catalog-query.ts";
+import { buildSimilarityQuery, EMBEDDING_DIMENSIONS } from "./catalog-query.ts";
 import { query } from "./db";
 
 // Ricerca per significato (fase 2). Il vettore della domanda si confronta SOLO con i
@@ -11,7 +10,7 @@ import { query } from "./db";
 
 export { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL } from "./catalog-query.ts";
 
-let clients: GeminiClients<GoogleGenAI> | null = null;
+let client: AIClient | null = null;
 
 function embeddingKey(): string | undefined {
   return getSetting("GEMINI_EMBEDDING_API_KEY") ?? getSetting("GEMINI_API_KEY");
@@ -26,14 +25,14 @@ export function vectorSearchEnabled(): boolean {
 export async function embedQuery(text: string): Promise<number[]> {
   const key = embeddingKey();
   if (!key) throw new Error("Chiave Gemini per i vettori non configurata.");
-  // Chiave di riserva: stesso modello e stesse dimensioni (li decide il codice), quindi i
-  // vettori restano confrontabili con quelli delle foto.
-  if (!clients) clients = clientsFor(key, getSetting("GEMINI_FALLBACK_API_KEY"), (apiKey) => new GoogleGenAI({ apiKey }));
-  const result = await withFallback(clients, (client) => client.models.embedContent({
-    model: EMBEDDING_MODEL,
+  // Client unico: modello dei vettori dalla configurazione (IA_MODELLO_VETTORI, lo stesso di
+  // EMBEDDING_MODEL usato nel filtro SQL), tempo massimo, nuovi tentativi sugli errori temporanei.
+  // Chiave di riserva: stesso modello e stesse dimensioni, quindi i vettori restano confrontabili.
+  if (!client) client = aiClient("vettori", key, { fallbackKey: getSetting("GEMINI_FALLBACK_API_KEY") });
+  const result = await client.embedContent({
     contents: text,
     config: { outputDimensionality: EMBEDDING_DIMENSIONS },
-  }));
+  }) as { embeddings?: { values?: number[] }[] };
   const values = result.embeddings?.[0]?.values ?? [];
   if (values.length !== EMBEDDING_DIMENSIONS) {
     throw new Error(`Vettore di ${values.length} numeri, attesi ${EMBEDDING_DIMENSIONS}.`);

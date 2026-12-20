@@ -178,3 +178,39 @@ test("con Gemini: un valore escluso non resta tra quelli voluti e vale per ogni 
     { sub_queries: [{ sottocategoria: "giacche" }, { product_type: "scarpe" }] }, ctx));
   assert.deepEqual(shared.sub_queries.map((sub) => sub.excluded_color), ["nero", "nero"]);
 });
+
+// Gemini configurato ma non risponde: risultati solo per le domande semplici.
+import { simpleQuestion } from "../src/lib/server/fallback.ts";
+import { compilePrintTree } from "../src/lib/server/prints.ts";
+
+const PRINTS = compilePrintTree(fixture("print-subjects.json"));
+function simple(query) {
+  const { filters } = fallbackSearch(query);
+  return simpleQuestion(query, filters, {
+    categories: CATEGORIES, brands: [...BRANDS, "nike"], subcategories: SUBCATEGORIES, productTypes: PRODUCT_TYPES,
+    materials: MATERIALS, features: FEATURES, merchants: MERCHANTS, prints: PRINTS,
+  });
+}
+
+test("domande semplici senza Gemini: tipo di capo, un colore, taglia, prezzo, genere, marca", () => {
+  for (const q of ["felpa nera", "felpe grigie taglia S sotto 150 euro", "mocassini marroni taglia 41",
+    "scarpe da barca da donna", "sneakers Nike", "cerco una felpa blu scuro da uomo", "pantofole",
+    "jeans Levi's taglia 32", "Timberland", "felpa bordeaux", "magliette bianche fino a 30 euro"]) {
+    assert.ok(simple(q).simple, `${q}: ${simple(q).reason}`);
+  }
+});
+
+test("domande non semplici senza Gemini: subito il messaggio, mai risultati a rischio", () => {
+  for (const [q, reason] of [
+    ["felpa non nera", "negazione"], ["felpa senza cappuccio", "negazione"], ["magliette tranne quelle bianche", "negazione"],
+    ["felpa con logo bianco", "logo"], ["maglietta con un cavallo", "stampa"], ["felpa con cappuccio", "caratteristica"],
+    ["cintura nera in pelle", "materiale"], ["scarpe e borse nere", "categorie"], ["felpa nera o blu", "colori"],
+    ["felpa nera con dettagli bianchi", "colori"], ["giacca calda ma leggera", "parola"], ["abito da sposa", "parola"],
+    ["qualcosa di elegante per un matrimonio", "caratteristica"], ["Levi's 578", "parola"], ["felpa in saldo", "parola"],
+  ]) {
+    const result = simple(q);
+    assert.equal(result.simple, false, q);
+    // "con" introduce sempre un dettaglio (cappuccio, disegno, logo): basta lui per fermarsi.
+    assert.ok(result.reason.includes(reason) || result.reason === 'parola "con"', `${q}: ${result.reason}`);
+  }
+});

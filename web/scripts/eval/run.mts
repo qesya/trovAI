@@ -21,6 +21,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { AISettings } from "../../src/lib/server/ai-client.ts";
 import { answerDifferences, isWrong, resolveTitles, scoreQuery, summarize, summaryTable, validateQueries } from "./metrics.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -55,6 +56,12 @@ const schema = option("--schema") ?? file.schema;
 // Impostazioni solo per questo processo: schema di valutazione, niente link Awin.
 process.env.DATABASE_SCHEMA = schema;
 process.env.AWIN_LINK_BUILDER_ENABLED = "0";
+// La valutazione misura le risposte dell'IA, non la fortuna con la quota: se Google chiede di
+// aspettare (429 al minuto del piano gratuito, anche per i token) si aspetta fino a 60 s, invece
+// del massimo di 4 s del sito, dove una persona aspetta e si passa subito alle parole chiave.
+// Valori in .env.local o nell'ambiente hanno la precedenza.
+process.env.IA_ATTESA_MAX_S ??= "60";
+process.env.IA_TENTATIVI ??= "4";
 delete process.env.APP_DEBUG;
 // Gemini configurato ma che non risponde: cosi' si misura cosa vede l'utente in quei momenti.
 if (noGemini) {
@@ -162,7 +169,7 @@ const stamp = new Date().toISOString().replace(/[:]/g, "-").replace(/\..+/, "");
 const label = `${stamp}${setTag}${noGemini ? "_senza-gemini" : ""}${vectorsOff ? "_senza-vettori" : ""}`;
 const table = summaryTable(summary, previous?.summary);
 writeFileSync(join(resultsDir, `${label}.json`), JSON.stringify({
-  date: new Date().toISOString(), schema, gemini: !noGemini, vectors: !vectorsOff, model: process.env.GEMINI_MODEL ?? null,
+  date: new Date().toISOString(), schema, gemini: !noGemini, vectors: !vectorsOff, model: new AISettings().modelFor("filtri"),
   compared_with: previousFile ?? null, summary, rows,
 }, null, 2));
 // Sbagliate: risultati mostrati che non vanno bene. Le rimandate sono elencate a parte.

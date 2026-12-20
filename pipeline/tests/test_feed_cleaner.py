@@ -646,7 +646,8 @@ def test_unreadable_reply_splits_the_batch(make_row, monkeypatch):
 
     monkeypatch.setattr(feed_cleaner.genai, "Client", FakeClient)
     result = feed_cleaner.enrich_with_gemini(products, "chiave", "modello")
-    assert calls == [4, 2, 2]
+    # Il client unico chiede una correzione (4 di nuovo), poi il blocco si divide a meta'.
+    assert calls == [4, 4, 2, 2]
     assert set(result) == {product.content_hash for product in products}
 
 

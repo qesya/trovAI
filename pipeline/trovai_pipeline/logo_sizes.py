@@ -144,11 +144,11 @@ def gemini_generate_logo_sizes(api_key: str, model: str) -> Callable[[str], str]
     from google.genai import types
 
     from trovai_pipeline.catalog_features import _json_generator
-    from trovai_pipeline.gemini import RateLimiter, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
     schema = types.Schema(type=types.Type.ARRAY, items=types.Schema(
         type=types.Type.OBJECT, required=["sottocategoria", "grandezza_logo"], properties={
             "sottocategoria": types.Schema(type=types.Type.STRING),
             "grandezza_logo": types.Schema(type=types.Type.BOOLEAN),
         }))
-    return _json_generator(gemini_client(api_key), model, schema, RateLimiter())
+    return _json_generator(ai_client("grandezze_logo", api_key), model, schema)

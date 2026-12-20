@@ -4,9 +4,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 
+import { shadeFamilies, shadeNamesFor } from "../src/lib/colors.ts";
 import { compileVocabulary } from "../src/lib/server/features.ts";
 import { cacheKey, createResponseCache, normalizeQuestion } from "../src/lib/server/gemini-cache.ts";
-import { PROMPT_EXAMPLES, buildPrompt, exampleFits, examplesPrompt } from "../src/lib/server/gemini-prompt.ts";
+import { PROMPT_EXAMPLES, aiShadeNames, buildPrompt, exampleFits, examplesPrompt } from "../src/lib/server/gemini-prompt.ts";
 import { answerDifferences, summarize, summaryTable } from "../scripts/eval/metrics.mjs";
 
 const fixture = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8"));
@@ -145,4 +146,28 @@ test("caratteristiche divise per gruppo: Gemini traduce le parole dell'utente ne
   assert.deepEqual(new Set(groupAlternatives(features, "girocollo")), new Set(["scollo a v", "colletto", "cappuccio", "collo alto"]));
   assert.deepEqual(groupAlternatives(features, "impermeabile"), []);
   assert.deepEqual(groupAlternatives(compileVocabulary(fixture("feature-vocabulary.json")), "girocollo"), []);
+});
+
+test("colori nelle istruzioni: costruiti dall'albero del DB, solo per i colori del catalogo", () => {
+  const prompt = buildPrompt("felpa vinaccia", "", VOCAB);
+  // Ogni sfumatura dei colori del catalogo compare con la sua tonalita'.
+  for (const family of shadeFamilies().filter((f) => VOCAB.colors.includes(f.color))) {
+    assert.match(prompt, new RegExp(`${family.name} \\(${family.shade}`));
+  }
+  // "lilla" e' del viola, che nel catalogo di prova non c'e'.
+  assert.doesNotMatch(prompt, /lilla \(/);
+  assert.match(prompt, /- rosso: bordeaux \(scuro, borgogna/);
+  // Niente piu' esempi scritti a mano per i colori di moda.
+  assert.doesNotMatch(prompt, /bordeaux -> rosso, navy -> blu/);
+  // Solo il colore dei dettagli: il colore principale non si inventa.
+  assert.match(prompt, /nomina SOLO il colore dei dettagli/);
+  // Le sfumature che Gemini puo' scegliere seguono lo stesso albero.
+  assert.deepEqual(shadeNamesFor(["verde"]), ["militare", "oliva", "menta"]);
+  // Le sfumature dei prodotti che l'albero non ha: nelle istruzioni e tra le scelte di Gemini.
+  const names = { vinaccia: "rosso", "verde salvia": "verde", bordeaux: "rosso", lilla: "viola", rosso: "rosso" };
+  const withNames = buildPrompt("pantaloni salvia", "", { ...VOCAB, colorNames: names });
+  assert.match(withNames, /prodotti \(scelte anche loro in `color_shade_name`\):\n\s+- verde: verde salvia\n\s+- rosso: vinaccia\n/);
+  assert.match(withNames, /color_word "salvia"/);
+  assert.deepEqual(aiShadeNames(["verde", "rosso"], names), ["bordeaux", "militare", "oliva", "menta", "verde salvia", "vinaccia"]);
+  assert.equal(shadeNamesFor([]).length, shadeFamilies().length);
 });

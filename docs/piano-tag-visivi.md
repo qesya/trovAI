@@ -20,6 +20,230 @@ Le idee della chat sono buone e si tengono quasi tutte: estrazione a due livelli
 
 **Cosa c’è già nel codice e va riusato:** `feature_vocabulary` (caratteristiche e stili con sinonimi), `catalog_product_features`, la vista `catalog_search` con `features` e `styles`, due vettori per prodotto (foto e testo), ordine con Reciprocal Rank Fusion, `npm run eval` con 51 domande. Il lavoro nuovo si innesta lì, senza ricominciare.
 
+## Decisioni prese il 17/12/2026 (valgono sopra il resto del documento)
+
+Dove questa sezione e le sezioni successive non coincidono, vale questa. Si applicano **dopo la
+Fase 0**: servono il client unico per le chiamate IA (fornitore e modello da config), senza il
+quale il secondo modello andrebbe collegato due volte. Ogni punto indica la fase in cui entra.
+
+### 1. Due letture: modello economico per tutti, modello forte solo sui casi complessi (Fasi 2-3)
+- **Prima lettura (triage)**, modello leggero, nella stessa chiamata che oggi legge
+  caratteristiche e grafiche: nessuna chiamata in più. Estrae i tag base del capo e descrive
+  le grafiche con **fatti verificabili**, mai con un giudizio su se stessa ("è troppo difficile
+  per me?" non si chiede: i modelli non sanno dove sbagliano). Fatti richiesti:
+  - tipo di grafica: solo logo della marca / solo scritta / disegno con soggetti / fantasia su
+    tutto il capo / nessuna;
+  - numero di soggetti;
+  - personaggio, opera, copertina o simbolo riconoscibile (sì/no);
+  - per le scritte: carattere decorativo (gotico, graffiti, corsivo intrecciato), scritta curva o
+    deformata, coperta da pieghe o tagliata dalla foto, lettere lette senza sicurezza.
+- **Decide il codice** chi passa al modello forte (regola in config, non nel prompt):
+  - ogni disegno con soggetti → modello forte;
+  - scritte: solo quelle complesse (basta uno dei segnali sopra) → modello forte; le scritte
+    semplici e leggibili restano alla prima lettura;
+  - restano alla prima lettura anche il logo semplice della marca e le fantasie su tutto il capo;
+  - si parte largo; poi, confrontando le due letture su `trovai_eval`, si restringe dove il
+    modello economico dà gli stessi risultati (meno costo).
+- **Modello forte**: candidato GPT-6.3 Astra (OpenAI, `gpt-6.3-astra`, uscito l'11/12/2026; circa
+  8 $/M token in ingresso, 40 $/M in uscita). Scelto da config; la superiorità sui disegni va
+  misurata su `trovai_eval`, non presa per buona. Nessun modello Google in produzione (minori):
+  anche la prima lettura passa dal client unico e il suo fornitore si cambia da config.
+
+### 2. Cosa riceve e cosa restituisce il modello forte (Fase 3)
+- Riceve, nella stessa chiamata (aggiornato il 19/12/2026), **la foto intera del capo** (tutte
+  le foto utili; può essere ridotta, serve per il contesto: dov'è la grafica sul capo) **e i
+  ritagli ad alta risoluzione di ogni grafica**, presi dalla foto originale con i riquadri della
+  prima lettura: lì legge soggetti, colori e testo.
+- La **grandezza rispetto al capo** la misura il codice dai riquadri (area della grafica o del
+  soggetto rispetto al riquadro del capo), come oggi per i loghi: un numero misurato, non una stima
+  del modello. Sinistra e destra sono sempre quelle di chi indossa il capo (non della foto), e il
+  modello dice se la foto mostra il davanti o il retro.
+- Restituisce i **riquadri** (capo, grafica, ogni soggetto); **il ritaglio dei pixel lo fa il
+  codice** (come oggi). Un modello specializzato per i riquadri solo se si misura che quelli del
+  modello forte sono imprecisi.
+- Per la **grafica**: posizione precisa sul capo, tecnica, stile artistico, testo trascritto,
+  descrizione testuale (diventa vettore e serve solo a ordinare).
+- Per **ogni soggetto principale**: nome (nodo dell'albero), colori del soggetto (non della
+  grafica né del tessuto), grandezza **rispetto al capo** (non allo spazio nella grafica, come
+  l'attuale `larghezza_relativa`), principale o di sfondo.
+
+### 3. Albero dei soggetti che cresce da solo (Fase 3)
+- Resta l'albero attuale (`print_subject_vocabulary`), con più genitori dove serve (pianta sotto
+  essere vivente e natura). Sostituisce i "2 livelli chiusi + 2 liberi" di questo documento.
+- Il modello forte propone il nodo nuovo e il suo genitore; il codice lo normalizza (singolare,
+  sinonimi noti) e lo usa subito.
+- Ogni nodo nuovo va in un elenco **"nodi aggiunti"** che l'utente controlla e può spostare,
+  unire o correggere: l'albero cresce ma non si sporca in silenzio.
+
+### 4. Stile della grafica (Fasi 3-4)
+- **Campo a parte**, elenco chiuso (anime, pop art, vintage, acquerello, line art…).
+- Chiesto esplicitamente ("gatto in stile anime") → **filtra**; a zero risultati, pulsante
+  "Vuoi vederli anche in altri stili?". Non chiesto → entra solo nella descrizione e ordina.
+
+### 5. Scritte (Fasi 3-4)
+- Per ogni scritta si salvano: **testo intero** com'è scritto, **lingua**, **stile della scritta**
+  (elenco chiuso: stampatello, corsivo, gotico/heavy metal, college, graffiti, retrò…),
+  posizione, colori, grandezza rispetto al capo. Il nome della marca resta un logo, non una
+  scritta.
+- Ricerca:
+  - "con scritto Forza Napoli" / "con la scritta …" → **filtro rigido**: le parole chieste, in
+    quell'ordine; confronto senza maiuscole, accenti e punteggiatura, con tolleranza a un errore
+    di lettura (FORZA NAPOL1). Mai con i vettori (per loro "Forza Napoli" e "Forza Roma" si
+    somigliano);
+  - zero risultati → pulsante senza IA "Vuoi vedere scritte simili?" (scritte con una parte
+    delle parole, contate prima di proporle); mai mostrate da sole;
+  - tema invece di testo ("scritta sul calcio", "frase motivazionale") → **ordina con i vettori**
+    (il testo trascritto è nella descrizione);
+  - lingua o stile chiesti esplicitamente ("scritta in giapponese", "in stile gotico") →
+    **filtro**; non chiesti → ordinano.
+
+### 5b. Quando Gemini non risponde (Fase 0.4, deciso il 18/12/2026)
+- **Domanda semplice → ricerca a parole.** Semplice = solo i filtri del pannello che le parole
+  leggono bene da sole, più la marca: tipo di capo (una sola categoria, anche con i sinonimi del
+  database), un solo colore del capo (anche chiaro/scuro), taglia, prezzo, genere, marca del
+  catalogo. Negozio e saldi si scelgono dal pannello, che funziona sempre.
+- **Tutto il resto → subito il messaggio "riprova"** (il sito riprova da solo per circa 20 secondi),
+  senza provare la ricerca a parole: negazioni ("non", "senza", "tranne"…), stampe, disegni, loghi,
+  colore del logo, caratteristiche, materiali, stili, occasioni, due categorie o due colori, colori di
+  una parte, "con", congiunzioni come "ma"/"oppure", modelli, qualunque parola sconosciuta.
+- Motivo: risultati sbagliati fanno credere che il sito non funzioni; un "riprova" no.
+- Gemini non configurato (sviluppo, test): la ricerca a parole resta quella di prima.
+- Mai un errore tecnico all'utente (anche senza chiave o con un fornitore sbagliato).
+
+### 5c. Occasioni a tre livelli (deciso il 19/12/2026; dati in Fase 1, pipeline Fase 2, sito Fase 4)
+- Il legame prodotto-occasione ha tre livelli: **perfetto**, **va bene**, nessun legame (= non
+  adatto). Niente punteggi 0-100: i modelli non li danno stabili e non si possono verificare.
+  In più il calore del capo da 1 a 5.
+- L'albero delle occasioni resta (matrimonio → cerimonia → elegante), nel database, modificabile
+  senza codice. Chi cerca un'occasione generica vede anche le sotto-occasioni. Perfetto per
+  un'occasione precisa vale come perfetto anche per quelle sopra.
+- Ordine: prima i perfetti per l'occasione chiesta, poi quelli che vanno bene con l'avviso
+  "adatti anche questi" (dentro ogni livello ordinano i vettori). "Non adatto" decide cosa non
+  compare; perfetto/va bene decidono solo l'ordine.
+- Se per l'occasione chiesta non c'è niente: si dice, e in fondo c'è il pulsante "Sì"
+  automatico ("Vuoi vedere anche … per una cerimonia?"), risalendo l'albero un gradino alla volta.
+  Non si mostrano da soli i prodotti del genitore.
+- Da 0 a 9 prodotti: domande simili di Gemini (oggi basate solo sulla domanda dell'utente).
+  In futuro saranno influenzate dai gusti dell'utente e dalle ricerche più frequenti, quando ci
+  saranno l'algoritmo predittivo e il salvataggio dei gusti (attenzione: utenti minorenni, serve
+  il consenso per salvare i gusti).
+
+### 5d. Colori ad albero (deciso il 19/12/2026) — tutti i punti vanno eseguiti
+- Albero: **colore base** (oggi 12 + multicolore: nero, bianco, grigio, blu, rosso, verde, giallo,
+  rosa, viola, arancione, marrone, beige) → **sfumatura con nome e sinonimi** (rosso → bordeaux,
+  borgogna, burgundy) → **tonalità** (chiaro, medio, scuro). Niente lista di 18 colori base.
+- Ricerca (già attiva per il colore principale): "felpa bordeaux" prima i bordeaux; "felpa rossa"
+  prima i rossi veri, poi i bordeaux.
+- **Ogni colore letto dall'IA**, sfumatura o colore base, ha il campo **tonalità** e, se c'è, il
+  nome della sfumatura: colore principale (c'è già), colori secondari, colori dei dettagli (logo,
+  zip, lacci…), colori dei soggetti dei disegni.
+- Da fare: Fase 1 l'albero va nel database (oggi è nel codice del sito) e lo legge la funzione
+  unica; Fase 2 tonalità e sfumatura per colori secondari e dettagli; Fase 3 per i soggetti.
+- **Colori chiesti dall'utente e Gemini (passo 1.4):** Gemini riceve dal database l'albero completo
+  (colori base, sfumature con tonalità e sinonimi; niente esempi scritti a mano) e per un colore
+  qualsiasi ("oliva", "vinaccia", "color cielo", "melanzana") restituisce:
+  - sempre il **colore base** più vicino (è il filtro);
+  - la **sfumatura** dell'albero, solo se ce n'è una che corrisponde bene (vinaccia → bordeaux);
+    non è obbligatoria: può restituire solo colore base + tonalità (melanzana → viola, scuro). Solo
+    sfumature del database, mai inventate;
+  - la **tonalità**: quella della sfumatura se ne ha scelta una (bordeaux → scuro), altrimenti la
+    sceglie lui; se l'utente la scrive ("bordeaux chiaro"), vale quella dell'utente.
+  - **Fatto (20/12/2026):** istruzioni e schema del sito costruiti dall'albero (`shadeFamilies`,
+    `shadeNamesFor`); stesso testo in Python (`prompt_tree_text`) per i prompt della pipeline. La
+    sfumatura di Gemini vale solo se la domanda non ne indica già una, è dell'albero e appartiene
+    all'unico colore base chiesto; un nome preciso del catalogo scritto dall'utente ("vinaccia")
+    vince su quella di Gemini. Se l'utente nomina solo il colore dei dettagli ("magliette con
+    dettagli neri"), il colore principale resta vuoto.
+  - **Colore che il database non ha** (20/12/2026): lo traduce Gemini nel colore madre, nella
+    sfumatura (dell'albero **o tra quelle presenti nei prodotti**, nomi del negozio o letti nelle
+    foto) e nella tonalità più vicini. "pantaloni (color) salvia scuro" → verde + scuro (+ la
+    sfumatura se ce n'è una vicina). Gemini indica le parole lette come colore (`color_word`): il
+    codice le accetta solo se sono nella domanda, non negate e non solo un tono; "pantaloni scuri"
+    resta una richiesta di tono. Una sfumatura proposta che non esiste da nessuna parte è scartata.
+    **Mai colori o sfumature fuori dal database:** la sfumatura si sceglie solo da un elenco chiuso
+    (albero + sfumature dei prodotti) e un colore madre che il database non ha non filtra mai.
+  - **Analisi dei prodotti** (20/12/2026, colore principale): la pipeline dà a Gemini l'albero del
+    database; per ogni prodotto dice il colore madre, la tonalità e la sfumatura: nome esatto
+    dell'albero se corrisponde, nome nuovo (sotto il colore madre) se l'albero non l'ha, vuoto se è
+    il colore madre senza sfumatura. Un nome che nell'albero sta sotto un altro colore madre è
+    scartato. **I colori madre sono fissi**: nello schema della foto Gemini può sceglierli solo
+    dalla palette (colore principale, secondari, dettagli, fantasia); la sfumatura nuova è libera
+    ma va sempre sotto il colore madre scelto. **La tonalità è obbligatoria** (chiaro, medio,
+    scuro; niente "non determinabile"), anche per i multicolore (quella d'insieme) e nella seconda
+    lettura del colore: si salva sempre, con la sua confidenza. Vale per i prodotti analizzati da ora (nessuna rilettura forzata del catalogo);
+    colori secondari e dettagli in Fase 2, soggetti in Fase 3.
+  - Ordine: prima la sfumatura giusta, poi lo stesso colore base nella stessa tonalità, poi gli
+    altri. Un colore chiesto spesso e assente si aggiunge come riga della tabella.
+
+### 5e. Posizioni ad albero con il lato (deciso il 19/12/2026)
+- Posizione generale → posizione con il lato: petto → petto sinistro, petto destro, petto
+  centrale; lo stesso per manica, gamba, fianco… (oggi solo la posizione generale).
+- "logo sul petto" → tutti e tre; "logo sul petto a sinistra" → solo quelli a sinistra; se non ce
+  ne sono, pulsante "Sì" senza IA "Vuoi vedere anche quelli sul petto?".
+- L'IA salva sempre la posizione più precisa che vede; se il lato non si vede, resta la generale.
+
+### 5f. Tecniche delle grafiche ad albero (deciso il 19/12/2026)
+- 5 tecniche base (come oggi): stampata, ricamata, applicata, tessuta (jacquard, intarsio),
+  impressa (rilievo o inciso su pelle o gomma).
+- Sotto "stampata" solo quelle che si vedono in foto o che il negozio scrive: floccata, in
+  rilievo (puff), glitter/metallizzata, sublimata (su tutto il capo). Niente serigrafia/digitale:
+  dalla foto non si distinguono.
+- "con stampa" → tutte le stampe; "con stampa glitter" → solo quelle; zero risultati → pulsante
+  "Sì" senza IA "Vuoi vedere anche le altre stampe?".
+
+### 5g. Stili del capo: due campi e sinonimi (deciso il 19/12/2026)
+- Restano due campi separati: **formalità** (elegante, smart casual, casual, sportivo tecnico) e
+  **estetica** (fino a due per capo: streetwear, minimal, classico, vintage, boho, preppy,
+  outdoor/gorpcore; proposte in più: y2k, rock/grunge, athleisure).
+- Le parole di moda del momento sono **sinonimi** delle estetiche esistenti, mai stili nuovi:
+  "old money" → classico e preppy, "clean girl" → minimal. Si aggiungono nel database senza
+  codice e senza far rileggere il catalogo all'IA.
+- **"athleisure"** (deciso il 19/12/2026): porta solo all'estetica athleisure (look sportivo da
+  città), non più alla formalità "sportivo tecnico" (capi per fare sport davvero). Lo spostamento
+  si fa nello stesso momento in cui l'estetica viene accesa (Fase 2), mai prima.
+
+### 5h. Cosa estrae il modello forte per ogni grafica (deciso il 19/12/2026, Fase 3)
+Versione corretta della proposta "4 livelli" (grafica, soggetti, testo, descrizione). Lo schema
+JSON lo costruisce la funzione unica (passo 1.4) dagli elenchi del database: niente liste a mano.
+- **Grafica**: posizione dall'albero con il lato (5e); grandezza **rispetto al capo** (mai in cm:
+  dalla foto non si misurano); tecnica dall'albero (5f, con in più strass/borchie sotto applicata
+  ed effetto vintage/screpolato come finitura); stile artistico (elenco chiuso, con in più
+  astratto/geometrico e incisione retrò); tipo (disegno, scritta, fotografia…); riquadro.
+  L'atmosfera ("dark", "ironico") non è un campo libero: va nella descrizione o nelle estetiche.
+- **Soggetti** (uno per elemento, sfondo compreso: "cielo stellato" è un soggetto di sfondo): nome
+  = nodo dell'albero (se nuovo, il modello propone il genitore; la catena fino ad "animale" la
+  ricava il codice dal database, sempre uguale); ruolo principale/sfondo; colori del solo
+  soggetto; grandezza rispetto al capo; riquadro. Azione, posa e attributi ("ruggente", "di
+  profilo") → testo della descrizione: **ordinano con i vettori, non filtrano**; un attributo che
+  è un oggetto ("con corona") diventa un soggetto a sé e filtra.
+- **Testo**: trascrizione esatta, lingua, stile delle lettere (elenco chiuso), posizione, colori,
+  grandezza. Scritta esatta chiesta → filtro rigido (5); tema ("frasi motivazionali", "sul
+  calcio") → vettori.
+- **Descrizione** in una frase italiana → vettore (modello di vettori di produzione, passo 1.6;
+  non Gemini Embedding in produzione).
+- **Colori: le stesse regole dei capi (5d) per ogni elemento colorato**: colore principale e
+  secondari del capo, dettagli, loghi, grafiche, soggetti e sfondi. Colore base (filtro) +
+  sfumatura dell'albero se c'è + tonalità. Esempio: "felpa con un gatto color oliva sul retro" →
+  soggetto gatto, verde/oliva, grafica sulla schiena; "cielo stellato blu navy" → soggetto di
+  sfondo, blu/navy/scuro. A zero risultati i pulsanti "Sì" senza IA allargano un passo alla volta
+  (altri verdi, altre posizioni…), mai da soli.
+
+### 6. Punti ancora da decidere
+- ~~Occasioni~~ → deciso il 19/12/2026, vedi 5c.
+- ~~Colori base 14 o 18~~ → deciso il 19/12/2026, vedi 5d.
+- ~~Posizioni con lato~~ → deciso il 19/12/2026, vedi 5e.
+- ~~Tecniche da 5 a 9~~ → deciso il 19/12/2026, vedi 5f.
+- ~~Stili del capo da 4 a 12~~ → deciso il 19/12/2026, vedi 5g.
+- `contenuto_sensibile`: **IN SOSPESO fino a nuovo ordine** (19/12/2026). Per ora la pipeline
+  analizza qualunque immagine, anche sensibile per i minori, e il sito si comporta come oggi.
+  Idea per quando se ne parlerà: per mostrare un prodotto sensibile il sito chiede una verifica
+  dell'età. Sarà l'ultima cosa da affrontare.
+- Domande di recupero: togliere il pulsante che allarga la taglia (Fase 5). Le domande simili
+  restano fatte dall'IA (deciso il 19/12/2026, vedi 5c): niente sostituzione con quelle senza IA.
+- Vincolo/preferenza per ogni richiesta ("possibilmente sotto 100 €" ordina, non filtra) (Fase 4).
+- Base dell'eval: 105 domande di `queries.json` + 57 di `queries-difficili.json`, non 51.
+
+
 ## Architettura in breve
 
 Il lavoro costoso (capire le foto) si fa una volta sola, in batch, quando un prodotto entra nel catalogo. Quando l’utente cerca, il sito legge dati già pronti: una sola chiamata IA leggera per tradurre la domanda, e spesso nemmeno quella.

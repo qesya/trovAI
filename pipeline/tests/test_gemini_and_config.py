@@ -94,14 +94,19 @@ def test_call_with_retry_gives_up_after_max_retries():
 
 # --- Configurazione -------------------------------------------------------------------
 
+def _without_test_ai_settings(values):
+    """I test impostano IA_* (nessuna pausa del client IA): qui contano solo le altre chiavi."""
+    return {key: value for key, value in values.items() if not key.startswith("IA_")}
+
+
 def test_load_secrets_without_file_or_env_is_empty():
-    assert config.load_secrets() == {}
+    assert _without_test_ai_settings(config.load_secrets()) == {}
 
 
 def test_legacy_secrets_are_ignored(tmp_path):
     (tmp_path / ".streamlit").mkdir()
     (tmp_path / ".streamlit" / "secrets.toml").write_text('POSTGRES_HOST = "db.local"\nALTRO = "x"\n')
-    assert config.load_secrets() == {}
+    assert _without_test_ai_settings(config.load_secrets()) == {}
 
 
 def test_env_overrides_file(tmp_path, monkeypatch):

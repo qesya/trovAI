@@ -77,7 +77,8 @@ test("colori chiari e scuri: tono dalla domanda e colori del catalogo", () => {
   assert.equal(toneInQuery("felpe dai colori chiari"), "chiaro");
   assert.equal(toneInQuery("una giacca scura"), "scuro");
   assert.equal(toneInQuery("ciabatte marroni"), null);
-  assert.deepEqual(toneColors("chiaro").slice(0, 4), ["bianco", "beige", "giallo", "rosa"]);
+  // Prima i colori sempre chiari (l'ordine tra loro non conta: segue l'albero dei colori).
+  assert.deepEqual(new Set(toneColors("chiaro").slice(0, 4)), new Set(["bianco", "beige", "giallo", "rosa"]));
   assert.ok(toneColors("scuro").includes("nero") && !toneColors("scuro").includes("bianco"));
   assert.deepEqual(toneColors(null), []);
 });

@@ -14,6 +14,7 @@ import re
 from dataclasses import asdict, dataclass
 from typing import Callable
 
+from trovai_pipeline.database import prepare_schema
 from trovai_pipeline.image_embeddings import DIMENSIONS, MODEL_NAME
 
 MAX_TEXT_CHARS = 2000
@@ -75,16 +76,21 @@ def enrich_catalog_texts(conn, embed_text: Callable[[str], list[float]], *, limi
     from trovai_pipeline.normalized_catalog import ensure_normalized_schema
     from trovai_pipeline.visual_enrichment import ensure_visual_schema
 
-    ensure_normalized_schema(conn)
-    ensure_visual_schema(conn)  # crea anche le tabelle del testo e la vista con i vettori
-    conn.commit()
+    # crea anche le tabelle del testo e la vista con i vettori
+    prepare_schema(conn, ensure_normalized_schema, ensure_visual_schema)
     rows = conn.execute(
         "SELECT id, title, brand, sottocategoria, description FROM catalog_search WHERE availability = 1 ORDER BY id"
         + (" LIMIT ?" if limit else ""), (limit,) if limit else None,
     ).fetchall()
+    from trovai_pipeline.pipeline_state import step_state
+
+    state = step_state(conn, "testi", model=MODEL_NAME)  # fatto / fallito / da rivedere per offerta
+    conn.commit()
     stats = TextStats()
     failures = 0
     for offer_id, title, brand, subcategory, description in rows:
+        if not state.selects(offer_id):
+            continue
         stats.offers += 1
         text = product_text(title, brand, subcategory, description)
         if not text:
@@ -98,6 +104,8 @@ def enrich_catalog_texts(conn, embed_text: Callable[[str], list[float]], *, limi
             """, (offer_id, MODEL_NAME, DIMENSIONS)).fetchone()
             if current and current[0] == sha:
                 stats.text_reused += 1
+                state.done([offer_id])
+                conn.commit()
                 continue
             asset = conn.execute("""
                 SELECT id FROM catalog_text_ai_assets
@@ -119,10 +127,13 @@ def enrich_catalog_texts(conn, embed_text: Callable[[str], list[float]], *, limi
                 INSERT INTO offer_text_embeddings (offer_id, asset_id) VALUES (?, ?)
                 ON CONFLICT (offer_id) DO UPDATE SET asset_id = excluded.asset_id, updated_at = CURRENT_TIMESTAMP
             """, (offer_id, asset_id))
+            state.done([offer_id])
             conn.commit()
             failures = 0
         except Exception as exc:  # un testo difettoso non ferma gli altri
             conn.rollback()
+            state.failed([offer_id], exc)
+            conn.commit()
             stats.text_failed += 1
             failures += 1
             print(f"ERRORE testo offerta {offer_id}: {str(exc)[:200]}")

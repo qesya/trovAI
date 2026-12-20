@@ -147,3 +147,31 @@ def test_eval_catalog_never_touches_public(database, eval_schema, feed, make_row
     monkeypatch.delenv(SCHEMA_ENV)
     assert query(database, snapshot) == public_before
     assert query(database, f"SELECT COUNT(*) FROM {SCHEMA}.prodotti") == [(3,)]
+
+
+def test_solo_falliti_with_nothing_to_redo_stops_at_once(database, eval_schema, monkeypatch, capsys):
+    """Nessun prodotto fallito nello schema di valutazione: niente foto, testi o caratteristiche.
+    I falliti di public non contano (si guarda solo lo schema in uso)."""
+    import sys
+
+    from trovai_pipeline import catalog_features, eval_catalog, pipeline, pipeline_state
+    from trovai_pipeline.pipeline_state import StepState
+
+    with connect_database(database) as conn:  # public: un fallito che la valutazione non deve vedere
+        StepState(conn, "foto").failed(["1"], "timeout")
+        conn.execute(f"CREATE SCHEMA {SCHEMA}")
+
+    def must_not_run(*args, **kwargs):
+        raise AssertionError("con niente da rifare non si deve rifare niente")
+
+    monkeypatch.setattr(pipeline, "enrich_images", must_not_run)
+    monkeypatch.setattr(pipeline, "enrich_texts", must_not_run)
+    monkeypatch.setattr(catalog_features, "enrich_features", must_not_run)
+    monkeypatch.setattr(sys, "argv", ["eval_catalog", "--apply", "--schema", SCHEMA, "--solo-falliti", "--con-vettori"])
+    monkeypatch.setenv(SCHEMA_ENV, SCHEMA)  # main() lo imposta: cosi' torna com'era dopo il test
+    try:
+        eval_catalog.main()
+    finally:
+        pipeline_state.set_only_failed(False)  # modo dell'esecuzione: non deve restare per gli altri test
+    out = capsys.readouterr().out
+    assert "NIENTE DA RIFARE" in out and "RIEPILOGO DELL'ESECUZIONE" in out

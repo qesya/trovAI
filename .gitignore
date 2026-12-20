@@ -24,3 +24,7 @@ build/
 dist/
 # Feed demo usato da CI e sviluppo locale (dati fittizi)
 !pipeline/tests/fixtures/*.csv
+# Registri delle chiamate all'IA (client unico e diagnosi)
+ia-errori.jsonl
+diagnosi*.jsonl
+diagnosi*-uscita.txt

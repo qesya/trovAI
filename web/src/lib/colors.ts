@@ -1,27 +1,91 @@
-// Colori del catalogo (gli stessi della pipeline, feed_cleaner._COLOR_RULES) e
-// colori considerati molto simili per la ricerca. Modulo puro: niente database.
+// Colori del catalogo e loro parole, dall'albero dei colori (tabella color_vocabulary della
+// pipeline, color_vocabulary.py): colore base -> sfumatura (nome, tonalita', sinonimi). Modulo
+// puro: niente database. Il sito passa l'albero letto dal database a applyColorTree; senza
+// database vale quello di riserva (color-vocabulary.data.ts, generato dalla pipeline).
 
+import { DEFAULT_COLOR_TREE } from "./color-vocabulary.data.ts";
 import { isNegated, MIN_TYPO_LENGTH, withinOneLetter } from "./keywords.ts";
 
-export const CATALOG_COLORS = [
-  "nero", "bianco", "grigio", "blu", "rosso", "verde", "giallo", "rosa",
-  "viola", "arancione", "marrone", "beige", "multicolore",
-] as const;
+export type ColorShade = "chiaro" | "medio" | "scuro";
+export type ColorTone = ColorShade;
 
+/** Riga dell'albero dei colori (tabella color_vocabulary). */
+export interface ColorTreeRow {
+  key: string;
+  /** Colore base sopra la sfumatura; null per un colore base. */
+  parent: string | null;
+  /** Tonalita' implicita della sfumatura (navy: scuro). */
+  shade: string | null;
+  terms: string[];
+  /** Parole che da sole possono non essere un colore ("militare", "crema"): nella domanda
+   * valgono solo se anche Gemini le ha capite come colore. */
+  ambiguous_terms: string[];
+  /** Solo colori base: toni che ha sempre (nero: scuro) o che puo' avere (grigio: tutti e tre). */
+  tones_sure: string[];
+  tones_possible: string[];
+  position?: number;
+}
+
+// Tabelle ricavate dall'albero. applyColorTree le rifa' sugli stessi oggetti: chi li usa vede
+// sempre l'albero in uso.
+export const CATALOG_COLORS: string[] = [];
 // Parole che Gemini o l'utente possono usare per un colore del catalogo.
-const SYNONYMS: Record<string, string> = {
-  black: "nero", white: "bianco", grey: "grigio", gray: "grigio", antracite: "grigio", argento: "grigio",
-  silver: "grigio", blue: "blu", navy: "blu", azzurro: "blu", celeste: "blu", red: "rosso", bordeaux: "rosso",
-  green: "verde", militare: "verde", oliva: "verde", yellow: "giallo", oro: "giallo", gold: "giallo",
-  pink: "rosa", fucsia: "rosa", purple: "viola", lilla: "viola", orange: "arancione", brown: "marrone",
-  cuoio: "marrone", cammello: "beige", camel: "beige", panna: "beige", crema: "beige", avorio: "beige",
-  sabbia: "beige", multicolor: "multicolore", borgogna: "rosso", menta: "verde", petrolio: "blu", perla: "grigio",
+const SYNONYMS: Record<string, string> = {};
+// Parole riconosciute da sole nella domanda: quelle non ambigue (i nomi di moda come
+// "militare" o "crema" restano a Gemini).
+const QUERY_WORDS: Record<string, string> = {};
+// Sfumature: navy e' un blu scuro, azzurro un blu chiaro. Il colore base fa da filtro, la
+// sfumatura ordina soltanto; "bordeaux" del negozio e "borgogna" dell'utente sono la stessa.
+const SHADE_FAMILIES: [name: string, color: string, shade: ColorShade, words: string[]][] = [];
+const SHADE_NAMES: Record<string, { name: string; color: string; shade: ColorShade }> = {};
+/**
+ * Colori del catalogo per "chiari" e "scuri": quelli sempre chiari o sempre scuri sono
+ * "sicuri", quelli che possono essere entrambi (grigio chiaro o antracite...) "possibili" e
+ * vengono mostrati dopo. Tonalita' media: nessun colore lo e' sempre; decide soprattutto la
+ * sfumatura della foto.
+ */
+export const COLOR_TONES: Record<ColorTone, { sure: string[]; possible: string[] }> = {
+  chiaro: { sure: [], possible: [] }, medio: { sure: [], possible: [] }, scuro: { sure: [], possible: [] },
 };
 
-/**
- * Colori molto simili: chi cerca "marrone" vede anche i capi beige, ma dopo quelli
- * davvero marroni. Elenco volutamente corto: solo coppie che si confondono spesso.
- */
+const isShade = (value: string | null): value is ColorShade => value === "chiaro" || value === "medio" || value === "scuro";
+
+/** Usa l'albero dei colori (letto dal database). Un albero senza colori base non cambia niente. */
+export function applyColorTree(tree: readonly ColorTreeRow[]): void {
+  const bases = tree.filter((row) => !row.parent && row.terms.length);
+  if (!bases.length) return;
+  const baseKeys = new Set(bases.map((row) => row.key));
+  const shades = tree.filter((row) => row.parent && baseKeys.has(row.parent) && isShade(row.shade) && row.terms.length);
+  const clear = (record: Record<string, unknown>) => { for (const key of Object.keys(record)) delete record[key]; };
+  CATALOG_COLORS.splice(0, CATALOG_COLORS.length, ...bases.map((row) => row.key));
+  clear(SYNONYMS);
+  clear(QUERY_WORDS);
+  clear(SHADE_NAMES);
+  SHADE_FAMILIES.splice(0, SHADE_FAMILIES.length);
+  for (const group of Object.values(COLOR_TONES)) { group.sure.splice(0); group.possible.splice(0); }
+  for (const row of [...bases, ...shades]) {
+    const color = row.parent ?? row.key;
+    const ambiguous = new Set(row.ambiguous_terms);
+    for (const term of row.terms) {
+      if (term.includes(" ")) continue;
+      if (term !== color) SYNONYMS[term] ??= color;
+      // Le forme del nome base ("nera", "multicolor") le riconosce gia' il confronto per radice.
+      if (!ambiguous.has(term) && !(row.parent === null && stemOf(term) === stemOf(color))) QUERY_WORDS[term] ??= color;
+    }
+  }
+  for (const row of shades) {
+    const words = row.terms.filter((term) => !term.includes(" "));
+    const shade = row.shade as ColorShade;
+    SHADE_FAMILIES.push([row.key, row.parent!, shade, words]);
+    for (const word of words) SHADE_NAMES[word] ??= { name: row.key, color: row.parent!, shade };
+  }
+  for (const row of bases) {
+    for (const tone of row.tones_sure) if (isShade(tone)) COLOR_TONES[tone].sure.push(row.key);
+    for (const tone of row.tones_possible) if (isShade(tone)) COLOR_TONES[tone].possible.push(row.key);
+  }
+}
+
+applyColorTree(DEFAULT_COLOR_TREE);
 
 function stemOf(value: string): string {
   // "bianche" -> "bianc" come "bianco": nei plurali in -che/-ghe la h non conta.
@@ -37,51 +101,21 @@ export function canonicalColor(value: string | null | undefined): string | null 
   return CATALOG_COLORS.find((color) => color === word || stemOf(color) === stem) ?? null;
 }
 
-// Parole inglesi di base riconosciute nella domanda (i sinonimi di moda come
-// "militare" o "crema" restano a Gemini: da soli sono ambigui).
-const QUERY_WORDS: Record<string, string> = {
-  black: "nero", white: "bianco", grey: "grigio", gray: "grigio", blue: "blu", red: "rosso",
-  green: "verde", yellow: "giallo", pink: "rosa", purple: "viola", orange: "arancione", brown: "marrone",
-  // Nomi di moda che indicano solo un colore.
-  bordeaux: "rosso", borgogna: "rosso", navy: "blu", azzurro: "blu", azzurra: "blu", azzurri: "blu",
-  azzurre: "blu", celeste: "blu", celesti: "blu", antracite: "grigio", fucsia: "rosa", lilla: "viola",
-};
+/** Le sfumature dell'albero in uso (per le istruzioni e lo schema di Gemini): copia di sola lettura. */
+export function shadeFamilies(): { name: string; color: string; shade: ColorShade; words: string[] }[] {
+  return SHADE_FAMILIES.map(([name, color, shade, words]) => ({ name, color, shade, words: [...words] }));
+}
 
-export type ColorShade = "chiaro" | "medio" | "scuro";
+/** Le sfumature che Gemini puo' scegliere: solo quelle dei colori base presenti nel catalogo. */
+export function shadeNamesFor(catalogColors: string[]): string[] {
+  return SHADE_FAMILIES.filter(([, color]) => !catalogColors.length || catalogColors.includes(color)).map(([name]) => name);
+}
 
-/**
- * Sfumatura implicita nei nomi di moda: navy e' un blu scuro, azzurro un blu chiaro.
- * Il colore base fa da filtro, la sfumatura ordina soltanto.
- */
-// Famiglie uguali a quelle della pipeline (feed_cleaner._SHADE_NAME_RULES): "bordeaux"
-// del negozio e "borgogna" dell'utente sono la stessa sfumatura.
-const SHADE_FAMILIES: [name: string, color: string, shade: ColorShade, words: string[]][] = [
-  ["bordeaux", "rosso", "scuro", ["bordeaux", "borgogna", "burgundy", "maroon"]],
-  ["navy", "blu", "scuro", ["navy"]],
-  ["petrolio", "blu", "scuro", ["petrolio"]],
-  ["azzurro", "blu", "chiaro", ["azzurro", "azzurra", "azzurri", "azzurre", "celeste", "celesti"]],
-  ["indaco", "blu", "scuro", ["indaco", "indigo"]],
-  ["antracite", "grigio", "scuro", ["antracite", "anthracite", "charcoal"]],
-  ["perla", "grigio", "chiaro", ["perla"]],
-  ["argento", "grigio", "chiaro", ["argento", "silver"]],
-  ["militare", "verde", "scuro", ["militare", "army"]],
-  ["oliva", "verde", "medio", ["oliva", "olive"]],
-  ["menta", "verde", "chiaro", ["menta"]],
-  ["lilla", "viola", "chiaro", ["lilla", "lavanda", "lilac", "lavender"]],
-  ["panna", "beige", "chiaro", ["panna", "crema", "avorio", "ecru", "cream", "ivory"]],
-  ["sabbia", "beige", "chiaro", ["sabbia", "sand"]],
-  ["cammello", "beige", "medio", ["cammello", "camel"]],
-  ["fucsia", "rosa", "medio", ["fucsia", "fuchsia"]],
-];
 /** Tutte le parole di una famiglia di sfumature ("bordeaux" -> bordeaux, borgogna, burgundy, maroon). */
 export function shadeFamilyWords(name: string): string[] {
   const family = SHADE_FAMILIES.find(([n]) => n === name);
   return family ? [...new Set([family[0], ...family[3]])] : [name];
 }
-
-const SHADE_NAMES: Record<string, { name: string; color: string; shade: ColorShade }> = Object.fromEntries(
-  SHADE_FAMILIES.flatMap(([name, color, shade, words]) => words.map((word) => [word, { name, color, shade }])),
-);
 
 const SHADE_WORDS: Record<string, ColorShade> = {
   chiaro: "chiaro", chiara: "chiaro", chiari: "chiaro", chiare: "chiaro",
@@ -244,25 +278,6 @@ export function colorWordForms(color: string): string[] {
   return [...forms];
 }
 
-export type ColorTone = "chiaro" | "medio" | "scuro";
-
-/**
- * Colori del catalogo per "chiari" e "scuri". I colori del catalogo non dicono la
- * sfumatura: quelli sempre chiari o sempre scuri sono "sicuri", quelli che possono
- * essere entrambi (grigio chiaro o antracite, verde menta o militare...) sono
- * "possibili" e vengono mostrati dopo (il blu chiaro e' azzurro o celeste).
- */
-export const COLOR_TONES: Record<ColorTone, { sure: string[]; possible: string[] }> = {
-  chiaro: { sure: ["bianco", "beige", "giallo", "rosa"], possible: ["grigio", "verde", "viola", "blu"] },
-  scuro: { sure: ["nero", "blu", "marrone"], possible: ["grigio", "verde", "viola", "rosso"] },
-  // Tonalita' media ("ne' chiari ne' scuri"): nessun colore lo e' sempre; possono
-  // esserlo tutti tranne bianco e nero. Decide soprattutto la sfumatura della foto.
-  medio: {
-    sure: [],
-    possible: ["grigio", "verde", "blu", "rosso", "marrone", "viola", "rosa", "arancione", "giallo", "beige"],
-  },
-};
-
 /** Tutti i colori (sicuri e possibili) di un tono. */
 export function toneColors(tone: string | null | undefined): string[] {
   const group = COLOR_TONES[tone as ColorTone];
@@ -273,6 +288,28 @@ export function toneColors(tone: string | null | undefined): string[] {
 export function namesAColor(query: string): boolean {
   const words = query.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").split(/[^a-z]+/).filter(Boolean);
   return words.some((word) => QUERY_WORDS[word] || canonicalColor(word) || typoColor(word));
+}
+
+// Parole che dopo "colore" non sono il nome di un colore ("colore che non sia scuro").
+const NOT_COLOR_NAMES = new Set(["che", "non", "di", "del", "della", "dei", "delle", "a", "al", "in", "e", "o", "ne",
+  "pieno", "unico", "unita", "acceso", "accesa", "spento", "spenta", "neutro", "neutri", "vivace", "vivaci", "pastello"]);
+
+/** Parola che da sola non nomina un colore: un tono ("scuri") o "colore", "tinta"... */
+export function isToneWord(word: string): boolean {
+  return Boolean(SHADE_WORDS[word]) || TONE_NOUNS.has(word) || NOT_COLOR_NAMES.has(word) || word === "color";
+}
+
+/**
+ * L'utente dice che una parola e' un colore anche se il sito non la conosce: "color salvia",
+ * "colore tortora", "tinta ottanio". Il colore base lo sceglie Gemini dall'albero.
+ */
+export function namesUnknownColor(query: string): boolean {
+  const words = query.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").split(/[^a-z]+/).filter(Boolean);
+  return words.some((word, i) => {
+    const next = words[i + 1];
+    return ["color", "colore", "tinta"].includes(word) && Boolean(next) && next.length >= 3 && !isNegated(words, i)
+      && !SHADE_WORDS[next] && !TONE_NOUNS.has(next) && !NOT_COLOR_NAMES.has(next);
+  });
 }
 
 // Parole accanto alle quali "medio/media" indica un tono e non, per esempio, una taglia.

@@ -22,7 +22,11 @@ from google import genai  # noqa: E402
 from google.genai import types  # noqa: E402
 
 
-MODEL_NAME = "gemini-embedding-2"
+from trovai_pipeline.ai_client import ai_settings  # noqa: E402
+
+# Modello dei vettori dalla configurazione (IA_MODELLO_VETTORI): e' anche quello salvato accanto a
+# ogni vettore, cosi' vettori di modelli diversi non si confrontano mai.
+MODEL_NAME = ai_settings().embedding_model
 DIMENSIONS = 1536
 MAX_IMAGE_BYTES = 12 * 1024 * 1024
 

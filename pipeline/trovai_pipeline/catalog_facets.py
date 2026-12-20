@@ -133,6 +133,20 @@ DEFAULT_FACETS: list[dict[str, Any]] = [
      "guidance": "look tecnico da esterno portato anche in citta': pile, giacche tecniche e piumini sportivi, "
                  "gilet imbottiti tecnici, scarpe da trail o da escursione, colori terra e dettagli funzionali.",
      "from_styles": ["outdoor"]},
+    # Estetiche nuove decise il 19/12/2026 (piano, 5g): spente (enabled FALSE) finche' la Fase 2 non
+    # le fa leggere a Gemini; accenderle prima cambierebbe i risultati.
+    {"facet": "estetica", "key": "y2k", "label": "y2k", "enabled": False,
+     "query_terms": ["y2k", "anni 2000", "duemila"],
+     "guidance": "look anni 2000: vita bassa, top corti, colori pastello o metallizzati, strass, loghi in "
+                 "evidenza, occhiali e accessori vistosi."},
+    {"facet": "estetica", "key": "rock", "label": "rock/grunge", "enabled": False,
+     "query_terms": ["rock", "grunge", "punk", "metal"],
+     "guidance": "look rock e grunge: nero, borchie, pelle, flanella a quadri, jeans strappati, anfibi, "
+                 "magliette di band."},
+    {"facet": "estetica", "key": "athleisure", "label": "athleisure", "enabled": False,
+     "query_terms": ["athleisure", "sporty chic", "sportivo da citta'"],
+     "guidance": "capi sportivi pensati per la citta': leggings, felpe e tute curate, sneakers pulite, "
+                 "tessuti tecnici dal taglio elegante."},
     # --- Condizioni: si ricavano dalle caratteristiche gia' salvate ---
     {"facet": "condizione", "key": "pioggia", "label": "per la pioggia",
      "query_terms": ["pioggia", "piov*", "piovos*", "temporal*", "acquazzon*"],
@@ -235,10 +249,10 @@ def ensure_facet_schema(conn) -> None:
             INSERT INTO facet_vocabulary (facet, key, label, query_terms, guidance, from_features, from_styles,
                                           excluded_subcategories, parent, technical, implied_formality,
                                           implied_conditions, implied_features, gemini_terms, category_terms, indoor,
-                                          opposite_conditions, origin)
+                                          opposite_conditions, enabled, origin)
             VALUES (?, ?, ?, CAST(? AS TEXT[]), ?, CAST(? AS JSONB), CAST(? AS TEXT[]), CAST(? AS TEXT[]), ?, ?,
                     CAST(? AS TEXT[]), CAST(? AS TEXT[]), CAST(? AS TEXT[]), CAST(? AS TEXT[]), CAST(? AS JSONB), ?,
-                    CAST(? AS TEXT[]), 'predefinita')
+                    CAST(? AS TEXT[]), ?, 'predefinita')
             ON CONFLICT (facet, key) DO UPDATE SET
                 label = excluded.label, query_terms = excluded.query_terms, guidance = excluded.guidance,
                 from_features = excluded.from_features, from_styles = excluded.from_styles,
@@ -254,7 +268,7 @@ def ensure_facet_schema(conn) -> None:
               list(row.get("implied_formality") or []), list(row.get("implied_conditions") or []),
               list(row.get("implied_features") or []), list(row.get("gemini_terms") or []),
               json.dumps(row.get("category_terms") or []), bool(row.get("indoor")),
-              list(row.get("opposite_conditions") or [])))
+              list(row.get("opposite_conditions") or []), row.get("enabled", True)))
     conn.execute("""
         CREATE TABLE IF NOT EXISTS catalog_product_facets (
             product_id BIGINT NOT NULL REFERENCES catalog_products(id) ON DELETE CASCADE,
@@ -727,12 +741,18 @@ def enrich_facets_with_gemini(conn, generate: Callable[..., str], *, limit: int 
     photos = product_photos(conn) if download is not None else {}
     signature = facets_signature(values) + (" con foto" if download is not None else "")
     done = dict(conn.execute("SELECT product_id, input_sha256 FROM catalog_facet_checks").fetchall())
+    from trovai_pipeline.pipeline_state import step_state
+
+    state = step_state(conn, "facce")  # fatto / fallito / da rivedere per prodotto
     todo = []
     for product_id, item in sorted(product_inputs(conn).items()):
+        if not state.selects(product_id):
+            continue
         photo_sha = photos.get(product_id, ("", ""))[1]
         sha = input_sha({**item, "foto_vera": photo_sha} if download is not None else item, signature)
         if done.get(product_id) == sha:
             stats.gia_letti += 1
+            state.done([product_id])
             continue
         if not item["titolo"].strip() and not item["foto"]:
             continue
@@ -749,6 +769,8 @@ def enrich_facets_with_gemini(conn, generate: Callable[..., str], *, limit: int 
             stats.blocchi_falliti += 1
             failed_in_a_row += 1
             print(f"ERRORE Gemini facce {start + 1}-{start + len(batch)}: {type(exc).__name__}: {str(exc)[:200]}")
+            state.failed([pid for pid, _, _ in batch], exc)
+            conn.commit()
             if failed_in_a_row >= MAX_FAILED_BATCHES_IN_A_ROW:
                 raise RuntimeError("Gemini non risponde: facce interrotte, il lavoro fatto e' salvato.") from exc
             continue
@@ -760,6 +782,7 @@ def enrich_facets_with_gemini(conn, generate: Callable[..., str], *, limit: int 
         for product_id, item, sha in batch:
             answer = answers.get(str(product_id))
             if answer is None:
+                state.failed([product_id], "nessuna risposta per questo prodotto")
                 continue  # senza risposta: verra' ripreso
             formality = verified_values(answer.get("formalita"), allowed["formalita"])
             aesthetics = verified_values(answer.get("estetica"), allowed["estetica"])
@@ -781,6 +804,7 @@ def enrich_facets_with_gemini(conn, generate: Callable[..., str], *, limit: int 
             if product_id in missing:
                 continue  # letto senza la foto: si tengono i valori, ma si rilegge al passaggio dopo
             read.append((product_id, sha))
+            state.done([product_id])
             stats.prodotti_letti += 1
             stats.formalita_assegnate += len(formality)
             stats.estetiche_assegnate += len(aesthetics)
@@ -800,10 +824,9 @@ def gemini_generate_facets(api_key: str, model: str) -> Callable[[str], str]:
     """Chiamata a Gemini con risposta JSON a schema fisso e nuovi tentativi sugli errori temporanei."""
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, call_with_retry, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
-    client = gemini_client(api_key)
-    limiter = RateLimiter()
+    client = ai_client("facce", api_key)
     text = types.Schema(type=types.Type.STRING)
     value = types.Schema(type=types.Type.OBJECT, required=["value", "confidenza"], properties={
         "value": text, "confidenza": types.Schema(type=types.Type.STRING, enum=["alta", "media", "bassa"])})
@@ -821,8 +844,7 @@ def gemini_generate_facets(api_key: str, model: str) -> Callable[[str], str]:
     def generate(prompt: str, images: Iterable[tuple[int, bytes, str]] = ()) -> str:
         contents: list[Any] = [prompt]
         contents += photo_parts(images, types)
-        response = call_with_retry(lambda: client.models.generate_content(model=model, contents=contents, config=config),
-                                   limiter=limiter)
+        response = client.models.generate_content(model=model, contents=contents, config=config)
         return response.text or "[]"
 
     return generate
@@ -909,10 +931,9 @@ def enrich_similar_styles(conn, generate: Callable[[str], str], *, facets: Itera
 def gemini_generate_similar_styles(api_key: str, model: str) -> Callable[[str], str]:
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, call_with_retry, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
-    client = gemini_client(api_key)
-    limiter = RateLimiter()
+    client = ai_client("stili_vicini", api_key)
     text = types.Schema(type=types.Type.STRING)
     item = types.Schema(type=types.Type.OBJECT, required=["key", "simili"], properties={
         "key": text, "simili": types.Schema(type=types.Type.ARRAY, items=text)})
@@ -920,8 +941,7 @@ def gemini_generate_similar_styles(api_key: str, model: str) -> Callable[[str], 
                                          response_schema=types.Schema(type=types.Type.ARRAY, items=item), temperature=0)
 
     def generate(prompt: str) -> str:
-        response = call_with_retry(lambda: client.models.generate_content(model=model, contents=prompt, config=config),
-                                   limiter=limiter)
+        response = client.models.generate_content(model=model, contents=prompt, config=config)
         return response.text or "[]"
 
     return generate

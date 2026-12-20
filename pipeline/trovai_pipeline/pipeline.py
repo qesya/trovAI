@@ -23,14 +23,12 @@ from trovai_pipeline.config import load_secrets, project_root
 from trovai_pipeline.visual_enrichment import enrich_catalog_images, ensure_visual_schema, gemini_clients
 from trovai_pipeline.title_review import run_review
 from trovai_pipeline.database import connect_database, database_settings
-from trovai_pipeline.gemini import FREE_TIER_INTERVAL_SECONDS, gemini_client
 from trovai_pipeline.awin_sync import (
     bootstrap_clean_catalog,
     refresh_display_titles,
 )
 
 
-VISION_REQUEST_INTERVAL_SECONDS = FREE_TIER_INTERVAL_SECONDS  # 15 richieste/minuto nel Free Tier.
 
 
 def ensure_future_visual_schema(conn) -> None:
@@ -65,7 +63,7 @@ def enrich_images(*, apply: bool, limit: int, embeddings: bool = True) -> dict[s
 def enrich_texts(*, apply: bool, limit: int) -> dict[str, int]:
     """Vettori del testo dei prodotti (titolo, marca, categoria, descrizione)."""
 
-    from trovai_pipeline.gemini import call_with_retry
+    from trovai_pipeline.ai_client import ai_client
     from trovai_pipeline.image_embeddings import create_text_embedding
     from trovai_pipeline.text_embeddings import enrich_catalog_texts
 
@@ -78,10 +76,9 @@ def enrich_texts(*, apply: bool, limit: int) -> dict[str, int]:
     embedding_key, _ = visual_api_keys(secrets)
     if not embedding_key:
         raise RuntimeError("Serve una chiave Gemini (GEMINI_API_KEY oppure GEMINI_EMBEDDING_API_KEY).")
-    client = gemini_client(embedding_key)
+    client = ai_client("vettori", embedding_key)
     with connect_database(settings) as conn:
-        stats = enrich_catalog_texts(
-            conn, lambda text: call_with_retry(lambda: create_text_embedding(client, text), minimum_wait=0.7), limit=limit)
+        stats = enrich_catalog_texts(conn, lambda text: create_text_embedding(client, text), limit=limit)
     return stats.as_dict()
 
 
@@ -101,21 +98,33 @@ def _main() -> None:
     parser.add_argument("--image-limit", type=int, default=None,
                         help="Offerte con immagine da arricchire; 0 significa tutte (predefinito: 10, con --solo-immagini tutte).")
     parser.add_argument("--skip-visual", action="store_true", help="Salta embedding, tag visivi e revisione colore.")
+    parser.add_argument("--solo-falliti", action="store_true",
+                        help="Rilancia solo i prodotti falliti o da rivedere (foto, caratteristiche, facce, "
+                             "occasioni); non tocca il catalogo e non richiede --replace-catalog.")
     parser.add_argument("--solo-immagini", action="store_true",
                         help="Solo vettori e tag visivi delle offerte gia' nel catalogo (es. dopo trovai-sync); "
                              "non tocca il catalogo e non richiede --replace-catalog.")
     args = parser.parse_args()
     if args.image_limit is None:
-        args.image_limit = 0 if args.solo_immagini else 10
+        args.image_limit = 0 if args.solo_immagini or args.solo_falliti else 10
     if min(args.catalog_limit, args.feed_ai_limit, args.title_ai_limit, args.image_limit) < 0:
         raise SystemExit("I limiti non possono essere negativi.")
     if not args.apply:
         print("ANTEPRIMA: nessun feed verra scaricato e nessun dato verra modificato. Usa --apply per eseguire la pipeline.")
         print("Per un test reale controllato usa ad esempio: --apply --catalog-limit 50 --feed-ai-limit 50 --title-ai-limit 50 --image-limit 10")
         return
-    if args.solo_immagini:
+    from trovai_pipeline.pipeline_state import RunClock, nothing_to_redo, print_run_summary, set_only_failed
+
+    clock = RunClock()
+    settings = database_settings(project_root(), load_secrets())
+    set_only_failed(args.solo_falliti)
+    if args.solo_falliti and nothing_to_redo(settings):
+        print_run_summary(settings, clock)
+        return
+    if args.solo_immagini or args.solo_falliti:
         print_stats("EMBEDDING GEMINI E TAG VISIVI", enrich_images(apply=True, limit=args.image_limit))
         print_stats("CARATTERISTICHE E STILI", enrich_features(apply=True))
+        print_run_summary(settings, clock)
         return
     if not args.replace_catalog:
         raise SystemExit("Operazione protetta: aggiungi --replace-catalog solo se vuoi sostituire il catalogo Awin corrente.")
@@ -138,6 +147,7 @@ def _main() -> None:
     # Caratteristiche e stili: regole su testo e foto, Gemini solo per le voci nuove.
     print_stats("CARATTERISTICHE E STILI", enrich_features(apply=True))
     print("\nPIPELINE COMPLETATA")
+    print_run_summary(settings, clock)
 
 
 def main() -> None:

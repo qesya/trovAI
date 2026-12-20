@@ -297,15 +297,14 @@ def gemini_generate_brand_symbols(api_key: str, model: str) -> Callable[[str], t
     """Domanda con la ricerca Google attiva: restituisce il testo e gli indirizzi delle pagine usate."""
     from google.genai import types
 
-    from trovai_pipeline.gemini import RateLimiter, call_with_retry, gemini_client
+    from trovai_pipeline.ai_client import ai_client
 
-    client = gemini_client(api_key)
-    limiter = RateLimiter()
+    client = ai_client("marche", api_key)
     config = types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())], temperature=0)
 
     def generate(prompt: str) -> tuple[str, list[str]]:
-        response = call_with_retry(lambda: client.models.generate_content(model=model, contents=[prompt], config=config),
-                                   limiter=limiter, max_retries=1)
+        # Un 429 della ricerca non inclusa nel piano non si ritenta (lo decide il client unico).
+        response = client.models.generate_content(model=model, contents=[prompt], config=config)
         sources: list[str] = []
         for candidate in getattr(response, "candidates", None) or []:
             metadata = getattr(candidate, "grounding_metadata", None)
@@ -322,8 +321,8 @@ def gemini_generate_brand_symbols_offline(api_key: str, model: str) -> Callable[
     """Stessa domanda senza ricerca Google (gratis): risposta JSON con lo schema."""
     from google.genai import types
 
+    from trovai_pipeline.ai_client import ai_client
     from trovai_pipeline.catalog_features import _json_generator
-    from trovai_pipeline.gemini import RateLimiter, gemini_client
 
     subject = types.Schema(type=types.Type.OBJECT, required=["nome"], properties={
         "nome": types.Schema(type=types.Type.STRING), "sopra": types.Schema(type=types.Type.STRING)})
@@ -336,7 +335,7 @@ def gemini_generate_brand_symbols_offline(api_key: str, model: str) -> Callable[
                     "descrizione": types.Schema(type=types.Type.STRING),
                     "soggetti": types.Schema(type=types.Type.ARRAY, items=subject)})),
         }))
-    generate = _json_generator(gemini_client(api_key), model, schema, RateLimiter())
+    generate = _json_generator(ai_client("marche_offline", api_key), model, schema)
     return lambda prompt: generate(prompt)
 
 

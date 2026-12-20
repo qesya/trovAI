@@ -3,6 +3,7 @@
 import type { CategoryVocabulary } from "./fallback.ts";
 import type { FeatureVocabulary, VocabularyEntry } from "./features.ts";
 import type { PrintTree } from "./prints.ts";
+import { shadeFamilies, shadeNamesFor } from "../colors.ts";
 
 /**
  * Categorie e sottocategorie che esistono davvero nel catalogo. Gemini deve
@@ -340,17 +341,30 @@ ${printPrompt(vocab.prints)}
 
     ### 🚨 COLORI:
     Colori presenti nel catalogo: ${vocab.colors.join(", ") || "qualsiasi"}.
-    In \`color\` e \`excluded_color\` usa SOLO questi nomi: un colore di moda va ricondotto al piu' vicino
-    (es. bordeaux -> rosso, navy -> blu, cammello -> beige, antracite -> grigio).
-    Se il nome di moda o la richiesta indicano una sfumatura, mettila in \`color_shade\` ("chiaro", "medio",
-    "scuro"): navy, bordeaux, antracite, petrolio -> scuro; azzurro, celeste, menta, lilla, panna -> chiaro;
-    "blu scuro" -> color "blu", color_shade "scuro"; "rosa chiaro" -> color "rosa", color_shade "chiaro".
-    La sfumatura serve solo a ordinare i risultati: \`color\` resta sempre il colore base.
+    In \`color\` e \`excluded_color\` usa SOLO questi nomi.
+    Albero dei colori (colore base: sfumature, con la loro tonalita' e i sinonimi):
+    ${shadeTree(vocab.colors)}
+    Altre sfumature presenti nei prodotti (scelte anche loro in \`color_shade_name\`):
+    ${catalogShadeText(vocab.colors, vocab.colorNames ?? {})}
+    Un colore o una sfumatura che non sono in questi elenchi li traduci TU nel colore base, nella
+    sfumatura e nella tonalita' piu' vicini tra quelli elencati, e scrivi in \`color_word\` le parole
+    esatte della domanda che hai letto come colore ("pantaloni salvia scuri" -> color_word "salvia").
+    \`color_word\` resta null se la domanda nomina solo un tono ("pantaloni scuri") o nessun colore.
+    Per un colore di moda o un "color X" ("oliva", "vinaccia", "color cielo", "melanzana", "verde bosco"):
+    - \`color\`: SEMPRE il colore base piu' vicino tra quelli del catalogo (e' il filtro);
+    - \`color_shade_name\`: la sfumatura degli elenchi, SOLO se corrisponde bene al colore chiesto
+      ("vinaccia" -> bordeaux, "color cielo" -> azzurro, "oliva" -> oliva); altrimenti null. Mai un nome
+      fuori dagli elenchi, mai per un colore base con chiaro/scuro ("rosso scuro" -> null);
+    - \`color_shade\`: la tonalita' della sfumatura scelta ("bordeaux" -> scuro); senza sfumatura, la
+      tonalita' piu' vicina ("melanzana" -> color "viola", color_shade "scuro"); se l'utente scrive la
+      tonalita' vale la sua ("bordeaux chiaro" -> color_shade "chiaro").
+    "blu scuro" -> color "blu", color_shade "scuro", color_shade_name null.
     Se l'utente chiede genericamente colori chiari o scuri ("colori chiari", "tinte scure", "una giacca scura")
     senza nominare un colore preciso, lascia \`color\` a null (NON elencare tu dei colori come "nero, blu")
     e compila \`color_tone\` con "chiaro" o "scuro":
     i colori corrispondenti li sceglie il sistema. Se nomina un colore preciso ("blu scuro", "rosa chiaro"),
-    metti quel colore in \`color\` e lascia \`color_tone\` a null.
+    metti quel colore in \`color\` e lascia \`color_tone\` a null. Vale anche per un colore di moda con la
+    tonalita' ("pantaloni color salvia scuro" -> color "verde", color_shade "scuro", color_tone null).
     Se l'utente ESCLUDE un tono ("che non siano chiari", "non hanno colori scuri", "niente di chiaro"),
     compila \`excluded_color_tone\` con quel tono e lascia \`color_tone\` e \`color\` a null.
     "Non scuro" NON significa "chiaro" (esistono le tonalita' medie): non trasformarlo nel tono opposto.
@@ -365,7 +379,8 @@ ${printPrompt(vocab.prints)}
     - "con colore secondario il nero", "con il nero come colore secondario", "nero in minor quantita'",
       "blu e nero come colori secondari" -> \`color_role\` "secondario";
     - colore dei dettagli in generale ("felpa bianca con dettagli neri", "con inserti rossi") -> \`color\`
-      "bianco" e \`secondary_color\` "nero".
+      "bianco" e \`secondary_color\` "nero". Se l'utente nomina SOLO il colore dei dettagli ("magliette con
+      dettagli neri"), \`color\` resta null: non inventare il colore principale.
     COLORE DI UNA PARTE PRECISA: guarda a cosa si riferisce l'aggettivo. "felpa con cappuccio nera" = felpa
     nera con il cappuccio (\`color\` "nero"). "felpa con il cappuccio nero", "scarpe con suola bianca", "felpa
     con maniche nere", "zaino con zip rosse" = colore di una parte: le schede non lo dicono, quindi NON
@@ -450,7 +465,9 @@ ${examplesPrompt(vocab)}
     - color_role: "principale" o "secondario" solo se l'utente dice dove sta il colore (vedi regole sui colori)
     - secondary_color: colori che l'utente vuole in minor quantita' o nei dettagli in generale ("con dettagli neri" -> "nero")
     - part_colors: colore di una parte precisa ("cappuccio nero", "suola bianca"): niente filtro, decidono i vettori
-    - color_shade: sfumatura del colore richiesto ("chiaro", "medio", "scuro"), vedi regole sui colori
+    - color_shade: tonalita' del colore richiesto ("chiaro", "medio", "scuro"), vedi regole sui colori
+    - color_shade_name: sfumatura dell'albero dei colori piu' vicina al colore di moda chiesto, o null
+    - color_word: le parole della domanda lette come colore ("salvia", "verde bosco"), o null
     - color_tone: "chiaro", "medio" o "scuro" solo per richieste generiche di tono (vedi regole sui colori)
     - excluded_color_tone: tono che l'utente NON vuole ("non chiari" -> "chiaro")
     - size: Taglia (es. 'M', '42')
@@ -497,6 +514,41 @@ ${examplesPrompt(vocab)}
     - sort_by: 'price_asc', 'price_desc'
 
 `;
+}
+
+// Quante sfumature dei prodotti (nomi del negozio o letti nella foto) si danno a Gemini.
+const MAX_CATALOG_SHADES = 300;
+
+/** Sfumature dei prodotti che l'albero non ha gia' ("vinaccia" -> rosso), per colore del catalogo. */
+function catalogShades(colors: string[], colorNames: Record<string, string>): [string, string][] {
+  const tree = new Set(shadeFamilies().flatMap((f) => [f.name, ...f.words]));
+  return Object.entries(colorNames)
+    .filter(([name, color]) => !tree.has(name) && name !== color && (!colors.length || colors.includes(color)))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .slice(0, MAX_CATALOG_SHADES);
+}
+
+/** Le sfumature che Gemini puo' scegliere: quelle dell'albero e quelle presenti nei prodotti. */
+export function aiShadeNames(colors: string[], colorNames: Record<string, string>): string[] {
+  return [...shadeNamesFor(colors), ...catalogShades(colors, colorNames).map(([name]) => name)];
+}
+
+/** L'albero dei colori per le istruzioni: solo i colori base del catalogo, con le loro sfumature. */
+function shadeTree(colors: string[]): string {
+  const families = shadeFamilies().filter((f) => !colors.length || colors.includes(f.color));
+  const lines = (colors.length ? colors : [...new Set(families.map((f) => f.color))]).map((color) => {
+    const own = families.filter((f) => f.color === color)
+      .map((f) => `${f.name} (${[f.shade, ...f.words.filter((w) => w !== f.name)].join(", ")})`);
+    return own.length ? `- ${color}: ${own.join("; ")}` : null;
+  }).filter(Boolean);
+  return lines.join("\n    ") || "- (nessuna sfumatura)";
+}
+
+/** Le altre sfumature presenti nei prodotti, raggruppate per colore madre. */
+function catalogShadeText(colors: string[], colorNames: Record<string, string>): string {
+  const byColor = new Map<string, string[]>();
+  for (const [name, color] of catalogShades(colors, colorNames)) byColor.set(color, [...(byColor.get(color) ?? []), name]);
+  return [...byColor].map(([color, names]) => `- ${color}: ${names.join(", ")}`).join("\n    ") || "- (nessuna)";
 }
 
 export function buildPrompt(userQuery: string, chatHistory: string, vocab: Vocabulary): string {

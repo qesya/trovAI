@@ -149,3 +149,47 @@ def test_reconnect_gives_up_with_a_clear_message(database, monkeypatch):
     conn._connection.close()
     with pytest.raises(DatabaseConfigurationError, match="non e' raggiungibile"):
         conn.rollback()
+
+
+def test_schema_preparation_survives_a_drop_halfway(database, capsys):
+    """Su uno schema nuovo la preparazione e' lunga: se la connessione cade a meta' si rifa' da
+    capo (era l'arresto della diagnosi su trovai_diag)."""
+    from trovai_pipeline.database import prepare_schema
+
+    conn = connect_database(database)
+    calls = {"n": 0}
+    try:
+        def first(c) -> None:
+            c.execute("CREATE TABLE IF NOT EXISTS prova_schema_a (n INTEGER)")
+
+        def second(c) -> None:
+            calls["n"] += 1
+            if calls["n"] == 1:
+                _kill(database, c.execute("SELECT pg_backend_pid()").fetchone()[0])
+            c.execute("CREATE TABLE IF NOT EXISTS prova_schema_b (n INTEGER)")
+
+        prepare_schema(conn, first, second)
+        assert calls["n"] == 2
+        assert "la rifaccio" in capsys.readouterr().out
+        tables = {r[0] for r in conn.execute(
+            "SELECT table_name FROM information_schema.tables WHERE table_name LIKE 'prova_schema_%'").fetchall()}
+        assert tables == {"prova_schema_a", "prova_schema_b"}
+    finally:
+        conn.close()
+
+
+def test_a_database_drop_that_does_not_recover_shows_a_simple_message(capsys):
+    import psycopg
+    import pytest
+
+    from trovai_pipeline.database import stop_cleanly
+
+    def broken():
+        raise psycopg.OperationalError("consuming input failed: server closed the connection unexpectedly")
+
+    with pytest.raises(SystemExit) as stop:
+        stop_cleanly(broken, "python -m trovai_pipeline.eval_catalog --apply")
+    out = capsys.readouterr().out
+    assert stop.value.code == 1
+    assert "INTERROTTO: la connessione al database e' caduta" in out and "consuming input" not in out
+    assert "rilancia: python -m trovai_pipeline.eval_catalog --apply" in out

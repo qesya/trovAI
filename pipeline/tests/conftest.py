@@ -36,8 +36,13 @@ def isolated_config(monkeypatch, tmp_path):
     """Nessun test deve leggere chiavi reali dall'ambiente o dal disco."""
     from trovai_pipeline import config
 
-    for key in config.KNOWN_KEYS:
+    for key in [*config.KNOWN_KEYS, *(name for name in os.environ if name.startswith("IA_"))]:
         monkeypatch.delenv(key, raising=False)
+    # Client IA nei test: nessuna pausa tra le chiamate e registro errori nella cartella del test.
+    monkeypatch.setenv("IA_CHIAMATE_AL_MINUTO", "0")
+    monkeypatch.setenv("IA_VETTORI_AL_MINUTO", "0")
+    monkeypatch.setenv("IA_ATTESA_BASE_S", "0")
+    monkeypatch.setenv("IA_ATTESA_MAX_S", "0")
     monkeypatch.setenv("TROVAI_HOME", str(tmp_path))
     monkeypatch.delenv("TROVAI_SECRETS_FILE", raising=False)
     monkeypatch.delenv("TROVAI_ENV_FILE", raising=False)

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from typing import Iterable
 
 from trovai_pipeline.color_similarity import ensure_color_similarity
+from trovai_pipeline.color_vocabulary import apply_color_tree
 from trovai_pipeline.feed_cleaner import _SUBCATEGORY_RULES, CleanProduct, normalized_text
 from trovai_pipeline.schema import ensure_prodotti_table
 from trovai_pipeline.database import own_object
@@ -224,6 +225,7 @@ def ensure_normalized_schema(conn) -> None:
     ensure_prodotti_table(conn)
     # Colori simili usati dal sito (marrone e beige, rosso e arancione).
     ensure_color_similarity(conn)
+    apply_color_tree(conn)  # albero dei colori: tabella color_vocabulary, usata anche dal feed
     conn.execute("""
         CREATE TABLE IF NOT EXISTS catalog_products (
             id BIGSERIAL PRIMARY KEY,

@@ -107,6 +107,9 @@ def main() -> None:
                         help="Gemini rilegge stampe, ricami, toppe e loghi di tutti i prodotti (dopo una regola nuova).")
     parser.add_argument("--rileggi-marche", action="store_true",
                         help="Cerca di nuovo sul web il simbolo del logo di tutte le marche (tabella brand_logo_symbols).")
+    parser.add_argument("--solo-falliti", action="store_true",
+                        help="Non riscarica il feed: rilancia solo i prodotti falliti o da rivedere (foto, testi, "
+                             "caratteristiche, facce, occasioni).")
     parser.add_argument("--senza-gemini", action="store_true",
                         help="Caratteristiche solo con le regole (nessuna lettura delle descrizioni con Gemini).")
     args = parser.parse_args()
@@ -133,6 +136,10 @@ def main() -> None:
     )
     from trovai_pipeline.catalog_features import enrich_features
     from trovai_pipeline.pipeline import enrich_images, enrich_texts
+    from trovai_pipeline.pipeline_state import RunClock, nothing_to_redo, print_run_summary, set_only_failed
+
+    clock = RunClock()
+    set_only_failed(args.solo_falliti)
 
     settings = database_settings(project_root(), load_secrets())
     if settings.backend != "postgres" or settings.schema != schema:
@@ -145,6 +152,9 @@ def main() -> None:
             raise SystemExit("STOP: lo schema di valutazione punta ad altri schemi: " + "; ".join(problems))
 
     print(f"Schema di valutazione: {schema} (il catalogo in public non viene toccato)")
+    if args.solo_falliti and nothing_to_redo(settings):
+        print_run_summary(settings, clock)
+        return
 
     def features_step() -> None:
         print("\nCARATTERISTICHE E STILI (testo, foto" + ("" if args.senza_gemini else ", Gemini per le voci nuove") + ")")
@@ -158,9 +168,11 @@ def main() -> None:
         features_step()
         check_isolation(CATALOG_RELATIONS + VISUAL_RELATIONS + FEATURE_RELATIONS)
         print(f"\nCARATTERISTICHE PRONTE (schema {schema})")
+        print_run_summary(settings, clock)
         return
-    if args.solo_immagini:
-        print("1/3 FEED E NORMALIZZAZIONE: saltati (--solo-immagini)")
+    if args.solo_immagini or args.solo_falliti:
+        print("1/3 FEED E NORMALIZZAZIONE: saltati (" + ("--solo-falliti: solo i prodotti falliti o da rivedere"
+                                                        if args.solo_falliti else "--solo-immagini") + ")")
         check_isolation()
     else:
         print(f"1/3 FEED E NORMALIZZAZIONE ({args.limit} prodotti)")
@@ -191,6 +203,7 @@ def main() -> None:
         print(f"  {subcategory}: {count} prodotti, {brands} marche")
     print(f"  TOTALE: {sum(r[1] for r in rows)} prodotti")
     print(f"\nCATALOGO DI VALUTAZIONE PRONTO (schema {schema})")
+    print_run_summary(settings, clock)
 
 
 def run() -> None:

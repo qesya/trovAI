@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { colorPlural } from "../src/lib/colors.ts";
+import { colorPlural, namesUnknownColor, shadeFamilies } from "../src/lib/colors.ts";
 import { buildCatalogQuery } from "../src/lib/server/catalog-query.ts";
 import {
   adjacentShades, asksTonality, shadeOffer, shadeSureLevel, similarColorsText, tonalityNote,
@@ -11,7 +11,7 @@ import {
 } from "../src/lib/server/color-tree.ts";
 import { appendNewProducts, appendedNote } from "../src/lib/append-products.ts";
 import { buildSimilarPrompt } from "../src/lib/server/gemini-prompt.ts";
-import { withColorsFromQuery } from "../src/lib/server/search-core.ts";
+import { colorWordInQuery, withColorsFromQuery, withKnownColors, withShadeFromAI } from "../src/lib/server/search-core.ts";
 
 const SIMILAR = { marrone: ["beige", "arancione"], rosso: ["arancione", "rosa"] };
 
@@ -74,7 +74,65 @@ test("nomi della sfumatura: famiglia del sito e nomi del catalogo", () => {
   // Negato, di un altro colore, o gia' capito: niente.
   assert.equal(withColorNameFromCatalog("felpa non vinaccia", {}, names).color_name_terms, undefined);
   assert.equal(withColorNameFromCatalog("felpa vinaccia", { color: "blu" }, names).color_name_terms, undefined);
-  assert.equal(withColorNameFromCatalog("felpa vinaccia", { color_shade_name: "bordeaux" }, names).color_name_terms, undefined);
+  assert.equal(withColorNameFromCatalog("felpa bordeaux vinaccia", { color_shade_name: "bordeaux" }, names).color_name_terms, undefined);
+  // La sfumatura scelta da Gemini cede al nome preciso scritto dall'utente e presente nel catalogo.
+  const fromAI = withColorNameFromCatalog("felpa vinaccia", { color: "rosso", color_shade_name: "bordeaux" }, names);
+  assert.deepEqual([fromAI.color_shade_name, fromAI.color_name_terms], ["vinaccia", "vinaccia"]);
+});
+
+test("sfumatura di Gemini: solo dall'albero, del colore chiesto, se la domanda non ne indica una", () => {
+  // "vinaccia" non e' un nome del sito: Gemini sceglie la sfumatura dell'albero piu' vicina.
+  const kept = withColorsFromQuery("felpa color vinaccia", { sottocategoria: "felpe", color: "rosso", color_shade_name: "bordeaux" });
+  assert.deepEqual([kept.color, kept.color_shade_name, kept.color_shade, kept.color_shade_label], ["rosso", "bordeaux", "scuro", "bordeaux"]);
+  // "color salvia scuro": l'utente dice che e' un colore, quindi resta il verde di Gemini con la
+  // tonalita' scritta (non diventa una richiesta generica di capi scuri).
+  const sage = withColorsFromQuery("pantaloni color salvia scuro", { color: "verde", color_tone: "scuro" });
+  assert.deepEqual([sage.color, sage.color_shade, sage.color_tone], ["verde", "scuro", null]);
+  const sageNot = withColorsFromQuery("pantaloni colore salvia che non sia scuro", { color: "verde" });
+  assert.deepEqual([sageNot.color, sageNot.excluded_color_tone], ["verde", "scuro"]);
+  // Senza un colore nominato i colori scelti da Gemini non valgono, anche con una sfumatura.
+  const dark = withColorsFromQuery("pantaloni scuri", { color: "blu", color_shade_name: "navy" });
+  assert.deepEqual([dark.color, dark.color_tone, dark.color_shade_name], [null, "scuro", null]);
+  assert.equal(withColorsFromQuery("pantaloni di colore scuro", { color: "nero, blu" }).color, null);
+  assert.equal(withColorsFromQuery("pantaloni color salvia scuro", { color: "verde, nero" }).color, null);
+  // Senza "color": vale la parola che Gemini dice di aver letto come colore, se c'e' nella domanda.
+  const sageWord = withColorsFromQuery("pantaloni salvia scuri", { color: "verde", color_word: "salvia", color_shade: "scuro" });
+  assert.deepEqual([sageWord.color, sageWord.color_shade, sageWord.color_tone], ["verde", "scuro", null]);
+  // Una parola che non c'e', negata, o solo un tono: non vale.
+  assert.equal(withColorsFromQuery("pantaloni scuri", { color: "verde", color_word: "salvia" }).color, null);
+  assert.equal(withColorsFromQuery("pantaloni scuri", { color: "nero", color_word: "scuri" }).color, null);
+  assert.equal(colorWordInQuery("pantaloni non salvia scuri", "salvia"), false);
+  assert.equal(colorWordInQuery("giacca verde bosco scura", "verde bosco"), true);
+  assert.equal(colorWordInQuery("giacca di colore scuro", "colore scuro"), false);
+  assert.equal(namesUnknownColor("felpa colore che non sia chiaro"), false);
+  assert.equal(namesUnknownColor("felpa color tortora"), true);
+  // La tonalita' data da Gemini resta ("salvia" e' piu' chiaro dell'oliva).
+  const olive = withColorsFromQuery("pantaloni color salvia", { color: "verde", color_shade_name: "oliva", color_shade: "chiaro" });
+  assert.deepEqual([olive.color, olive.color_shade_name, olive.color_shade], ["verde", "oliva", "chiaro"]);
+  // La tonalita' della sfumatura quando l'utente non ne scrive una.
+  const plain = withShadeFromAI({ color: "verde", color_shade_name: "oliva" });
+  assert.equal(plain.color_shade, shadeFamilies().find((f) => f.name === "oliva").shade);
+  // Nome inventato, di un altro colore, con piu' colori: scartato, il colore base resta.
+  assert.equal(withShadeFromAI({ color: "rosso", color_shade_name: "rosso fuoco" }, {}).color_shade_name, null);
+  assert.equal(withShadeFromAI({ color: "blu", color_shade_name: "oliva" }).color_shade_name, null);
+  assert.equal(withShadeFromAI({ color: "verde, nero", color_shade_name: "oliva" }).color_shade_name, null);
+  assert.equal(withShadeFromAI({ color: "blu", color_shade_name: "oliva" }).color, "blu");
+  // Sfumature presenti nei prodotti ("verde salvia" letto nelle foto): valgono come quelle
+  // dell'albero e si cercano con il loro nome; un nome che non esiste da nessuna parte no.
+  const catalog = { "verde salvia": "verde", vinaccia: "rosso" };
+  const fromProducts = withShadeFromAI({ color: "verde", color_shade_name: "verde salvia", color_shade: "chiaro" }, catalog);
+  assert.deepEqual([fromProducts.color_shade_name, fromProducts.color_name_terms, fromProducts.color_shade],
+    ["verde salvia", "verde salvia", "chiaro"]);
+  assert.equal(withShadeFromAI({ color: "blu", color_shade_name: "verde salvia" }, catalog).color_shade_name, null);
+  assert.equal(withShadeFromAI({ color: "verde", color_shade_name: "verde prato" }, catalog).color_shade_name, null);
+  // Prima che le sfumature dei prodotti siano lette, il nome resta da controllare.
+  assert.equal(withShadeFromAI({ color: "verde", color_shade_name: "verde salvia" }).color_shade_name, "verde salvia");
+  assert.equal(withShadeFromAI({ color: "verde", color_shade_name: "verde salvia" }, {}).color_shade_name, null);
+  // La domanda indica gia' una sfumatura o una tonalita': vale quella, non quella di Gemini.
+  const written = withColorsFromQuery("felpa rossa scura", { color: "rosso", color_shade_name: "bordeaux" });
+  assert.deepEqual([written.color_shade_name, written.color_shade], [null, "scuro"]);
+  const navy = withColorsFromQuery("giacca navy", { color: "blu", color_shade_name: "blu elettrico" });
+  assert.equal(navy.color_shade_name, "navy");
 });
 
 test("query: il nome filtra (negozio o Gemini), piu' tonalita' insieme", () => {
@@ -127,4 +185,20 @@ test("tonalita' con la sua confidenza: prima le sicure, avviso per le probabili"
   // La query legge la confidenza solo se il catalogo ha la colonna.
   assert.match(buildCatalogQuery(dark, 30, 0, { shadeConfidence: true }).sql, /shade, shade_confidence, color_name/);
   assert.match(buildCatalogQuery(dark, 30, 0).sql, /NULL::text AS shade_confidence/);
+});
+
+test("colori madre: solo quelli del database, mai un colore nuovo nei filtri", () => {
+  // Gemini non ha tradotto "salvia": non filtra (darebbe zero prodotti), il resto resta.
+  assert.equal(withKnownColors({ color: "salvia" }).color, null);
+  assert.equal(withKnownColors({ color: "verde, salvia", color_logic: "AND" }).color, "verde");
+  // Scritto in un altro modo ma del database: diventa il colore madre.
+  assert.equal(withKnownColors({ color: "Blu navy" }).color, "blu");
+  // Un sinonimo del database ("bordeaux") resta: lo riconduce al rosso il resto del codice.
+  assert.equal(withKnownColors({ secondary_color: "bordeaux" }).secondary_color, "bordeaux");
+  assert.equal(withKnownColors({ excluded_color: "salvia" }).excluded_color, null);
+  // Colori gia' giusti: niente cambia.
+  const ok = { color: "nero, bianco", color_logic: "AND" };
+  assert.equal(withKnownColors(ok), ok);
+  assert.equal(withKnownColors({ sub_queries: [{ color: "salvia" }, { color: "rosso" }] }).sub_queries[0].color, null);
+  assert.equal(withColorsFromQuery("pantaloni salvia", { color: "salvia", sottocategoria: "pantaloni" }).color, null);
 });

@@ -236,8 +236,11 @@ test("logo del marchio dentro o fuori dalla stampa (solo se l'utente lo dice)", 
   assert.equal(printLabel(inside), "con disegno di montagna e il logo dentro");
   assert.equal(printLabel(outside), "con disegno di montagna senza il logo dentro");
   // "senza" per qualsiasi soggetto, anche fuori dall'albero.
-  assert.equal(withPrintFilters("felpa", { print_designs: "montagna, !persone, !fenicotteri" }, TREE).print_designs,
-    "montagna, !persona, !~fenicotteri");
+  // (Il fenicottero ora e' nell'albero: l'esempio fuori dall'albero e' l'ornitorinco.)
+  assert.equal(withPrintFilters("felpa", { print_designs: "montagna, !persone, !ornitorinchi" }, TREE).print_designs,
+    "montagna, !persona, !~ornitorinchi");
+  assert.equal(withPrintFilters("felpa", { print_designs: "montagna, !fenicotteri" }, TREE).print_designs,
+    "montagna, !fenicottero");
   // Un disegno fatto solo di "senza" non vale; senza Gemini il logo non e' mai un soggetto.
   assert.deepEqual(parseDesigns("!logo"), []);
   assert.deepEqual(printDesignsFromQuery("felpa con stampa di montagna e logo nike", TREE).designs.map((d) => d.subjects),

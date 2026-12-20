@@ -16,3 +16,17 @@ export function databasePoolConfig(connectionString: string, ca?: string): PoolC
     ssl: { ca: ca.replace(/\\n/g, "\n"), rejectUnauthorized: true },
   };
 }
+
+/**
+ * Una connessione ferma che il database (o il pooler di Supabase) chiude da solo: senza questo
+ * ascoltatore Node ferma tutto il processo ("Unhandled 'error' event"). Si registra e basta: la
+ * connessione rotta esce dal gruppo e la prossima ricerca ne apre una nuova.
+ */
+export function keepPoolAlive<P extends { on(event: "error", listener: (error: Error) => void): unknown }>(
+  pool: P, log: (message: string) => void = console.warn,
+): P {
+  pool.on("error", (error) => {
+    log(`Connessione al database chiusa dal server (verra' riaperta): ${String(error).slice(0, 200)}`);
+  });
+  return pool;
+}

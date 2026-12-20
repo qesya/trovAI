@@ -1,7 +1,7 @@
 import type { Filters } from "../types";
 import {
-  canonicalColor, colorConjunction, colorPlural, colorRolesInQuery, colorsInQuery, excludedToneInQuery, namesAColor, shadeInQuery,
-  toneInQuery,
+  canonicalColor, colorConjunction, colorPlural, colorRolesInQuery, colorsInQuery, excludedToneInQuery, isToneWord,
+  namesAColor, namesUnknownColor, shadeFamilies, shadeInQuery, toneInQuery,
 } from "../colors.ts";
 import { isNegated, MIN_TYPO_LENGTH, NEGATIONS, normalize, searchWords, withinOneLetter } from "../keywords.ts";
 import type { CatalogRow } from "./catalog-query.ts";
@@ -55,28 +55,33 @@ export function withSingleSubQueryMerged(filters: Filters): Filters {
 }
 
 export function withColorsFromQuery(query: string, rawFilters: Filters): Filters {
-  const filters = withSingleSubQueryMerged(rawFilters);
+  const filters = withKnownColors(withSingleSubQueryMerged(rawFilters));
   if (filters.sub_queries?.length) return filters;
   let result = filters;
   // Tono escluso ("pantaloni che non hanno colori chiari"): se Gemini l'ha preso per un
   // tono voluto, o ha elencato colori da solo, vale l'esclusione scritta nella domanda.
   // "Non scuro" non vuol dire "chiaro": anche il tono opposto dedotto da Gemini non vale
   // (le tonalita' medie devono restare).
+  // Un colore che il sito non conosce ma l'utente nomina ("color salvia scuro"): il colore base
+  // scelto da Gemini resta, la tonalita' scritta lo accompagna.
+  const named = namesAColor(query) || colorNamedForAI(query, result);
   const excludedTone = excludedToneInQuery(query);
   if (excludedTone && !toneInQuery(query)) {
     result = {
       ...result,
       excluded_color_tone: excludedTone,
       color_tone: null,
-      ...(result.color && !namesAColor(query) ? { color: null, color_logic: null } : {}),
+      ...(result.color && !named ? { color: null, color_logic: null } : {}),
     };
   }
   // "Pantaloni scuri": Gemini a volte elenca da solo dei colori ("nero, blu, verde")
   // invece del tono. Se la domanda non nomina nessun colore preciso, quei colori sono
   // inventati: vale il tono, tradotto sempre allo stesso modo nei colori del catalogo.
   const tone = toneInQuery(query);
-  if (tone && result.color && !namesAColor(query)) {
+  if (tone && result.color && !named) {
     result = { ...result, color: null, color_logic: null, color_tone: tone };
+  } else if (tone && result.color && !namesAColor(query)) {
+    result = { ...result, color_shade: tone, color_tone: null };
   }
   // "Ne' chiari ne' scuri": e' una richiesta di tonalita' media, anche se Gemini ha
   // capito un solo tono escluso o un tono opposto.
@@ -87,6 +92,13 @@ export function withColorsFromQuery(query: string, rawFilters: Filters): Filters
   // sfumatura ordina soltanto. Se Gemini non ha dato il colore lo da' la domanda
   // (solo per nomi che indicano davvero un colore).
   const shade = shadeInQuery(query);
+  // Sfumatura scelta da Gemini ("vinaccia" -> bordeaux): vale solo se la domanda non ne indica
+  // gia' una, e' una sfumatura dell'albero e appartiene all'unico colore base chiesto.
+  if (!shade && result.color_shade_name) {
+    result = withShadeFromAI(result);
+  } else if (shade && result.color_shade_name && result.color_shade_name !== shade.name) {
+    result = { ...result, color_shade_name: null, color_shade_label: null };
+  }
   if (shade) {
     const current = (result.color ?? "").split(",").map((c) => canonicalColor(c.trim())).filter(Boolean);
     if (!current.length && !shade.ambiguous) {
@@ -774,4 +786,78 @@ export function fuseWithSimilarity(items: Scored[], ...similarities: Map<number,
     })
     .sort((a, b) => b.fused - a.fused || a.index - b.index)
     .map(({ item }) => item);
+}
+
+/**
+ * La sfumatura proposta da Gemini, tenuta solo se e' coerente con il colore chiesto e se esiste:
+ * nell'albero o tra le sfumature dei prodotti (catalogNames: nome -> colore madre). Senza
+ * catalogNames (non ancora letti) un nome che l'albero non ha resta da controllare dopo.
+ */
+export function withShadeFromAI(filters: Filters, catalogNames?: Record<string, string>): Filters {
+  const name = (filters.color_shade_name ?? "").toLowerCase();
+  if (!name) return filters;
+  const family = shadeFamilies().find((f) => f.name === name);
+  if (!family && !catalogNames) return filters;
+  const base = family?.color ?? catalogNames?.[name];
+  const colors = (filters.color ?? "").split(",").map((c) => canonicalColor(c.trim())).filter(Boolean);
+  if (!base || colors.length !== 1 || colors[0] !== base || filters.sub_queries?.length) {
+    return { ...filters, color_shade_name: null, color_shade_label: null };
+  }
+  const named = {
+    ...filters, color_shade_name: name, color_shade_label: filters.color_shade_label ?? name, color_tone: null,
+  };
+  if (family) return { ...named, color_shade: filters.color_shade ?? family.shade };
+  // Sfumatura dei prodotti: si cerca con il suo nome, come se l'utente l'avesse scritta.
+  return { ...named, color_name_terms: filters.color_name_terms ?? name };
+}
+
+/**
+ * Il colore di Gemini per un nome che il sito non conosce vale solo se e' uno e l'utente ha detto
+ * che quella parola e' un colore ("color salvia", "colore tortora"). "Pantaloni scuri" con dei
+ * colori scelti da Gemini (anche con una sfumatura): non vale, resta il tono.
+ */
+export function colorNamedForAI(query: string, filters: Filters): boolean {
+  const colors = (filters.color ?? "").split(",").map((c) => canonicalColor(c.trim())).filter(Boolean);
+  return colors.length === 1 && (namesUnknownColor(query) || colorWordInQuery(query, filters.color_word));
+}
+
+/**
+ * Le parole che Gemini dice di aver letto come colore ("salvia") ci sono davvero nella domanda, non
+ * negate, e non sono solo un tono ("scuri") o una parola come "colore": allora il colore e' nominato.
+ */
+export function colorWordInQuery(query: string, colorWord: string | null | undefined): boolean {
+  const asked = normalize(colorWord ?? "").split(" ").filter(Boolean);
+  if (!asked.length || asked.every((w) => isToneWord(w))) return false;
+  const words = normalize(query).split(" ").filter(Boolean);
+  for (let i = 0; i + asked.length <= words.length; i++) {
+    if (asked.every((w, j) => words[i + j] === w) && !isNegated(words, i)) return true;
+  }
+  return false;
+}
+
+/** Un colore scritto da Gemini come colore del database ("Blu navy" -> "blu"), o null se non c'e'. */
+function knownColor(value: string): string | null {
+  return canonicalColor(value) ?? value.trim().split(/\s+/).map((w) => canonicalColor(w)).find(Boolean) ?? null;
+}
+
+/**
+ * Solo colori madre del database nei filtri dei colori: un colore che non c'e' ("salvia") non
+ * filtra mai (darebbe zero prodotti). Se Gemini non l'ha tradotto, quel colore si toglie.
+ */
+export function withKnownColors(filters: Filters): Filters {
+  const fields = ["color", "secondary_color", "excluded_color"] as const;
+  let result = filters;
+  for (const field of fields) {
+    const raw = filters[field];
+    if (!raw) continue;
+    const parts = raw.split(",").map((c) => c.trim()).filter(Boolean);
+    if (parts.every((c) => canonicalColor(c))) continue;
+    const known = [...new Set(parts.map(knownColor).filter((c): c is string => Boolean(c)))];
+    result = { ...result, [field]: known.length ? known.join(", ") : null };
+  }
+  if (result.color !== filters.color && !result.color) result = { ...result, color_logic: null };
+  if (filters.sub_queries?.length) {
+    result = { ...result, sub_queries: filters.sub_queries.map((part) => withKnownColors(part)) };
+  }
+  return result;
 }

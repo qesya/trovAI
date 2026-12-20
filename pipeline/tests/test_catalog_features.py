@@ -432,6 +432,50 @@ def test_full_pass_with_gemini_reads_facets_with_photos_not_the_old_occasions(ca
     assert seen["download"] is image_embeddings.download_image and seen["review_generate"] is not None
 
 
+
+def test_solo_falliti_skips_whole_catalog_passes(catalog, monkeypatch):
+    """--solo-falliti: si rifanno solo i prodotti falliti; niente marche, tipi di articolo,
+    ricontrolli sulle foto, stili vicini ne' etichette sospette su tutto il catalogo."""
+    from trovai_pipeline import (brand_symbols, catalog_facets, catalog_features, catalog_occasions, catalog_prints,
+                                 logo_sizes, pipeline_state)
+    from trovai_pipeline.catalog_features import enrich_features
+
+    def must_not_run(name):
+        def run(*args, **kwargs):
+            raise AssertionError(f"{name} non deve girare con --solo-falliti")
+        return run
+
+    seen: dict[str, object] = {}
+
+    def facets(conn, generate, **kwargs):
+        seen.update(kwargs)
+        return {"facce_prodotti_letti": 0}
+
+    monkeypatch.setattr(awin_sync, "feed_enrichment_settings", lambda secrets: ("chiave", "modello"))
+    monkeypatch.setattr(catalog_features, "gemini_generate", lambda key, model: lambda prompt, images=(): "[]")
+    monkeypatch.setattr(catalog_features, "gemini_generate_feature_check", lambda key, model: lambda p, images=(): "[]")
+    monkeypatch.setattr(catalog_occasions, "gemini_generate_occasions", lambda key, model, review=False: lambda p: "[]")
+    monkeypatch.setattr(catalog_facets, "gemini_generate_facets", lambda key, model: lambda prompt, images=(): "[]")
+    monkeypatch.setattr(catalog_facets, "enrich_facets", facets)
+    monkeypatch.setattr(brand_symbols, "find_brand_symbols", must_not_run("la ricerca delle marche"))
+    rules_only = logo_sizes.classify_new_types
+
+    def classify(conn, generate):  # le regole senza Gemini si', la chiamata a Gemini no
+        if generate is not None:
+            raise AssertionError("la classificazione dei tipi con Gemini non deve girare con --solo-falliti")
+        return rules_only(conn, None)
+
+    monkeypatch.setattr(logo_sizes, "classify_new_types", classify)
+    monkeypatch.setattr(catalog_features, "check_shop_against_photo", must_not_run("il ricontrollo sulle foto"))
+    monkeypatch.setattr(catalog_prints, "check_logo_colors", must_not_run("il colore dei loghi"))
+    pipeline_state.set_only_failed(True)
+    try:
+        enrich_features(apply=True)
+    finally:
+        pipeline_state.set_only_failed(False)
+    assert seen["review_generate"] is None and seen["similar_generate"] is None
+
+
 # --- Foto vera e contrasti con il negozio -------------------------------------------------
 
 
