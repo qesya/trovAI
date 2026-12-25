@@ -15,7 +15,8 @@
 //
 // Configurazione (tutte facoltative):
 //   IA_FORNITORE (gemini) · IA_MODELLO (oppure GEMINI_MODEL) · IA_MODELLO_<PUNTO> (FILTRI,
-//   DOMANDE_SIMILI) · IA_MODELLO_VETTORI · IA_TIMEOUT_S · IA_TIMEOUT_<PUNTO>_S ·
+//   DOMANDE_SIMILI) · IA_MODELLO_VETTORI · IA_FORNITORE_VETTORI (gemini | locale) · IA_URL_VETTORI ·
+//   IA_DIMENSIONI_VETTORI · IA_TIMEOUT_S · IA_TIMEOUT_<PUNTO>_S ·
 //   IA_TIMEOUT_VETTORI_S · IA_TENTATIVI · IA_ATTESA_BASE_S · IA_ATTESA_MAX_S ·
 //   IA_CHIAMATE_AL_MINUTO (0 = nessun limite) · IA_CHIAMATE_IN_PARALLELO (0 = nessun limite) ·
 //   IA_MAX_TOKEN_USCITA
@@ -82,6 +83,23 @@ export class AISettings {
 
   get embeddingModel(): string {
     return this.get("IA_MODELLO_VETTORI");
+  }
+
+  /** Fornitore dei vettori: IA_FORNITORE_VETTORI ("locale" = modello open-source sul nostro server),
+   *  altrimenti quello generale. */
+  get embeddingProvider(): string {
+    return (this.own("IA_FORNITORE_VETTORI") ?? this.provider).toLowerCase();
+  }
+
+  /** Numeri del vettore del modello (es. 1024 per Clipstral): entra nel filtro SQL con il modello. */
+  get embeddingDimensions(): number {
+    const value = Number(this.own("IA_DIMENSIONI_VETTORI") ?? "1536");
+    return Number.isInteger(value) && value > 0 ? value : 1536;
+  }
+
+  /** Indirizzo del server dei vettori quando il fornitore e' "locale". */
+  get embeddingUrl(): string {
+    return this.own("IA_URL_VETTORI") ?? "http://127.0.0.1:8765";
   }
 
   modelFor(point: string): string {

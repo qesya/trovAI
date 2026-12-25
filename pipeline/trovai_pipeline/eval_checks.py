@@ -9,6 +9,8 @@ Uso:  python -m trovai_pipeline.eval_checks            (schema trovai_eval)
       python -m trovai_pipeline.eval_checks --colori "Boxy Jacquard" --colori "Sarick"
       python -m trovai_pipeline.eval_checks --colori-corretti
       python -m trovai_pipeline.eval_checks --caratteristiche "S-Norm"
+      python -m trovai_pipeline.eval_checks --esporta-catalogo catalogo-eval.json
+      python -m trovai_pipeline.eval_checks --analisi-profonda
 """
 
 from __future__ import annotations
@@ -500,6 +502,50 @@ def brand_symbols_report(conn, out: Callable[[str], Any] = print) -> None:
                 f"raffigura {', '.join(sorted(web))}")
 
 
+# Colonne troppo grandi o inutili per leggere il catalogo a occhio (vettori, JSON grezzi).
+_SKIP_COLUMN_WORDS = ("embedding", "vector", "_json", "search_text", "tsv")
+
+
+def _plain(row: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in row.items() if v not in (None, [], {}, "") and not any(w in k for w in _SKIP_COLUMN_WORDS)}
+
+
+def export_catalog(conn) -> dict[str, Any]:
+    """Il catalogo di valutazione in una forma leggibile: un elemento per offerta (riga del catalogo)
+    con tutto quello che la pipeline sa del prodotto (caratteristiche, stili, occasioni, grafiche con
+    soggetti e scritte, loghi). Serve per scrivere a mano le risposte attese dell'eval."""
+    view = "catalog_search_enriched" if _exists(conn, "catalog_search_enriched") else "catalog_search"
+    offers = [_plain(json.loads(r[0]) if isinstance(r[0], str) else r[0]) for r in conn.execute(
+        f"SELECT to_jsonb(s) FROM {view} AS s ORDER BY s.id").fetchall()]
+    tables = [r[0] for r in conn.execute("""
+        SELECT table_name FROM information_schema.columns
+        WHERE table_schema = current_schema() AND column_name = ? AND table_name LIKE ?
+        ORDER BY table_name
+    """, ("product_id", "catalog_product%")).fetchall()]
+    by_product: dict[int, dict[str, list[dict[str, Any]]]] = {}
+    for table in tables:
+        for (raw,) in conn.execute(f"SELECT to_jsonb(t) FROM {table} AS t").fetchall():
+            row = json.loads(raw) if isinstance(raw, str) else raw
+            product = row.pop("product_id", None)
+            if product is not None:
+                by_product.setdefault(int(product), {}).setdefault(table, []).append(_plain(row))
+    # Soggetti e scritte delle grafiche, sotto la loro grafica.
+    children: dict[int, dict[str, list[dict[str, Any]]]] = {}
+    for table in ("catalog_print_subjects", "catalog_print_texts"):
+        if _exists(conn, table):
+            for (raw,) in conn.execute(f"SELECT to_jsonb(t) FROM {table} AS t").fetchall():
+                row = json.loads(raw) if isinstance(raw, str) else raw
+                children.setdefault(int(row.pop("print_id")), {}).setdefault(table, []).append(_plain(row))
+    for tables_rows in by_product.values():
+        for graphic in tables_rows.get("catalog_product_prints", []):
+            graphic.update(children.get(int(graphic.get("id", -1)), {}))
+    for offer in offers:
+        product = offer.get("product_id")
+        if product is not None:
+            offer["prodotto"] = by_product.get(int(product), {})
+    return {"schema": conn.execute("SELECT current_schema()").fetchone()[0], "offerte": offers}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--schema", default=DEFAULT_SCHEMA)
@@ -511,6 +557,10 @@ def main() -> None:
                         help="Mostra i prodotti in cui la foto ha corretto il colore del negozio.")
     parser.add_argument("--stampe", action="store_true",
                         help="Mostra stampe e loghi di tutti i prodotti, con la foto e i dubbi da controllare.")
+    parser.add_argument("--analisi-profonda", action="store_true",
+                        help="Quanti prodotti vanno all'analisi profonda delle grafiche, e perche'.")
+    parser.add_argument("--esporta-catalogo", metavar="FILE",
+                        help="Salva tutto il catalogo (prodotti, stili, occasioni, grafiche) in un file JSON.")
     args = parser.parse_args()
 
     from trovai_pipeline.config import load_secrets, project_root
@@ -523,6 +573,19 @@ def main() -> None:
         raise SystemExit("Serve PostgreSQL (DATABASE_URL).")
     print(f"CONTROLLO DEL CATALOGO (schema {settings.schema}, sola lettura)")
     with connect_database(settings) as conn:
+        if args.analisi_profonda:
+            from trovai_pipeline.deep_analysis import deep_analysis_report
+
+            print(deep_analysis_report(conn))
+            conn.rollback()
+            return
+        if args.esporta_catalogo:
+            data = export_catalog(conn)
+            with open(args.esporta_catalogo, "w", encoding="utf-8") as handle:
+                json.dump(data, handle, ensure_ascii=False, indent=1, default=str)
+            print(f"Salvate {len(data['offerte'])} offerte in {args.esporta_catalogo}")
+            conn.rollback()
+            return
         if args.colori or args.colori_corretti or args.caratteristiche or args.stampe:
             for words in args.colori:
                 color_report(conn, words)

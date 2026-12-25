@@ -17,6 +17,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "pre-commit"]
+# Analisi profonda delle grafiche con il modello forte (IA_FORNITORE_PROFONDA=openai).
+openai = ["openai>=1.40"]
+# Confronto dei modelli di vettori sul proprio computer (passo 1.6, vector_compare).
+vettori-locali = ["torch", "transformers", "sentence-transformers"]
 
 [project.scripts]
 trovai-pipeline = "trovai_pipeline.pipeline:main"

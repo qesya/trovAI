@@ -1,0 +1,330 @@
+{
+  "schema": "trovai_eval",
+  "description": "Fase 1.5 (20/12/2026): 10 domande su occasioni e stili, 10 sulle grafiche (posizione, colore, tecnica, scritte, personaggi), 10 impossibili. Si lanciano a parte (npm run eval -- --domande nuove): le domande sulle grafiche diventano tutte giuste in Fase 3. Attese scritte a mano dal catalogo trovai_eval del 20/12: da correggere se il catalogo cambia.",
+  "queries": [
+    {
+      "id": "S01",
+      "type": "descrittive",
+      "question": "cosa mi metto per un colloquio di lavoro",
+      "expected": [
+        "ean:8057766963195",
+        "ean:5400892244066",
+        "ean:8503419653963",
+        "ean:5715950054168",
+        "ean:8056662554438",
+        "ean:3616856309173",
+        "ean:8002390308515",
+        "ean:8059494655007",
+        "ean:8059005762514",
+        "ean:5715728105269",
+        "ean:8503419653260"
+      ],
+      "note": "abito, pantaloni eleganti, derby, mocassini, cintura, cappotti eleganti"
+    },
+    {
+      "id": "S02",
+      "type": "descrittive",
+      "question": "vestiti per la palestra",
+      "expected": [
+        "ean:2000000000503",
+        "ean:8051731162194",
+        "ean:0197642126110",
+        "ean:0197642126059"
+      ],
+      "note": "pantaloncini da basket, felpa Oakley, borse da palestra"
+    },
+    {
+      "id": "S03",
+      "type": "descrittive",
+      "question": "un look old money",
+      "expected": [
+        "ean:5711453538280",
+        "ean:0000906654574",
+        "ean:0196012887620",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1",
+        "ean:5715303723840",
+        "ean:5715303711847",
+        "ean:5715604676661",
+        "ean:8002390308515",
+        "ean:8503419653567",
+        "ean:5715728105269",
+        "ean:8059005762514",
+        "ean:5715747202802"
+      ],
+      "note": "'old money' e' sinonimo di classico e preppy (5g): maglieria, scarpe da barca, mocassini, cappotti"
+    },
+    {
+      "id": "S04",
+      "type": "descrittive",
+      "question": "qualcosa in stile gorpcore per il weekend",
+      "expected": [
+        "ean:0197804097241",
+        "ean:8056891346330",
+        "ean:0195022002719",
+        "ean:0195208960703",
+        "ean:4573693013184",
+        "ean:4573693013610",
+        "ean:5401235294205",
+        "ean:0195021598497",
+        "ean:0199727040830",
+        "ean:5711453563022",
+        "ean:0197642126110",
+        "ean:0197642126059"
+      ],
+      "note": "estetica gorpcore: gilet e giacche tecniche, sneakers da trail, sandali Keen, Taion"
+    },
+    {
+      "id": "S05",
+      "type": "descrittive",
+      "question": "cosa porto in spiaggia",
+      "expected": [
+        "ean:5713658006588",
+        "ean:5713658007394",
+        "ean:5713658005123",
+        "ean:5713658005093",
+        "ean:0198445506147",
+        "ean:0195208960703"
+      ],
+      "note": "occasione mare: occhiali da sole, Crocs, sandali"
+    },
+    {
+      "id": "S06",
+      "type": "regole",
+      "question": "qualcosa di streetwear sotto 100 euro",
+      "expected": [
+        "ean:5400892232360",
+        "ean:8055055736864",
+        "ean:0194436193273",
+        "ean:5715831914291"
+      ],
+      "vietati": [
+        "ean:8056662547904",
+        "ean:0195029076119",
+        "ean:0195029072746",
+        "ean:8058758066122",
+        "ean:8056662555091"
+      ],
+      "note": "il prezzo filtra: mai gli streetwear sopra 100 euro"
+    },
+    {
+      "id": "S07",
+      "type": "descrittive",
+      "question": "una giacca per la neve",
+      "expected": [
+        "ean:5715793079229",
+        "ean:8056891346330",
+        "ean:5400892247746",
+        "ean:5711453563022"
+      ],
+      "note": "piumini e giacche imbottite da montagna"
+    },
+    {
+      "id": "S08",
+      "type": "descrittive",
+      "question": "qualcosa da portare in viaggio",
+      "expected": [
+        "ean:0197642126110",
+        "ean:0197642126059",
+        "ean:5711747560492",
+        "ean:5715793032378",
+        "ean:0195029076119",
+        "ean:0195029076089",
+        "ean:5715793017122",
+        "ean:8051731132920",
+        "ean:0195029072746",
+        "ean:0195021598497"
+      ],
+      "note": "occasione viaggio: borse, beauty, valigie, zaini, mocassini richiudibili"
+    },
+    {
+      "id": "S09",
+      "type": "descrittive",
+      "question": "un look minimal per l'ufficio",
+      "expected": [
+        "ean:5400892244066",
+        "ean:8056126580447",
+        "ean:8055058390650",
+        "ean:8050503870015",
+        "ean:5715730847133",
+        "ean:8056662554438",
+        "ean:5715303711847",
+        "ean:5715604676661",
+        "ean:8057766963195",
+        "ean:8059005762514"
+      ],
+      "note": "estetica minimal + occasione ufficio"
+    },
+    {
+      "id": "S10",
+      "type": "regole",
+      "question": "maglioni da mettere in ufficio",
+      "expected": [
+        "ean:5711453538280",
+        "ean:8050503870015"
+      ],
+      "note": "dolcevita Sarick e girocollo Diana Studio: maglioni da ufficio"
+    },
+    {
+      "id": "K01",
+      "type": "regole",
+      "question": "camicia con un ricamo sul petto",
+      "expected": [
+        "ean:8056662555091"
+      ],
+      "note": "stella blu ricamata sul petto"
+    },
+    {
+      "id": "K02",
+      "type": "regole",
+      "question": "maglietta con un cuore bianco",
+      "expected": [
+        "ean:5400892232360"
+      ],
+      "note": "colore del soggetto, non del capo (Fase 3)"
+    },
+    {
+      "id": "K03",
+      "type": "regole",
+      "question": "gilet con il numero 700",
+      "expected": [
+        "ean:0197804097241"
+      ],
+      "note": "scritta '700' ricamata sul fianco"
+    },
+    {
+      "id": "K04",
+      "type": "regole",
+      "question": "jeans con un dettaglio a righe rosse sulla tasca",
+      "expected": [
+        "ean:8058758066122"
+      ],
+      "note": "dettaglio applicato a righe rosse e bianche"
+    },
+    {
+      "id": "K05",
+      "type": "regole",
+      "question": "scarpe da barca con il logo impresso sul lato",
+      "expected": [
+        "ean:0889589132292",
+        "ean:0196012887620",
+        "3451b3c84771d8f085f429a8dd2c5271d01c93755836893d75abb490c985e0c1"
+      ],
+      "note": "albero Timberland impresso sul fianco. Esclusa la 'Scarpa da barca Authentic' (0000906654574): l'albero c'e' ma la foto del feed la mostra dall'alto e non si vede (controllato a mano il 20/12)"
+    },
+    {
+      "id": "K06",
+      "type": "regole",
+      "question": "valigia con uno squalo rosa",
+      "expected": [
+        "ean:0195029076119"
+      ],
+      "note": "logo squalo bianco e rosa sul fronte"
+    },
+    {
+      "id": "K07",
+      "type": "regole",
+      "question": "accappatoio con il logo ricamato marrone",
+      "expected": [
+        "ean:3616850858080"
+      ],
+      "note": "giocatore di polo ricamato marrone e bianco sul petto"
+    },
+    {
+      "id": "K08",
+      "type": "regole",
+      "question": "ciabatte con un personaggio dei cartoni",
+      "expected": [
+        "ean:0198445506147"
+      ],
+      "note": "applicazione di Eevee (Pokemon): personaggio, Fase 3"
+    },
+    {
+      "id": "K09",
+      "type": "regole",
+      "question": "zaino con tante scritte bianche sul davanti",
+      "expected": [
+        "ean:0195029072746"
+      ],
+      "note": "loghi bianchi ripetuti sul fronte"
+    },
+    {
+      "id": "K10",
+      "type": "regole",
+      "question": "scarpe con un felino nero sul davanti",
+      "expected": [
+        "ean:4067984767394"
+      ],
+      "note": "puma nero: soggetto + colore + posizione insieme"
+    },
+    {
+      "id": "Z01",
+      "type": "impossibili",
+      "question": "felpa con una tigre ricamata",
+      "expected": [],
+      "note": "nessuna felpa con una tigre"
+    },
+    {
+      "id": "Z02",
+      "type": "impossibili",
+      "question": "camicia con una stella rossa",
+      "expected": [],
+      "note": "la stella c'e' ma e' blu: il colore del soggetto filtra"
+    },
+    {
+      "id": "Z03",
+      "type": "impossibili",
+      "question": "maglietta con la scritta Forza Napoli",
+      "expected": [],
+      "note": "nessuna scritta Forza Napoli"
+    },
+    {
+      "id": "Z04",
+      "type": "impossibili",
+      "question": "valigia con uno squalo verde",
+      "expected": [],
+      "note": "squalo bianco e rosa, non verde"
+    },
+    {
+      "id": "Z05",
+      "type": "impossibili",
+      "question": "jeans con un cuore rosso",
+      "expected": [],
+      "note": "il cuore sui jeans e' bianco e nero"
+    },
+    {
+      "id": "Z06",
+      "type": "impossibili",
+      "question": "scarpe da barca con il logo sulla punta",
+      "expected": [],
+      "note": "il logo e' sul fianco, non sulla punta"
+    },
+    {
+      "id": "Z07",
+      "type": "impossibili",
+      "question": "felpa con un logo sulla schiena",
+      "expected": [],
+      "note": "i loghi delle felpe sono su petto e manica"
+    },
+    {
+      "id": "Z08",
+      "type": "impossibili",
+      "question": "scarponi da sci",
+      "expected": [],
+      "note": "nessuno scarpone da sci"
+    },
+    {
+      "id": "Z09",
+      "type": "impossibili",
+      "question": "smoking per un matrimonio",
+      "expected": [],
+      "note": "c'e' un abito monopetto, non uno smoking"
+    },
+    {
+      "id": "Z10",
+      "type": "impossibili",
+      "question": "vestito lungo da sera",
+      "expected": [],
+      "note": "nessun abito da sera"
+    }
+  ]
+}

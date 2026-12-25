@@ -2199,6 +2199,10 @@ def enrich_features_with_gemini(conn, generate: Callable[..., str], *, limit: in
     stats.voci_in_contrasto_tolte = resolve_exclusive_features(conn)
     stats.grandezze_logo_misurate = apply_measured_logo_sizes(conn)
     stats.tag_foto_smentiti = drop_denied_photo_voices(conn)
+    # Triage (passo 2.2): quali prodotti hanno grafiche da mandare all'analisi profonda.
+    from trovai_pipeline.deep_analysis import decide_deep_analysis
+
+    decide_deep_analysis(conn)
     conn.commit()
     return stats
 
@@ -2208,6 +2212,7 @@ def gemini_generate(api_key: str, model: str) -> Callable[[str], str]:
     from google.genai import types
 
     from trovai_pipeline.ai_client import ai_client
+    from trovai_pipeline.catalog_prints import RENDERINGS, TEXT_SIGNALS
 
     client = ai_client("caratteristiche", api_key)
     schema = types.Schema(type=types.Type.ARRAY, items=types.Schema(
@@ -2244,6 +2249,14 @@ def gemini_generate(api_key: str, model: str) -> Callable[[str], str]:
                 "foto": types.Schema(type=types.Type.INTEGER),
                 "del_marchio": types.Schema(type=types.Type.BOOLEAN),
                 "etichetta": types.Schema(type=types.Type.BOOLEAN),
+                # Fatti per il triage (passo 2.2): con questi il codice decide se serve l'analisi profonda.
+                "personaggio": types.Schema(type=types.Type.BOOLEAN),
+                "logo_modificato": types.Schema(type=types.Type.BOOLEAN),
+                "resa": types.Schema(type=types.Type.STRING, enum=list(RENDERINGS)),
+                "piu_elementi": types.Schema(type=types.Type.BOOLEAN),
+                "confidenza_colori": types.Schema(type=types.Type.INTEGER),
+                "scritta_difficile": types.Schema(type=types.Type.ARRAY, items=types.Schema(
+                    type=types.Type.STRING, enum=list(TEXT_SIGNALS))),
                 **{name: types.Schema(type=types.Type.STRING) for name in
                    ("posizione", "grandezza", "tipo", "stile", "testo", "scena", "descrizione")},
                 "soggetti": types.Schema(type=types.Type.ARRAY, items=types.Schema(
@@ -2418,6 +2431,12 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
             generate = gemini_generate(api_key, model)
             result.update(with_second_pass(lambda: enrich_features_with_gemini(
                 conn, generate, limit=limit, download=download_image, check_generate=check).as_dict()))
+            # Loghi e grafiche di cui la foto o un tag parla ma che non sono stati salvati: si richiedono subito,
+            # prima di misure, colori e vettori. Una volta per foto.
+            if whole_catalog:
+                from trovai_pipeline.garment_details import recover_graphics
+
+                result.update(recover_graphics(conn, generate, download_image))
             # Grafiche senza misura (manca il riquadro della grafica o del capo): una seconda domanda SOLO per
             # quelle, poi il codice misura. Prima del controllo del colore e dei vettori dei ritagli.
             from trovai_pipeline.catalog_prints import locate_missing_boxes
@@ -2430,12 +2449,12 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
                 result.update(check_shop_against_photo(conn, check, download_image))
             # Vettori delle descrizioni delle stampe: sul sito ordinano le stampe che passano i filtri.
             result["vettori_stampe"] = _embed_prints(conn, secrets, limit)
-            # Colore dei loghi controllato sui pixel del ritaglio (seconda lettura solo se non coincide).
-            from trovai_pipeline.catalog_prints import check_logo_colors
-
+            # Tutto il resto in una volta sola: fatti mancanti, colori di loghi e grafiche, colori e dettagli del
+            # capo, secondi sguardi ai colori incerti, e chi va all'analisi profonda.
             if whole_catalog:
-                result.update(check_logo_colors(conn, download_image, gemini_logo_color_reread(api_key, model),
-                                                limit=limit))
+                from trovai_pipeline.garment_details import finish_reading
+
+                result.update(finish_reading(conn, api_key, model, download_image, limit=limit))
             # Le vecchie occasioni (catalog_occasions.py) non si leggono piu': il sito usa l'albero
             # delle facce. Di quel file restano il controllo con i vettori e la domanda di ricontrollo.
             # Facce (Gemini con testo e foto), controllo con i vettori, condizioni dalle caratteristiche.

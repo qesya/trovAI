@@ -73,6 +73,11 @@ def position_of(value: Any) -> str | None:
     return "altro"
 SIZES = ("piccola", "media", "grande")
 KINDS = ("disegno", "fotografia", "scritta", "grafica astratta")
+# Segnali di una scritta difficile da leggere (passo 2.2, decisione 1): fatti che si vedono, non un
+# giudizio del modello su se stesso. Con almeno uno la scritta va all'analisi profonda.
+# Com'e' disegnata una grafica: sagoma piatta (basta Gemini) o illustrazione (analisi profonda).
+RENDERINGS = ("piatta", "illustrata")
+TEXT_SIGNALS = ("carattere decorativo", "curva o deformata", "coperta o tagliata", "lettere incerte")
 
 # Albero di partenza: nodo -> (nodo sopra, sinonimi). Gemini aggiunge i nodi che mancano.
 # Niente colori ("rosa"), azioni o momenti (tramonto, notte): quelli ordinano soltanto.
@@ -708,12 +713,29 @@ def _save_logo(conn, product_id: int, item: Mapping[str, Any], technique: str | 
     size = measured_logo_size(ratio)
     conn.execute("""
         INSERT INTO catalog_product_logos (product_id, print_id, colori, grandezza, posizione, tecnica, riquadro, foto,
-                                           larghezza_relativa, grandezza_misurata, misura_mancante)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                           larghezza_relativa, grandezza_misurata, misura_mancante, logo_modificato,
+                                           resa, piu_elementi, confidenza_colori)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (product_id, print_id, graphic_colors(item.get("colori")), _choice(item.get("grandezza"), SIZES),
           position_of(item.get("posizione")), technique, box, number, ratio, size,
-          None if ratio is not None else missing))
+          None if ratio is not None else missing, *_complexity(item)))
     return size
+
+
+def _yes_no(value: Any) -> bool | None:
+    """Vero o falso detto da Gemini; None se non l'ha detto."""
+    return value if isinstance(value, bool) else None
+
+
+def percent(value: Any) -> int | None:
+    """Confidenza da 0 a 100; None se manca o e' fuori scala (True non e' un numero)."""
+    return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 100 else None
+
+
+def _complexity(item: Mapping[str, Any]) -> tuple[bool | None, str | None, bool | None, int | None]:
+    """logo_modificato, resa, piu_elementi, confidenza_colori: i fatti comuni a grafiche e loghi."""
+    return (_yes_no(item.get("logo_modificato")), _choice(item.get("resa"), RENDERINGS),
+            _yes_no(item.get("piu_elementi")), percent(item.get("confidenza_colori")))
 
 
 LABEL_WORDS = re.compile(r"\b(etichett|targhett|cartellin|label\b|hang ?tag)", re.IGNORECASE)
@@ -722,6 +744,12 @@ LABEL_WORDS = re.compile(r"\b(etichett|targhett|cartellin|label\b|hang ?tag)", r
 def is_label(item: Mapping[str, Any]) -> bool:
     """Etichetta, targhetta o cartellino: lo dice Gemini (etichetta) o la descrizione della grafica."""
     return item.get("etichetta") is True or bool(LABEL_WORDS.search(str(item.get("descrizione") or "")))
+
+
+def text_signals(value: Any) -> list[str]:
+    """Segnali di scritta difficile, solo quelli della lista (gli altri valori si scartano)."""
+    items = value if isinstance(value, list) else []
+    return [s for s in TEXT_SIGNALS if s in {comparable(v) for v in items if isinstance(v, str)}]
 
 
 def save_prints(conn, product_id: int, prints: Any, tree: dict[str, tuple[str | None, list[str]]],
@@ -812,13 +840,16 @@ def save_prints(conn, product_id: int, prints: Any, tree: dict[str, tuple[str | 
         print_id = conn.execute("""
             INSERT INTO catalog_product_prints (product_id, posizione, grandezza, tipo, stile, testo, scena,
                                                 descrizione, tecnica, del_marchio, colori, riquadro, foto,
-                                                larghezza_relativa, misura_mancante)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
+                                                larghezza_relativa, misura_mancante, personaggio, segnali_scritta,
+                                                logo_modificato, resa, piu_elementi, confidenza_colori)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
         """, (product_id, position_of(item.get("posizione")), _choice(item.get("grandezza"), SIZES),
               _choice(item.get("tipo"), KINDS), _short(item.get("stile"), 60), written,
               _short(item.get("scena"), 160), description or written or "grafica", technique, of_brand,
               graphic_colors(item.get("colori")), box, photo_number(item),
-              relative_width(item, box, garments), missing)).fetchone()[0]
+              relative_width(item, box, garments), missing,
+              _yes_no(item.get("personaggio")), text_signals(item.get("scritta_difficile")) if written else [],
+              *_complexity(item))).fetchone()[0]
         # Grandezza di ogni soggetto: il suo riquadro rispetto al capo; un soggetto solo vale quanto la grafica.
         whole = relative_width(item, box, garments)
         sizes = {key: relative_width(item, subject_boxes.get(key), garments) for key in direct}
@@ -925,10 +956,40 @@ def tree_for_prompt(tree: Mapping[str, tuple[str | None, list[str]]]) -> str:
                      for root in sorted(children.get(None, [])))
 
 
+def triage_facts_text() -> str:
+    """I fatti con cui il codice decide chi va all'analisi profonda: stesse parole nella lettura
+    completa e nella domanda breve per le grafiche lette prima (deep_analysis.read_missing_facts)."""
+    return f"""- personaggio: true se raffigura un personaggio (cartoni, fumetti, film, videogiochi, mascotte), una
+  persona famosa, un'opera d'arte, una copertina o un simbolo famoso riconoscibile; altrimenti false.
+  Il logo o il simbolo della marca del prodotto NON e' un personaggio, anche se e' famoso: false;
+- logo_modificato: solo per il logo della marca. true se e' DIVERSO dal logo originale: ridisegnato in un
+  altro stile (il coccodrillo Lacoste in stile giapponese), trasformato in un'illustrazione, deformato,
+  riempito da un'immagine o fuso in un disegno piu' grande. false se e' il logo di sempre, anche grande,
+  ripetuto, tono su tono, ricamato, in rilievo o di un altro colore. Se non conosci il logo originale o
+  non sei sicuro: true se il logo e' grande (circa un terzo della larghezza del capo o piu'), false se e'
+  piu' piccolo. Sempre false per quello che non e' il logo della marca;
+- scritta_difficile: per una scritta, quali di questi fatti si vedono: {", ".join(TEXT_SIGNALS)}
+  (carattere gotico, graffiti, corsivo intrecciato; lettere su una curva o deformate; scritta coperta da
+  pieghe o tagliata dalla foto; lettere che non leggi con sicurezza); vuoto se la scritta si legge bene
+  o se non c'e' una scritta;
+- resa: "piatta" se e' una sagoma, un contorno, un'icona o delle lettere a tinta piena (una stella, un cuore,
+  una freccia, la sagoma di un cavallo), di qualunque grandezza e con quanti colori vuoi; "illustrata" se ha
+  ombre, sfumature, volume, dettagli disegnati all'interno (pelo, squame, pieghe, espressione) o uno stile
+  artistico (manga, realistico, fotografico, graffiti, acquerello, vintage). Nel dubbio "illustrata";
+- piu_elementi: true se ci sono soggetti DIVERSI tra loro, una scena o uno sfondo disegnato; false se c'e' un
+  soggetto solo, anche ripetuto (tre stelle uguali), o solo una scritta. Nel dubbio true;
+- confidenza_colori: da 0 a 100, quanto sei sicuro dei colori della grafica che hai scritto, quanti che siano, e
+  di quanto sono chiari o scuri: vale il colore di cui sei MENO sicuro. Abbassala se la grafica e' troppo
+  piccola o sfocata, in ombra, con riflessi, o se un colore potrebbe essere un altro;"""
+
+
 def prints_prompt(tree: Mapping[str, tuple[str | None, list[str]]]) -> str:
     return f"""
 GRAFICHE: per ogni prodotto con una stampa, un ricamo, una toppa o un logo in vista, compila anche
-"stampe": una voce per ogni grafica messa SOPRA il tessuto (NON una fantasia che copre tutto il tessuto).
+"stampe": una voce per ogni grafica messa SOPRA il tessuto (NON una fantasia che copre tutto il tessuto:
+righe, quadri, fiori, motivi). ECCEZIONE: il nome, la sigla o il simbolo DEL MARCHIO ripetuto su tutto il capo
+(monogramma, scritta in diagonale), anche tono su tono, tessuto o in rilievo, E' un logo: UNA voce sola per tutte le
+ripetizioni, del_marchio true, posizione "fronte intero", grandezza "grande", riquadro di tutta la zona coperta.
 Due grafiche staccate (una davanti e una dietro, o due disegni separati sullo stesso lato) sono due voci;
 una sola scena con piu' soggetti (un bambino che gioca a pallone) e' una voce sola. Campi:
 - tecnica: {", ".join(TECHNIQUES)} (stampata sul tessuto, ricamata con il filo cucito sopra, applicata
@@ -950,6 +1011,7 @@ una sola scena con piu' soggetti (un bambino che gioca a pallone) e' una voce so
 - posizione: {", ".join(POSITIONS)}; grandezza: {", ".join(SIZES)}; tipo: {", ".join(KINDS)};
 - stile: poche parole (cartone, realistico, vintage, minimal, acquerello...);
 - testo: le parole scritte nella grafica, esatte; vuoto se non ce ne sono;
+{triage_facts_text()}
 - scena: cosa succede o quando, in breve ("gioca a calcio", "al tramonto"); vuoto se non serve;
 - descrizione: una frase in italiano con tutto quello che la grafica raffigura;
 - colori: i colori della grafica (per un logo: i colori del logo), dal piu' presente, con questi nomi:
@@ -1132,10 +1194,10 @@ def logo_pixel_colors(data: bytes, box: list[int]) -> list[str]:
     return logo_pixels(data, box)[0]
 
 
-def logo_pixels(data: bytes, box: list[int]) -> tuple[list[str], str]:
-    """Colori del logo nel ritaglio, dal piu' presente: il colore del bordo del ritaglio e' il fondo
-    (il capo attorno al logo) e non conta; restano i colori che coprono almeno il 15% del logo. Un logo
-    dello stesso colore del capo (tono su tono) restituisce il colore del fondo."""
+def graphic_pixels(data: bytes, box: list[int]) -> tuple[dict[str, float], str]:
+    """Quote (0-1) dei colori della grafica nel ritaglio, dal piu' presente, e colore del fondo: quello del bordo
+    del ritaglio, cioe' il capo attorno, che non conta. Una grafica dello stesso colore del capo (tono su tono)
+    restituisce solo il colore del fondo."""
     import io
 
     from PIL import Image
@@ -1150,9 +1212,31 @@ def logo_pixels(data: bytes, box: list[int]) -> tuple[list[str], str]:
     logo = [color for color in inner if color != background]
     # Un logo sottile occupa poco del riquadro: bastano pochi pixel diversi dal fondo.
     if len(logo) < 0.02 * len(inner):
-        return [background], background
+        return {background: 1.0}, background
     shares = {color: logo.count(color) / len(logo) for color in set(logo)}
-    return [c for c, share in sorted(shares.items(), key=lambda item: -item[1]) if share >= MIN_LOGO_COLOR_SHARE], background
+    return dict(sorted(shares.items(), key=lambda item: -item[1])), background
+
+
+def logo_pixels(data: bytes, box: list[int]) -> tuple[list[str], str]:
+    """Colori che coprono almeno il 15% della grafica, dal piu' presente, e colore del fondo."""
+    shares, background = graphic_pixels(data, box)
+    return [color for color, share in shares.items() if share >= MIN_LOGO_COLOR_SHARE], background
+
+
+# Un colore detto da Gemini "c'e'" se si trova almeno in questa parte dei pixel della grafica.
+MIN_SEEN_COLOR_SHARE = 0.03
+
+
+def doubtful_colors(said: Iterable[str], shares: Mapping[str, float], background: str) -> list[str]:
+    """Colori su cui Gemini e i pixel non sono d'accordo, nei due sensi: detti e non visti, oppure ben visibili
+    (almeno il 15%, come i colori secondari del capo) e non detti. I colori simili valgono come uguali; quello
+    del tessuto attorno non si giudica: dai pixel non si distingue dal capo."""
+    said = list(said)
+    present = [color for color, share in shares.items() if share >= MIN_SEEN_COLOR_SHARE]
+    out = [f"{color}: detto da Gemini, non visto nei pixel" for color in said
+           if not pixels_agree(color, [*present, background])]
+    return out + [f"{color}: visto nei pixel, non detto da Gemini" for color, share in shares.items()
+                  if share >= MIN_LOGO_COLOR_SHARE and not pixels_agree(color, [*said, background])]
 
 
 def logo_color_prompt() -> str:
@@ -1331,7 +1415,7 @@ def locate_missing_boxes(conn, generate: Callable[..., str], download: Callable[
                         conn.execute("UPDATE catalog_product_prints SET misura_mancante = ? WHERE id = ?", (missing, row_id))
                     else:
                         conn.execute("UPDATE catalog_product_prints SET riquadro = ?, foto = ?, larghezza_relativa = ?, "
-                                     "misura_mancante = ? WHERE id = ?",
+                                     "misura_mancante = ?, colori_dubbi = NULL WHERE id = ?",
                                      (box, number, ratio, None if ratio is not None else missing, row_id))
                     asked = item.get("soggetti_senza_riquadro", [])
                     direct = [r[0] for r in conn.execute(
@@ -1350,7 +1434,8 @@ def locate_missing_boxes(conn, generate: Callable[..., str], download: Callable[
                         conn.execute("UPDATE catalog_product_logos SET misura_mancante = ? WHERE id = ?", (missing, logo_id))
                         continue
                     conn.execute("UPDATE catalog_product_logos SET riquadro = ?, foto = ?, larghezza_relativa = ?, "
-                                 "grandezza_misurata = ?, misura_mancante = ?, colore_controllo = NULL WHERE id = ?",
+                                 "grandezza_misurata = ?, misura_mancante = ?, colore_controllo = NULL, "
+                                 "colori_dubbi = NULL WHERE id = ?",
                                  (box, number, ratio, measured_logo_size(ratio), None if ratio is not None else missing,
                                   logo_id))
         conn.commit()
@@ -1401,7 +1486,39 @@ def check_logo_colors(conn, download: Callable[[str], tuple[bytes, str]],
             final = [c for c in final if c != background]  # il tessuto attorno al logo non e' il logo
         stats["colori_confermati" if verdict == "confermato" else "colori_incerti"] += 1
         conn.execute("UPDATE catalog_product_logos SET colori = ?, colori_pixel = ?, colore_controllo = ?, "
-                     "controllo_versione = ? WHERE id = ?", (final, seen, verdict, LOGO_CHECK_VERSION, logo_id))
+                     "controllo_versione = ?, colori_dubbi = NULL WHERE id = ?", (final, seen, verdict, LOGO_CHECK_VERSION, logo_id))
+    conn.commit()
+    return stats
+
+
+def check_graphic_colors(conn, download: Callable[[str], tuple[bytes, str]], *, limit: int = 0) -> dict[str, int]:
+    """Confronta TUTTI i colori di disegni, scritte e loghi con i pixel del ritaglio e salva quelli in dubbio in
+    colori_dubbi (vuoto: tutti confermati; NULL: non ancora controllati). Solo pixel, nessuna chiamata. Non cambia
+    i colori ne' colore_controllo dei loghi, che il sito usa per la ricerca: un dubbio serve solo a mandare il
+    prodotto all'analisi profonda."""
+    stats = {"grafiche_controllate": 0, "colori_grafiche_dubbi": 0}
+    rows = conn.execute("""
+        SELECT 'catalog_product_prints', id, product_id, riquadro, foto, colori FROM catalog_product_prints
+        WHERE riquadro IS NOT NULL AND cardinality(colori) > 0 AND colori_dubbi IS NULL
+        UNION ALL
+        SELECT 'catalog_product_logos', id, product_id, riquadro, foto, colori FROM catalog_product_logos
+        WHERE print_id IS NULL AND riquadro IS NOT NULL AND cardinality(colori) > 0 AND colori_dubbi IS NULL
+        ORDER BY 3, 1, 2
+    """).fetchall()
+    photos = _PhotoCache(conn, download)
+    for table, row_id, product_id, box, number, colors in rows[:limit] if limit > 0 else rows:
+        conn.commit()  # nessuna transazione aperta durante l'attesa
+        photo = photos.get(int(product_id), int(number or 1))
+        if photo is None:
+            continue
+        try:
+            doubts = doubtful_colors(colors, *graphic_pixels(photo[0], list(box)))
+        except Exception as exc:
+            print(f"Colori della grafica {row_id} non controllati: {str(exc)[:120]}")
+            continue
+        stats["grafiche_controllate"] += 1
+        stats["colori_grafiche_dubbi"] += bool(doubts)
+        conn.execute(f"UPDATE {table} SET colori_dubbi = ? WHERE id = ?", (doubts, row_id))
     conn.commit()
     return stats
 

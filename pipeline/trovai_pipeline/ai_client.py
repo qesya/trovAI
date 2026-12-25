@@ -17,7 +17,8 @@ del client Gemini (``client.models.generate_content(model=..., contents=..., con
 ``client.models.embed_content(...)``): prompt e lettura della risposta dei vari punti non cambiano.
 
 Configurazione (tutte facoltative, valori predefiniti in ``AI_DEFAULTS``):
-  IA_FORNITORE                fornitore (oggi: gemini)
+  IA_FORNITORE                fornitore (gemini, openai)
+  IA_FORNITORE_<PUNTO>        fornitore di un punto (es. IA_FORNITORE_PROFONDA=openai, con OPENAI_API_KEY)
   IA_MODELLO                  modello di generazione predefinito
   IA_MODELLO_<PUNTO>          modello per un punto (es. IA_MODELLO_FOTO, IA_MODELLO_CARATTERISTICHE)
   IA_MODELLO_VETTORI          modello dei vettori (cambiarlo vuol dire ricalcolare il catalogo)
@@ -82,6 +83,11 @@ class AISettings:
     @property
     def provider(self) -> str:
         return self.get("IA_FORNITORE").lower()
+
+    def provider_for(self, point: str) -> str:
+        """Fornitore di un punto: IA_FORNITORE_<PUNTO> (es. IA_FORNITORE_PROFONDA=openai), poi quello generale."""
+        own = str(self.values.get(f"IA_FORNITORE_{point.upper()}", "") or "").strip()
+        return (own or self.provider).lower()
 
     @property
     def default_model(self) -> str:
@@ -174,7 +180,8 @@ def classify(error: BaseException) -> tuple[str, str]:
     text = f"{type(error).__name__} {error}"
     low = text.lower()
     if "429" in text or "resource_exhausted" in low:
-        if re.search(r"per ?day|perday|daily", low) or re.search(r"limit:\s*0\b", low):
+        if re.search(r"per ?day|perday|daily", low) or re.search(r"limit:\s*0\b", low) \
+                or "insufficient_quota" in low:  # OpenAI: credito finito, riprovare non serve
             return "429 quota del giorno finita o non inclusa nel piano", NOT_RETRIED
         if retry_hint(error) is None and "quota exceeded for metric" not in low:
             # Nessuna attesa indicata (es. ricerca Google non inclusa nel piano gratuito): un solo
@@ -306,7 +313,115 @@ class GeminiProvider:
                                                  config=self._with_timeout(config, timeout, "embed"))
 
 
-PROVIDERS: dict[str, Callable[[str], Provider]] = {"gemini": GeminiProvider}
+def _json_schema(node: Any) -> Any:
+    """Schema in stile Gemini/OpenAPI (OBJECT, ARRAY, STRING... e nullable) -> JSON Schema."""
+    if isinstance(node, list):
+        return [_json_schema(n) for n in node]
+    if not isinstance(node, Mapping):
+        return node
+    out: dict[str, Any] = {}
+    for key, value in node.items():
+        if key == "type":
+            kind = str(getattr(value, "value", value)).upper().replace("TYPE.", "").lower()
+            out["type"] = [kind, "null"] if node.get("nullable") else kind
+        elif key == "nullable":
+            continue
+        elif key == "properties":
+            out["properties"] = {k: _json_schema(v) for k, v in value.items()}
+        elif key in ("items", "any_of", "anyOf"):
+            out["anyOf" if key != "items" else "items"] = _json_schema(value)
+        else:
+            out[key] = value
+    return out
+
+
+def _openai_input(contents: Any) -> list[dict[str, Any]]:
+    """Contenuto in stile Gemini (testo, parti con le foto, Content) -> input della Responses API."""
+    import base64
+
+    parts: list[dict[str, Any]] = []
+
+    def add(item: Any) -> None:
+        if item is None:
+            return
+        if isinstance(item, str):
+            parts.append({"type": "input_text", "text": item})
+            return
+        if isinstance(item, (list, tuple)):
+            for sub in item:
+                add(sub)
+            return
+        nested = getattr(item, "parts", None)
+        if nested is not None:  # types.Content
+            add(list(nested))
+            return
+        text = getattr(item, "text", None)
+        inline = getattr(item, "inline_data", None)
+        if inline is not None and getattr(inline, "data", None):
+            data = inline.data if isinstance(inline.data, bytes) else bytes(inline.data)
+            mime = getattr(inline, "mime_type", None) or "image/jpeg"
+            parts.append({"type": "input_image", "image_url": f"data:{mime};base64,{base64.b64encode(data).decode()}"})
+        elif text:
+            parts.append({"type": "input_text", "text": text})
+
+    add(contents)
+    return [{"role": "user", "content": parts}]
+
+
+class _OpenAIReply:
+    """Risposta della Responses API con la stessa forma di quella di Gemini (text, candidates,
+    usage_metadata): il client unico la controlla allo stesso modo."""
+
+    def __init__(self, response: Any):
+        self.text = getattr(response, "output_text", "") or ""
+        details = getattr(response, "incomplete_details", None)
+        reason = str(getattr(details, "reason", "") or "")
+        finish = "MAX_TOKENS" if reason == "max_output_tokens" else "SAFETY" if reason == "content_filter" else "STOP"
+        self.candidates = [type("Candidate", (), {"finish_reason": finish})()]
+        self.prompt_feedback = None
+        usage = getattr(response, "usage", None)
+        self.usage_metadata = type("Usage", (), {
+            "prompt_token_count": getattr(usage, "input_tokens", 0) or 0,
+            "candidates_token_count": getattr(usage, "output_tokens", 0) or 0,
+        })()
+
+
+class OpenAIProvider:
+    """OpenAI (Responses API): per il modello forte dell'analisi profonda (es. gpt-6.3-astra), con
+    foto, risposta JSON a schema e tempo massimo. Niente vettori: quelli hanno il loro fornitore."""
+
+    def __init__(self, api_key: str, client: Any = None):
+        if client is None:
+            from openai import OpenAI
+
+            client = OpenAI(api_key=api_key)
+        self._client = client
+
+    def generate(self, *, model: str, contents: Any, config: Any, timeout: float) -> Any:
+        options = _schema_dict(config) if config is not None and not isinstance(config, dict) else dict(config or {})
+        request: dict[str, Any] = {"model": model, "input": _openai_input(contents), "timeout": timeout}
+        if options.get("system_instruction"):
+            request["instructions"] = str(options["system_instruction"])
+        if options.get("max_output_tokens"):
+            request["max_output_tokens"] = int(options["max_output_tokens"])
+        if options.get("temperature") is not None:
+            request["temperature"] = float(options["temperature"])
+        schema = _schema_dict(options.get("response_schema")) if options.get("response_schema") is not None else None
+        if schema:
+            request["text"] = {"format": {"type": "json_schema", "name": "risposta", "schema": _json_schema(schema),
+                                          "strict": False}}
+        elif options.get("response_mime_type") == "application/json":
+            request["text"] = {"format": {"type": "json_object"}}
+        return _OpenAIReply(self._client.responses.create(**request))
+
+    def embed(self, *, model: str, contents: Any, config: Any, timeout: float) -> Any:
+        raise AIError("fornitore senza vettori", EMBEDDING_POINT, model, 0,
+                      "OpenAI qui serve solo per l'analisi profonda: i vettori hanno il loro fornitore.")
+
+
+PROVIDERS: dict[str, Callable[[str], Provider]] = {"gemini": GeminiProvider, "openai": OpenAIProvider}
+# Chiave di ogni fornitore nel .env (Gemini la passa chi chiama, come oggi).
+PROVIDER_KEYS = {"openai": "OPENAI_API_KEY"}
 
 
 # ---------------------------------------------------------------------------- schema -> pydantic
@@ -584,9 +699,15 @@ def ai_client(point: str, api_key: str, *, settings: AISettings | None = None,
     """Client per un punto di chiamata (es. "foto", "caratteristiche", "vettori")."""
     settings = settings or ai_settings()
     if provider is None:
-        factory = PROVIDERS.get(settings.provider)
+        chosen = settings.provider_for(point)
+        factory = PROVIDERS.get(chosen)
         if factory is None:
             raise AIError("fornitore sconosciuto", point, "-", 0,
-                          f"IA_FORNITORE={settings.provider} non e' tra quelli disponibili: {', '.join(PROVIDERS)}")
+                          f"IA_FORNITORE={chosen} non e' tra quelli disponibili: {', '.join(PROVIDERS)}")
+        if chosen in PROVIDER_KEYS:
+            api_key = str(settings.values.get(PROVIDER_KEYS[chosen], "") or "").strip()
+            if not api_key:
+                raise AIError("chiave mancante", point, settings.model_for(point), 0,
+                              f"Manca {PROVIDER_KEYS[chosen]} nel .env per il fornitore {chosen}.")
         provider = factory(api_key)
     return AIClient(point, provider, settings, **options)

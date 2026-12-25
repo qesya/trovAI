@@ -783,6 +783,25 @@ def test_eval_checks_report_reads_everything(jackets):
     assert "Prodotti non ancora letti da Gemini per le caratteristiche\n  0" in text
 
 
+def test_eval_checks_exports_the_catalog_without_vectors(jackets):
+    from trovai_pipeline.eval_checks import export_catalog
+
+    with connect_database(jackets) as conn:
+        conn.execute("INSERT INTO catalog_product_features (product_id, feature, source, confidence) "
+                     "SELECT id, 'impermeabile', 'foto', 'alta' FROM catalog_products WHERE source_title = 'Giacca Rain'")
+        data = export_catalog(conn)
+        conn.rollback()
+    offers = {o["title"]: o for o in data["offerte"]}
+    assert set(offers) == {"Giacca Rain", "Giacca Field"}
+    rain = offers["Giacca Rain"]
+    assert rain["brand"].lower() == "k-way"
+    features = {f["feature"]: f for f in rain["prodotto"]["catalog_product_features"]}
+    assert {"source": "foto", "confidence": "alta"}.items() <= features["impermeabile"].items()
+    assert not any("embedding" in key for offer in data["offerte"] for key in offer)
+    import json as _json
+    _json.dumps(data, default=str)  # si salva in JSON
+
+
 def test_heavy_photos_are_shrunk_and_counted(jackets):
     import io
     import os

@@ -38,10 +38,24 @@ quale il secondo modello andrebbe collegato due volte. Ogni punto indica la fase
   - per le scritte: carattere decorativo (gotico, graffiti, corsivo intrecciato), scritta curva o
     deformata, coperta da pieghe o tagliata dalla foto, lettere lette senza sicurezza.
 - **Decide il codice** chi passa al modello forte (regola in config, non nel prompt):
-  - ogni disegno con soggetti → modello forte;
-  - scritte: solo quelle complesse (basta uno dei segnali sopra) → modello forte; le scritte
-    semplici e leggibili restano alla prima lettura;
-  - restano alla prima lettura anche il logo semplice della marca e le fantasie su tutto il capo;
+  - **conta la complessità, non la grandezza né il numero di colori** (deciso il 25/12, sostituisce le regole
+    del 24/12). Basta un sì per andare al modello forte: è un'illustrazione (ombre, dettagli interni, stile
+    manga o realistico) e non una sagoma piatta; ha soggetti diversi, una scena o uno sfondo; raffigura un
+    personaggio o un'opera; la scritta è decorativa, deformata, coperta o poco leggibile; il logo è diverso
+    dall'originale (il coccodrillo Lacoste in stile giapponese). Nel dubbio → modello forte;
+  - restano al modello economico, che ne dice comunque forma, colori e tecnica: le sagome semplici (le tre
+    stelle ricamate Laneus), le scritte che si leggono bene con quanti colori vogliono, il logo originale
+    anche famoso, le fantasie su tutto il capo. A un logo originale **grande** si fanno le stesse domande, e
+    più loghi grandi sullo stesso capo (zaini Sprayground) contano come grafica complessa;
+  - in una **sagoma piatta** gli "elementi diversi" li conta il codice sui soggetti salvati: Gemini risponde "più
+    elementi" anche per tre stelle uguali;
+  - va al modello forte anche una grafica che Gemini vede ma non riesce a leggere (foto giudicata non utile);
+  - **un colore o una tonalità incerti, da soli, NON mandano al modello forte** (deciso il 25/12 dopo la prova
+    vera, perché costa troppo: sostituisce la regola della mattina). Sotto 85 su 100, o se i pixel non sono
+    d'accordo, o se negozio e foto danno colori lontani, **Gemini guarda una seconda volta** (ritaglio
+    ingrandito per loghi e grafiche, foto intera per il capo) senza sapere cosa aveva detto. Se conferma con
+    almeno 85 il colore è sicuro; altrimenti resta **incerto**, senza cambiare il dato.
+    `IA_PROFONDA_COLORI=si` nel `.env` manda di nuovo al modello forte quelli ancora incerti;
   - si parte largo; poi, confrontando le due letture su `trovai_eval`, si restringe dove il
     modello economico dà gli stessi risultati (meno costo).
 - **Modello forte**: candidato GPT-6.3 Astra (OpenAI, `gpt-6.3-astra`, uscito l'11/12/2026; circa
@@ -50,6 +64,15 @@ quale il secondo modello andrebbe collegato due volte. Ogni punto indica la fase
   anche la prima lettura passa dal client unico e il suo fornitore si cambia da config.
 
 ### 2. Cosa riceve e cosa restituisce il modello forte (Fase 3)
+- **Rianalizza tutto il prodotto, non solo la grafica** (deciso il 25/12/2026): colori principali e secondari con
+  tonalità e confidenza, tutti i dettagli piccoli dell'elenco 5i, tutte le grafiche, i loghi e le scritte (5h).
+  Riceve anche titolo e descrizione del negozio. Poi si ricalcolano il vettore della descrizione, quello di ogni
+  ritaglio e quello della foto, con il modello di vettori di produzione (1.6): **ordinano, non filtrano**.
+- **Stessa scheda, un solo autore** (ribadito il 25/12/2026): la scheda completa del prodotto (colori, dettagli con i loro
+  colori, grafiche, soggetti, scritte) la compila **Gemini per i prodotti semplici, il modello forte per quelli complessi**,
+  con gli stessi campi e le stesse tabelle. Finché il modello forte non è attivo, i complessi hanno la scheda provvisoria di
+  Gemini. Quando è attivo (Fase 3), Gemini legge dei complessi solo quello che serve a riconoscerli (triage) e **non**
+  compila dettagli e schede: niente lavoro pagato due volte. Se il modello forte fallisce, la compila Gemini.
 - Riceve, nella stessa chiamata (aggiornato il 19/12/2026), **la foto intera del capo** (tutte
   le foto utili; può essere ridotta, serve per il contesto: dov'è la grafica sul capo) **e i
   ritagli ad alta risoluzione di ogni grafica**, presi dalla foto originale con i riquadri della
@@ -181,6 +204,13 @@ quale il secondo modello andrebbe collegato due volte. Ogni punto indica la fase
 - "logo sul petto" → tutti e tre; "logo sul petto a sinistra" → solo quelli a sinistra; se non ce
   ne sono, pulsante "Sì" senza IA "Vuoi vedere anche quelli sul petto?".
 - L'IA salva sempre la posizione più precisa che vede; se il lato non si vede, resta la generale.
+- **Mai filtrabili** (ribadito il 20/12/2026): quello che indossando non si vede (soletta,
+  sottopiede, fodera, colletto interno) ed etichette, targhette, cartellini del negozio o del
+  marchio, anche cuciti fuori. Non si salvano né come logo né come grafica (già così nel codice:
+  posizione "interno" ed etichette scartate in `catalog_prints`).
+- **Fonti**: solo la foto del feed (scaricata a grandezza piena dall'indirizzo originale che il
+  feed contiene, non la miniatura 200×200) e la scheda del negozio. Un dettaglio che la foto del
+  feed non mostra non si può filtrare (es. l'albero Timberland con la foto presa dall'alto).
 
 ### 5f. Tecniche delle grafiche ad albero (deciso il 19/12/2026)
 - 5 tecniche base (come oggi): stampata, ricamata, applicata, tessuta (jacquard, intarsio),
@@ -227,6 +257,64 @@ JSON lo costruisce la funzione unica (passo 1.4) dagli elenchi del database: nie
   soggetto gatto, verde/oliva, grafica sulla schiena; "cielo stellato blu navy" → soggetto di
   sfondo, blu/navy/scuro. A zero risultati i pulsanti "Sì" senza IA allargano un passo alla volta
   (altri verdi, altre posizioni…), mai da soli.
+
+### 5i. Colori secondari e dettagli del capo (deciso il 25/12/2026; dati nel passo 2.3, ricerca più avanti)
+- **Colori principali e secondari**: ognuno con la sua tonalità e la sua confidenza. Colore o tonalità sotto
+  85 → secondo sguardo di Gemini, poi "incerto" (decisione 1). Secondario = almeno il 15% della superficie visibile (confermato).
+- **Colore diverso da quello del negozio** (25/12, prova sul catalogo): Gemini dà quasi sempre 90-95, quindi la confidenza
+  da sola non basta. Se il colore principale non è tra quelli del negozio, Gemini lo riguarda nello stesso passaggio senza
+  sapere cosa aveva detto: se conferma è sicuro, altrimenti "incerto". Il colore letto non cambia. Non manda al modello forte.
+- **Foto che mostra solo un pezzo** (trolley di cui si vedono solo le ruote): se almeno metà dei dettagli "non si vede", la
+  foto non è utile e i colori restano "incerti".
+- **Dettagli visibili da fuori quando il capo è indossato**: si salvano tutti, con colore, tonalità, confidenza
+  e, se si vede, finitura o materiale (zip dorata, bottoni di legno). Mai etichette, soletta, fodera interna.
+- Colore incerto di un dettaglio piccolo → si salva come **incerto** e non manda il prodotto al modello forte.
+  Un dettaglio da almeno il 15% del capo (maniche di un altro colore) conta anche come colore secondario:
+  lì vale la regola dell'85. Nei prodotti che vanno al modello forte per la grafica, i dettagli li rilegge lui.
+- **Il colore del capo c'è sempre** (25/12), con tonalità e confidenza: foto brutta → la risposta migliore, segnata
+  "incerto"; nessun colore dalla foto → quello del negozio, "incerto". Mai vuoto.
+- **Ogni voce dell'elenco ha sempre una risposta** (25/12): i dati, oppure NULL con il motivo ("non c'è" o "non si vede").
+- **Multicolore** (deciso il 25/12) = capo con i **colori mischiati**, dove uno può prevalere: almeno tre colori diversi, e
+  quelli oltre al prevalente coprono insieme almeno un terzo del capo (nero 60, blu 20, giallo 20 sì; nero 90 con due
+  dettagli no; solo nero, bianco e grigio no). I colori solo di suola, lacci, fibbie e simili non contano; se il negozio
+  scrive "multicolore" bastano due colori. Si salvano tutti i colori da almeno il 5% con la loro quota; il primo è
+  quello che **prevale**. Il codice ricava, per ogni capo, la **temperatura** (calda, fredda, neutra, mista; tabella
+  `color_temperatures`, modificabile; neutra se caldi e freddi sono meno di un terzo) e il **tono d'insieme** (chiaro, medio, scuro), senza chiamate.
+  Ricerca (Fase 4): "multicolore dai toni freddi", "multicolore chiaro", "multicolore dove prevale il rosso" → filtri.
+- **Tutto in una volta sola** (deciso il 25/12): secondi sguardi, loghi non salvati, risposte incomplete e fatti mancanti si
+  chiedono da soli nello stesso passaggio, sia nella pipeline normale sia nel comando. Chi non risponde si richiede
+  subito, in gruppi più piccoli (8, 4, 1). L'utente non deve lanciare altre letture.
+- **Logo o grafica visti ma non salvati** (Diesel S-Kinny): il codice se ne accorge e lo richiede a Gemini.
+- **Marchio ripetuto su tutto il capo** (25/12, "DIESEL" nero su nero sulla S-Kinny): è **un logo solo**, grande, posizione
+  "fronte intero", anche tono su tono. Righe, quadri, fiori e motivi restano fantasie. Resta a Gemini se il logo è quello originale.
+- **Pixel contro Gemini**: si decide con Astra (set oro 2.1). Fino ad allora i pixel restano solo un campanello d'allarme.
+- I dettagli non sono colori del capo: una zip dorata non rende gialla una giacca.
+- "Non si vede" (la foto non mostra la suola) è diverso da "non c'è": "non c'è" solo se la zona si vede tutta. Se un'altra
+  foto dello stesso modello (anche di un altro colore) mostra il dettaglio, diventa "non si vede" (25/12, borsa North Face).
+- Se la foto è utile lo dice **questa** lettura (`foto_utile`), non il giudizio vecchio (25/12).
+- **Elenco chiuso nel database, diverso per tipo di prodotto**, con i sinonimi (stringhe = lacci). Un dettaglio
+  fuori elenco va tra quelli da approvare. Loghi e grafiche restano nelle loro tabelle.
+
+| Tipo di prodotto | Dettagli |
+| --- | --- |
+| sneakers, scarpe, scarpe da barca | suola, intersuola, lacci, occhielli, linguetta, punta, tallone, strappi, cuciture |
+| mocassini, ballerine | suola, tacco, punta, fiocco o nappine, morsetto, cinturino, cuciture |
+| stivali | suola, tacco, lacci, occhielli, zip, fibbie, elastico laterale, bordo in pelo |
+| sandali, ciabatte | suola, zeppa o tacco, fasce, cinturini, fibbie, strappi |
+| felpe, giacche, cappotti, gilet, cardigan | zip, bottoni, cappuccio, coulisse, colletto, maniche, polsini, tasche, orlo, cintura, bordo in pelo, cuciture |
+| camicie, polo | bottoni, colletto, polsini, taschino, bordi, cuciture |
+| magliette, top, maglioni | bordo del collo, maniche, polsini, orlo, taschino, spalline, cuciture |
+| jeans, pantaloni, pantaloncini, leggings | bottone, zip, rivetti, coulisse, elastico in vita, tasche, banda laterale, risvolto, cuciture |
+| tute | quelli di felpe e di pantaloni |
+| abiti, gonne | zip, bottoni, cintura, spalline, colletto, maniche, fiocco, pizzo, bordi |
+| borse, zaini, valigie | manici, tracolla o spallacci, zip, tiretti, fibbie, tasche esterne, bordi, borchie, catena, ruote, manico telescopico |
+| portafogli | zip, bottone automatico, bordi, laccetto, catena, cuciture |
+| cinture | fibbia, passante, borchie, bordi, cuciture |
+| cappelli | visiera, risvolto, pompon, nastro, chiusura dietro, bottoncino in cima, cuciture |
+| occhiali | montatura, lenti, aste, ponte |
+| gioielli | metallo, pietre, perle, catena, ciondolo, chiusura |
+| intimo, costumi, calze, pigiami | elastico, bordi, spalline, laccetti, bottoni, punta e tallone (calze) |
+| tutto il resto (guanti…) | zip, bottoni, fibbie, bordi, cuciture |
 
 ### 6. Punti ancora da decidere
 - ~~Occasioni~~ → deciso il 19/12/2026, vedi 5c.
@@ -1118,13 +1206,44 @@ Schema (versione testo del disegno nel documento originale):
 
 Le frecce tratteggiate a destra sono il lavoro per uscire da Google: il ricalcolo dei vettori blocca la fase 3, la verifica legale blocca il lancio. Le date dipendono dal tempo che hai a disposizione: le fasi sono in ordine, non in scala.
 
+### Stato dei lavori (aggiornato al 25/12/2026)
+
+| Passo | Cosa | Stato |
+| --- | --- | --- |
+| 0 | Stabilità: client unico per l'IA (fornitore da config), diagnosi, `--solo-falliti`, sito sempre su quando Gemini non risponde (domande semplici a parole, le altre "riprova"), pool del database che non cade | Fatto (17-19/12) |
+| 1.1 | Albero dei colori nel database (`color_vocabulary`), letto da pipeline e sito | Fatto (19/12) |
+| 1.2 | Vocabolari delle grafiche (posizione con lato, tecnica, finitura, stile artistico, stile scritta), sinonimi degli stili, livelli delle occasioni, calore 1-5 | Fatto (19/12) |
+| 1.3 | Albero dei soggetti da 85 a 202 nodi, colonne per colori/ruolo/riquadro dei soggetti, tabella delle scritte, vista "nodi aggiunti" | Fatto (19/12) |
+| 1.4 | Colori: istruzioni e schema di Gemini dall'albero del database (sito e pipeline), sfumature dei prodotti, colori madre fissi, tonalità sempre obbligatoria, `color_word` | Fatto (20/12) |
+| 1.5 | 30 domande nuove (`queries-nuove.json`, `npm run eval -- --domande nuove`) | Fatto (20/12), punto di partenza misurato |
+| 1.6 | Binario produzione: confrontare i modelli di vettori (Clipstral, SigLIP 2 contro Gemini) | **In sospeso** (deciso il 20/12): codice pronto (`vector_compare`, `IA_FORNITORE_VETTORI=locale`), il confronto si fa **prima di iniziare la Fase 3** |
+| 2.1 | Set oro | **In sospeso** (20/12): si fa con il modello forte come riferimento e tuoi controlli solo sui disaccordi, quando ci sara' la chiave di Astra |
+| 2.2 | Triage con fatti verificabili e infrastruttura per Astra (`catalog_deep_analysis`, fornitore OpenAI per punto, regola nel .env) | Fatto (20/12); elenco dei prodotti aggiunto il 24/12: dal 25/12 conta solo la complessità; il colore incerto lo riguarda Gemini. Da 23 a 6 su 98, confermato sul PC il 25/12 |
+| 2.3 | Colori secondari con tonalità e confidenza, dettagli per tipo di prodotto, loghi visti ma non salvati (`garment_details.py`) | Codice fatto (25/12), riletture automatiche e regola del multicolore comprese; prima prova vera su 8 prodotti il 25/12, corretti foto utile e "non c'è"; seconda prova su tutto il catalogo (100 foto): corretti colori diversi dal negozio, falsi multicolore sulle scarpe, foto parziali e contraddizioni tra dettagli. Confermato sul PC il 25/12: 100 foto, 2 colori principali incerti (26, 104) più il trolley 79 |
+| 2.3b | Scheda completa delle grafiche anche per i capi semplici (`graphic_cards.py`), poi una sola rilettura del catalogo | Codice fatto e provato sul catalogo (25/12); al terzo tentativo si salva la scheda con quello che c'è, il resto NULL; confermato sul PC il 25/12, compreso il marchio ripetuto su tutta la camicia Diesel (84) |
+| 2.4-2.8 | Vedi i passi della Fase 2 | Da fare |
+| 3-6 | Vedi sotto | Da fare |
+
+Eval principale dopo la 1.4 (105 domande): precisione primi 5 95%, atteso nei primi 5 99%, MRR 0,98,
+impossibili 100%, sbagliate 2 (C19, C20: dati del catalogo). Senza Gemini: 62 rimandate, 0 sbagliate.
+
+Punto di partenza delle 30 domande nuove (20/12): impossibili corrette 60%, regole giuste 33%,
+descrittive con l'atteso nei primi 5 63%. Cosa manca e in che fase arriva:
+- colore del soggetto separato da quello del capo ("maglietta con un cuore bianco"), posizione
+  precisa del logo ("sulla schiena", "sulla punta"), personaggi, scritte ripetute → Fase 3;
+- Gemini che stringe troppo i filtri ("giacca per la neve" con occasione sci, "ricamo sul petto"
+  letto come logo, "vestito lungo da sera" senza categoria, "smoking") → Fase 4;
+- occasioni "va bene" oltre a "perfetto" ("maglioni da ufficio" senza il dolcevita, "vestiti per
+  la palestra" vuoto) → Fase 2 (dati) e Fase 4 (sito);
+- dati del catalogo: l'accappatoio Ralph Lauren è classificato come cintura.
+
 ### Fase 1 — Vocabolari e valutazione
 
-- [ ] Estendere `feature_vocabulary` con occasioni, stagione, posizioni, tecniche, stili artistici
-- [ ] Creare `subject_vocabulary` con almeno 150 soggetti e i loro sinonimi
-- [ ] Funzione unica che legge le liste per prompt e schemi JSON (Python e TypeScript)
-- [ ] Aggiungere 30 domande all’eval (10 occasioni e stili, 10 grafiche, 10 impossibili)
-- [ ] Binario produzione: confrontare con `npm run eval` i modelli di vettori open-source
+- [x] Estendere `feature_vocabulary` con occasioni, stagione, posizioni, tecniche, stili artistici (1.2)
+- [x] Creare `subject_vocabulary` con almeno 150 soggetti e i loro sinonimi (1.3: 202 soggetti)
+- [x] Funzione unica che legge le liste per prompt e schemi JSON (Python e TypeScript) (1.4: colori; le altre liste si aggiungono quando servono ai prompt delle Fasi 2-3)
+- [x] Aggiungere 30 domande all’eval (10 occasioni e stili, 10 grafiche, 10 impossibili) (1.5)
+- [ ] Binario produzione: confrontare con `npm run eval` i modelli di vettori open-source (1.6: codice pronto, confronto in sospeso fino a prima della Fase 3)
 
 * **Controllo:** eval invariato (97% nei primi 5, 100% impossibili corrette)
 
@@ -1139,6 +1258,72 @@ Le frecce tratteggiate a destra sono il lavoro per uscire da Google: il ricalcol
 - [ ] Binario produzione: scegliere i fornitori ammessi per gli estrattori
 
 * **Controllo:** tag corretti sul set oro sopra la soglia decisa (proposta: 90% per colore e posizione, 85% per stili e occasioni)
+
+Passi proposti il 20/12/2026 (le decisioni del 17-19/12 valgono sopra il testo dei Prompt 1 e 3):
+- **2.1 Set oro e misura per campo** (cambiato il 20/12: niente 300 prodotti etichettati a mano):
+  il modello forte legge i 100 prodotti di `trovai_eval` e fa da riferimento; lo strumento confronta
+  campo per campo la lettura economica con quella forte e l'utente controlla **solo i disaccordi**
+  (attesi 10-20 prodotti), che diventano il set oro. Limite: gli errori comuni ai due modelli non si
+  vedono (li intercetta in parte l'eval). **In sospeso** fino alla chiave di Astra.
+- **2.2 Triage con fatti verificabili** (decisione 1): nella chiamata della foto che c'è già,
+  nessuna chiamata in più; il modello dice i fatti (tipo di grafica, numero di soggetti,
+  personaggio sì/no, segnali delle scritte), **decide il codice** con una regola in config chi va
+  all'analisi profonda (non il modello con `richiede_analisi_profonda`, come nel Prompt 1);
+  misura della quota (atteso 20-30%). **Fatto il 20/12**: campi `personaggio` e `segnali_scritta`
+  sulle grafiche (stessa chiamata), regola in `deep_analysis.py` (`IA_PROFONDA_DISEGNI`,
+  `IA_PROFONDA_PERSONAGGI`, `IA_PROFONDA_SCRITTE`), tabella `catalog_deep_analysis` (serve, motivi,
+  grafiche, regola, stato da_fare/fatta/non_serve/errore), fornitore OpenAI nel client unico per punto
+  (`IA_FORNITORE_PROFONDA=openai`, `IA_MODELLO_PROFONDA`, `OPENAI_API_KEY`), quota con
+  `eval_checks --analisi-profonda` o `python -m trovai_pipeline.deep_analysis --schema ...`. Il logo
+  semplice del marchio (anche il felino Puma) e le scritte leggibili restano a Gemini; senza la
+  chiave di Astra i prodotti restano "da_fare" e valgono i tag di Gemini.
+  **Elenco dei prodotti** (24/12): `python -m trovai_pipeline.deep_analysis --schema trovai_eval
+  --leggi-fatti --pagina analisi-profonda.html` dice quanti e quali prodotti vanno ad Astra e perche',
+  e salva una pagina con le foto. `--leggi-fatti` chiede a Gemini solo i fatti mancanti (8 prodotti
+  per chiamata). Astra non viene mai chiamata. Gruppi: vanno ad Astra, da controllare, restano a
+  Gemini, solo logo, senza grafiche. "Da controllare" = forse c'e' una grafica ma non e' salvata
+  (foto non utile, scheda della foto vuota, scheda o tag che parlano di stampa, ricamo o logo).
+  **Regola della complessità** (25/12, decisione 1): fatti nuovi su grafiche e loghi `resa` (piatta o
+  illustrata), `piu_elementi`, `confidenza_colori` (0-100), oltre a `logo_modificato`; stessa chiamata della foto, e
+  `--leggi-fatti` li chiede per le grafiche già lette. `check_graphic_colors` confronta **tutti** i colori di
+  disegni, scritte e loghi con i pixel, nei due sensi (detto e non visto; visto almeno al 15% e non detto) e
+  salva i dubbi in `colori_dubbi`, senza chiamate e senza cambiare quello che legge il sito. Interruttori: `IA_PROFONDA_LOGHI`,
+  `IA_PROFONDA_COLORI`; soglia `IA_PROFONDA_CONFIDENZA` (85). Va ad Astra anche una grafica vista ma non letta (foto non utile). I tag scritti solo
+  dal negozio non finiscono tra i "da controllare". La pagina mostra le risposte di Gemini accanto alla foto.
+  **Secondo sguardo** (25/12): la prova vera dava **23 su 98** ad Astra, di cui 14 solo per il colore e 3 per
+  "più elementi" su sagome piatte. Ora il colore da solo non basta (`IA_PROFONDA_COLORI`, di norma "no"):
+  `color_second_look.py` fa riguardare a Gemini i colori incerti dei prodotti che non vanno già ad Astra (fino a
+  8 per chiamata) e salva l'esito in `catalog_color_second_looks` (privata). Si rifà solo se cambia la prima
+  lettura; non cambia i colori che legge il sito. Con le stesse risposte: **6 su 98**.
+  Limite: "piatta o illustrata" lo dice Gemini, si controlla a occhio nella pagina.
+- **2.3 Colori secondari e dei dettagli** con sfumatura e tonalità (5d, 5i). **Codice fatto il 25/12**, da provare sulle
+  foto vere: `garment_details.py`, lettura a parte (fino a 8 foto per chiamata) in tabelle private per foto:
+  `catalog_photo_readings` (modello, versione, impronta), `catalog_photo_colors` (ruolo, quota, sfumatura, tonalità,
+  confidenza, sicuro/incerto), `catalog_photo_details` (una riga per ogni voce dell'elenco). Elenco modificabile nel
+  database: `garment_detail_groups`, `garment_detail_vocabulary`; dettagli nuovi da approvare nella vista
+  `garment_details_to_review`. Colori sotto 85: secondo sguardo di Gemini, una volta. Il sito non cambia (usa questi dati
+  più avanti). Comando: `python -m trovai_pipeline.garment_details --schema trovai_eval --leggi --pagina
+  colori-dettagli.html` (`--prodotti 3,33` per una prova). È anche nel passaggio automatico della pipeline
+  (`finish_reading`), con tutte le riletture.
+- **2.3b Scheda completa delle grafiche anche per i capi semplici** (25/12): stessi campi di Astra (5h). **Codice fatto il
+  25/12**, da provare sulle foto vere: `graphic_cards.py`, dentro `finish_reading` (stesso comando e stessa pagina del 2.3).
+  Gemini riceve foto intera e ritaglio ingrandito di ogni grafica (fino a 8 prodotti per chiamata) e compila posizione con il
+  lato, tecnica precisa, finitura, stile artistico, sfumatura e tonalità di ogni colore, ruolo e colori di ogni soggetto,
+  lingua e stile di ogni scritta (`catalog_print_texts`). Elenchi dal database (`graphic_vocabulary`). Gemini dice la parte
+  nell'immagine e davanti/retro; il lato di chi indossa lo ricava il codice e lo confronta con il riquadro (se non
+  coincidono resta la posizione generale; scarpe e borse senza lato). Il sito non legge ancora questi campi. I prodotti
+  da Astra hanno una scheda provvisoria, che Astra riscriverà. Non ancora: soggetti di sfondo nuovi ("cielo stellato"),
+  perché cambierebbero i risultati del sito (Fasi 3-4). Poi **una sola rilettura del catalogo**.
+- **2.4 Occasioni a tre livelli** (perfetto / va bene) e calore 1-5 nella pipeline (5c).
+- **2.5 Estetiche nuove** y2k, rock, athleisure accese, e "athleisure" spostato dalla formalità
+  sportivo tecnico all'estetica nello stesso momento (5g).
+- **2.6 Modello e versione del prompt su ogni riga**: si aggiungono alle tabelle che ci sono già
+  (`catalog_product_prints` fa da `catalog_graphics`, `catalog_product_facets` da
+  `catalog_product_style`), invece di crearne due nuove che duplicherebbero i dati.
+- **2.7 Impronta delle foto**: c'è già (`image_sha256`, `image_check`); si controlla che valga
+  per tutti i passaggi nuovi.
+- **2.8 Fornitori ammessi per gli estrattori** (senza Google): scelta da fare con il confronto
+  su `trovai_eval`, come la 1.6.
 
 ### Fase 3 — Analisi profonda e vettori
 

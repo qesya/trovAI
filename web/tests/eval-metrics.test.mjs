@@ -111,6 +111,20 @@ test("il file delle domande difficili e' valido", async () => {
   assert.deepEqual(validateQueries(file.queries), []);
 });
 
+test("domande nuove della Fase 1.5: 10 occasioni e stili, 10 grafiche, 10 impossibili, tutte valide", async () => {
+  const { readFileSync } = await import("node:fs");
+  const file = JSON.parse(readFileSync(new URL("../scripts/eval/queries-nuove.json", import.meta.url), "utf8"));
+  assert.equal(file.schema, "trovai_eval");
+  assert.deepEqual(validateQueries(file.queries), []);
+  const count = (prefix) => file.queries.filter((q) => q.id.startsWith(prefix)).length;
+  assert.deepEqual([count("S"), count("K"), count("Z")], [10, 10, 10]);
+  assert.ok(file.queries.filter((q) => q.id.startsWith("Z")).every((q) => q.type === "impossibili"));
+  // Nessuna domanda ripete una di quelle che ci sono gia'.
+  const old = ["queries.json", "queries-difficili.json"].flatMap((name) =>
+    JSON.parse(readFileSync(new URL(`../scripts/eval/${name}`, import.meta.url), "utf8")).queries.map((q) => q.question.toLowerCase()));
+  assert.deepEqual(file.queries.filter((q) => old.includes(q.question.toLowerCase())), []);
+});
+
 test("titoli: vale anche il titolo originale del negozio, un prodotto conta una volta", async () => {
   const { resolveTitles } = await import("../scripts/eval/metrics.mjs");
   const catalog = [{ sku: "s1", title: "Sneakers Speedcat", source_title: "Puma Sneakers Speedcat Ballet White/Black" },

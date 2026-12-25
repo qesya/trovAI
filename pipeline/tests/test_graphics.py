@@ -123,8 +123,8 @@ def tees(database, feed, make_row):
     awin_sync.bootstrap_clean_catalog(limit=10, ai_limit=0, export_csv=None, replace_catalog=True)
     with connect_database(database) as conn:
         # Ogni foto ha un tag "logo" sul fianco: i tag vecchi.
-        enrich_catalog_images(conn, FakeGemini(profile(sottocategoria="t-shirt", colori_secondari=[])).clients(),
-                              embeddings=False)
+        enrich_catalog_images(conn, FakeGemini(profile(sottocategoria="t-shirt", colori_secondari=[], sfumatura="medio",
+                                                       confidenza_sfumatura=95)).clients(), embeddings=False)
         apply_feature_rules(conn)
         conn.commit()
     return database
@@ -1236,3 +1236,385 @@ def test_brand_symbols_written_by_hand_are_never_overwritten(tees):
         # Tolta: torna da cercare.
         assert drop_manual(conn, "arte antwerp") and not drop_manual(conn, "arte antwerp")
         assert find_brand_symbols(conn, web)["marche_nuove"] == 1
+
+
+# --- Triage dell'analisi profonda (passo 2.2) ----------------------------------------------
+
+@pytest.fixture
+def manga_heart(monkeypatch):
+    """Il cuore sulla schiena di Arte e' un'illustrazione, non una sagoma: va ad Astra."""
+    reply = json.loads(json.dumps(REPLIES["T-shirt Arte"]))
+    heart = next(g for g in reply["stampe"] if g["posizione"] == "schiena")
+    heart.update(resa="illustrata", piu_elementi=False, confidenza_colori=95, personaggio=False, logo_modificato=False)
+    monkeypatch.setitem(REPLIES, "T-shirt Arte", reply)
+
+
+def test_triage_decides_from_facts_which_products_go_to_deep_analysis(tees, manga_heart, monkeypatch):
+    from trovai_pipeline.deep_analysis import deep_analysis_report, decide_deep_analysis, DeepRule
+
+    replies = json.loads(json.dumps(REPLIES))
+    # Piumino: una scritta (non del marchio) con lettere poco leggibili; un personaggio sul fianco.
+    replies["Piumino Nuptse"]["stampe"].append({
+        "tecnica": "stampata", "del_marchio": False, "posizione": "manica", "grandezza": "piccola", "tipo": "scritta",
+        "testo": "NEVER STOP", "descrizione": "scritta in gotico", "soggetti": [], "colori": ["bianco"],
+        "scritta_difficile": ["carattere decorativo", "inventato"], "personaggio": False, "riquadro": [500, 100, 560, 300]})
+    monkeypatch.setitem(REPLIES, "Piumino Nuptse", replies["Piumino Nuptse"])
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        conn.commit()
+    decided = dict((title, (serve, motivi, stato)) for title, serve, motivi, stato in query(tees, """
+        SELECT c.source_title, d.serve, d.motivi, d.stato FROM catalog_deep_analysis d
+        JOIN catalog_products c ON c.id = d.product_id"""))
+    # Arte: il cuore ricamato sulla schiena e' un disegno con soggetti (non il logo) -> modello forte.
+    assert decided["T-shirt Arte"] == (True, ["illustrazione, non una sagoma semplice"], "da_fare")
+    # Boxt: il nome del marchio, grande e in tre colori: quanti sono i colori non conta. Plain: niente grafiche.
+    assert decided["T-shirt Boxt"] == (False, [], "non_serve")
+    assert decided["T-shirt Plain"] == (False, [], "non_serve")
+    # Piumino: scritta difficile; il segnale fuori lista ("inventato") si scarta.
+    assert decided["Piumino Nuptse"][:2] == (True, ["scritta difficile"])
+    assert query(tees, "SELECT segnali_scritta FROM catalog_product_prints WHERE testo = 'NEVER STOP'") == [
+        (["carattere decorativo"],)]
+    report = query(tees, "SELECT 1")  # connessione ancora valida
+    with connect_database(tees) as conn:
+        text = deep_analysis_report(conn)
+        assert "2 prodotti su 4 (50%)" in text and "illustrazione, non una sagoma semplice: 1" in text
+        # Gia' analizzato: resta "fatta" finche' serve. Spegnendo i disegni dal .env, Arte non serve piu'.
+        conn.execute("UPDATE catalog_deep_analysis SET stato = 'fatta'")
+        decide_deep_analysis(conn, DeepRule(drawings=False))
+        conn.commit()
+    after = dict(query(tees, """SELECT c.source_title, d.stato || ' ' || d.regola FROM catalog_deep_analysis d
+        JOIN catalog_products c ON c.id = d.product_id"""))
+    assert after["T-shirt Arte"] == "non_serve v7 disegni=no personaggi=si scritte=si loghi=si colori=no confidenza=85"
+    assert after["Piumino Nuptse"].startswith("fatta ")
+    assert report == [(1,)]
+
+
+def test_triage_rule_reasons():
+    from trovai_pipeline.deep_analysis import DeepRule, deep_rule, reasons_for
+
+    rule = DeepRule()
+    flat = {"resa": "piatta", "piu_elementi": False, "confidenza_colori": 85, "colore_controllo": "confermato",
+            "personaggio": False, "logo_modificato": False}
+    illustrated, elements = "illustrazione, non una sagoma semplice", "piu' elementi diversi o una scena"
+    unsure = "colore della grafica non sicuro"
+
+    # Le tre stelle uguali della camicia Laneus: sagoma semplice. Grandezza e numero di colori non contano.
+    star = {**flat, "soggetti": ["stella"], "colori": ["blu"], "larghezza_relativa": 0.049}
+    for same in ({}, {"larghezza_relativa": 0.9}, {"colori": ["blu", "rosso", "verde", "giallo", "nero"]},
+                 {"soggetti": ["cavallo"]}):  # anche un cavallo, se e' solo una sagoma piatta
+        assert reasons_for({**star, **same}, rule) == [], same
+    # Un soggetto solo puo' essere complesso per com'e' disegnato: cavallo manga tutto nero, anche piccolo.
+    assert reasons_for({**star, "soggetti": ["cavallo"], "colori": ["nero"], "resa": "illustrata"}, rule) == [illustrated]
+    # Piccolo cavallo manga che beve da un fiume con i dinosauri.
+    scene = {**star, "soggetti": ["cavallo", "dinosauro", "fiume"], "resa": "illustrata", "piu_elementi": True}
+    assert reasons_for(scene, rule) == [illustrated, elements]
+    assert reasons_for({**star, "soggetti": ["cuore", "stella"]}, rule) == [elements]
+    assert reasons_for({**star, "personaggio": True}, rule) == ["personaggio o opera riconoscibile"]
+    # Non si sa ancora com'e' disegnato: nel dubbio Astra.
+    assert reasons_for({**star, "resa": None}, rule) == ["disegno di cui non si sa ancora se e' semplice"]
+
+    # Scritta semplice con tanti colori: Gemini. Difficile da leggere o piena di disegni: Astra.
+    text = {**flat, "soggetti": [], "testo": "HELLO", "colori": ["rosso", "blu", "verde"], "segnali_scritta": []}
+    assert reasons_for(text, rule) == []
+    assert reasons_for({**text, "segnali_scritta": ["lettere incerte"]}, rule) == ["scritta difficile"]
+    assert reasons_for({**text, "resa": "illustrata"}, rule) == [illustrated]
+
+    # Il logo originale resta a Gemini, anche se e' famoso o disegnato (albero Timberland, felino Puma).
+    small = {**flat, "del_marchio": True, "soggetti": ["albero"], "personaggio": True, "colori": ["marrone"],
+             "larghezza_relativa": 0.07, "resa": "illustrata", "loghi_grandi": 4}
+    assert reasons_for(small, rule) == []
+    assert reasons_for({**small, "testo": "ARTE", "segnali_scritta": ["curva o deformata"]}, rule) == []
+    # Il coccodrillo Lacoste in stile giapponese: diverso dall'originale, va anche se piccolo.
+    assert reasons_for({**small, "logo_modificato": True}, rule) == ["logo diverso dall'originale"]
+    assert reasons_for({**small, "logo_modificato": True}, DeepRule(logos=False)) == []
+    # Grande: la scritta Emporio Armani resta a Gemini, uno zaino Sprayground no.
+    armani = {**flat, "del_marchio": True, "soggetti": [], "testo": "EMPORIO ARMANI", "larghezza_relativa": 0.6,
+              "colori": ["bianco", "nero", "rosso"], "loghi_grandi": 1}
+    assert reasons_for(armani, rule) == []
+    assert reasons_for({**armani, "resa": "illustrata"}, rule) == [illustrated]
+    assert reasons_for({**armani, "loghi_grandi": 4}, rule) == ["piu' loghi grandi sullo stesso capo"]
+    assert reasons_for({**armani, "logo_modificato": True}, rule) == [
+        "logo grande diverso dall'originale, o Gemini non e' sicuro"]
+
+    # Sagoma piatta: "piu' elementi" non basta (Gemini lo dice anche di tre stelle uguali), contano i soggetti salvati.
+    assert reasons_for({**star, "piu_elementi": True}, rule) == []
+    assert reasons_for({**armani, "piu_elementi": True}, rule) == []
+
+    # Colore non sicuro: da solo non manda ad Astra (decisione del 25/12), salvo IA_PROFONDA_COLORI=si.
+    with_colors = DeepRule(colors=True)
+    for graphic in (star, text, small, armani):
+        for doubt in ({"colore_controllo": "incerto"}, {"colori_dubbi": ["blu: detto da Gemini, non visto nei pixel"]},
+                      {"confidenza_colori": 84}, {"colori": []}):
+            assert reasons_for({**graphic, **doubt}, with_colors) == [unsure], (graphic, doubt)
+            assert reasons_for({**graphic, **doubt}, rule) == []
+            assert reasons_for({**graphic, **doubt, "secondo_sguardo": "sicuro"}, with_colors) == []
+    assert reasons_for({**star, "confidenza_colori": 90}, DeepRule(colors=True, min_confidence=95)) == [unsure]
+    # Non ancora controllato non vuol dire incerto.
+    assert reasons_for({**small, "colore_controllo": None, "confidenza_colori": None}, with_colors) == []
+    assert deep_rule({"IA_PROFONDA_DISEGNI": "no", "IA_PROFONDA_SCRITTE": "si"}) == DeepRule(drawings=False)
+    assert deep_rule({}) == DeepRule() and deep_rule({"IA_PROFONDA_COLORI": "si"}) == DeepRule(colors=True)
+    assert deep_rule({"IA_PROFONDA_CONFIDENZA": "90"}).min_confidence == 90
+    assert deep_rule({"IA_PROFONDA_CONFIDENZA": "tanta"}).min_confidence == deep_rule({}).min_confidence == 85
+
+
+def test_triage_works_on_graphics_read_before_the_facts_existed(tees, manga_heart):
+    """Catalogo letto prima del passo 2.2: la regola dei disegni vale gia', i fatti nuovi sono vuoti."""
+    from trovai_pipeline.deep_analysis import decide_deep_analysis
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        conn.execute("ALTER TABLE catalog_product_prints DROP COLUMN personaggio, DROP COLUMN segnali_scritta, "
+                     "DROP COLUMN logo_modificato, "
+                     "DROP COLUMN resa, DROP COLUMN piu_elementi, DROP COLUMN confidenza_colori, DROP COLUMN colori_dubbi")
+        conn.execute("ALTER TABLE catalog_product_logos DROP COLUMN logo_modificato, DROP COLUMN resa, "
+                     "DROP COLUMN piu_elementi, DROP COLUMN confidenza_colori, DROP COLUMN colori_dubbi")
+        conn.execute("DROP TABLE catalog_deep_analysis")
+        conn.commit()
+        assert decide_deep_analysis(conn) == {"prodotti": 4, "servono": 1}  # Arte: disegno, nel dubbio
+        conn.commit()
+
+
+def test_deep_analysis_list_says_which_products_and_why(tees, manga_heart):
+    """Elenco dei prodotti per Astra: chi, perche', e quelli su cui la regola non puo' decidere."""
+    from trovai_pipeline.deep_analysis import (
+        ASTRA, DOUBT, LOGO, DeepRule, decide_deep_analysis, html_page, product_rows, terminal_list,
+    )
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        conn.execute("UPDATE catalog_products SET source_title = 'T-shirt <b>Arte</b>' WHERE source_title = 'T-shirt Arte'")
+        # Ha il tag "con logo" ma nessuna grafica salvata: la regola non lo vedrebbe mai.
+        conn.execute("DELETE FROM catalog_product_logos WHERE product_id = "
+                     "(SELECT id FROM catalog_products WHERE source_title = 'Piumino Nuptse')")
+        # Boxt: la grande scritta e' semplice, resta a Gemini con i suoi tre colori.
+        conn.execute("UPDATE catalog_product_logos SET logo_modificato = FALSE, resa = 'piatta', piu_elementi = FALSE, "
+                     "confidenza_colori = 92, colori_dubbi = '{}' WHERE product_id = "
+                     "(SELECT id FROM catalog_products WHERE source_title = 'T-shirt Boxt')")
+        decide_deep_analysis(conn, DeepRule())
+        conn.commit()
+        rows = {r.title: r for r in product_rows(conn, DeepRule())}
+        saved = {r[0] for r in conn.execute("SELECT product_id FROM catalog_deep_analysis WHERE serve").fetchall()}
+    arte = rows["T-shirt <b>Arte</b>"]
+    assert arte.group == ASTRA and rows["T-shirt Boxt"].group == LOGO
+    assert rows["T-shirt Boxt"].logos[0]["perche_no"] == "e' il logo originale del marchio, colori sicuri"
+    # Lo stesso giudizio salvato nella tabella.
+    assert {r.product_id for r in rows.values() if r.group == ASTRA} == saved
+    reasons = {g["posizione"]: (g["motivi"], g["perche_no"]) for g in arte.graphics}
+    assert reasons["schiena"] == (["illustrazione, non una sagoma semplice"], "")
+    assert reasons["petto"][0] == [] and "logo del marchio" in reasons["petto"][1]
+    # Foto non utile: non si puo' sapere se c'e' una grafica, si segnala invece di perderlo.
+    assert rows["T-shirt Plain"].group == DOUBT and "non utile" in rows["T-shirt Plain"].notes[0]
+    assert rows["Piumino Nuptse"].group == DOUBT and "con logo" in rows["Piumino Nuptse"].notes[-1]
+    text = terminal_list(list(rows.values()), DeepRule())
+    assert "VANNO AD ASTRA: 1 prodotti su 4 (25%)" in text and "--leggi-fatti" in text
+    assert "[colori: rosso; illustrazione; un elemento; confidenza colori 95]" in text  # le risposte accanto al prodotto
+    page = html_page(list(rows.values()), DeepRule())
+    assert "i pixel confermano i colori" in page
+    assert "1 prodotti su 4 vanno ad Astra" in page and "https://x.example/a1.jpg" in page
+    assert "<b>Arte" not in page and "&lt;b&gt;Arte" in page  # testi del negozio mai come HTML
+
+
+def test_unsure_garment_color_goes_to_deep_analysis(tees):
+    """Il colore del capo letto male vale per ogni prodotto, anche senza grafiche."""
+    from trovai_pipeline.deep_analysis import ASTRA, DeepRule, decide_deep_analysis, product_rows
+
+    def groups(rule):
+        decide_deep_analysis(conn, rule)
+        saved = dict(conn.execute("SELECT product_id, motivi FROM catalog_deep_analysis").fetchall())
+        row = next(r for r in product_rows(conn, rule) if r.product_id == boxt)
+        assert (row.group == ASTRA) == bool(saved[boxt])
+        return saved[boxt], row.garment_color
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        boxt = conn.execute("SELECT id FROM catalog_products WHERE source_title = 'T-shirt Boxt'").fetchone()[0]
+        assert groups(DeepRule(colors=True)) == ([], "")  # colore e tonalita' letti con sicurezza
+        # Una vista finta al posto di quella vera: qui conta solo la regola sulle letture del colore.
+        conn.execute("ALTER VIEW catalog_search_enriched RENAME TO vista_vera")
+        for color, confidence, resolution, tone, level, why in (
+                ("nero", 85, "feed_conservato", 85, "buona", ""), ("nero", 84, "feed_conservato", 95, "buona", "colore: confidenza 84 su 100"),
+                ("nero", 95, "feed_conservato", 84, "buona", "tonalita': confidenza 84 su 100"),
+                ("nero", 95, "feed_conservato", None, "alta", ""),  # letta prima che ci fosse il numero
+                ("nero", 95, "feed_conservato", 0, "media", "tonalita' non letta con sicurezza"),
+                ("nero", 95, "feed_conservato", None, "buona", "tonalita' non letta con sicurezza"),
+                (None, None, "feed_conservato", None, None, "Gemini non ha letto il colore dalla foto"),
+                ("nero", 95, "conflitto_colori_lontani", 95, None, "negozio e foto dicono colori lontani")):
+            conn.execute("DROP TABLE IF EXISTS catalog_search_enriched")
+            conn.execute("CREATE TABLE catalog_search_enriched AS SELECT 1 AS id, ?::bigint AS product_id, 'x' AS title, "
+                         "'' AS image_link, NULL::text AS visual_pattern, 'x' AS visual_description, 'm' AS vision_model, "
+                         "?::text AS visual_primary_color, ?::int AS visual_confidence, ?::text AS color_resolution, "
+                         "jsonb_build_object('confidenza_sfumatura', ?::int) AS visual_tags_json, ?::text AS shade_confidence, "
+                         "'{nero}'::text[] AS principal_colors, 'nero' AS color, 'scuro' AS shade",
+                         (boxt, color, confidence, resolution, tone, level))
+            assert groups(DeepRule(colors=True)) == (["colore o tonalita' del capo non sicuri"] if why else [], why)
+        assert groups(DeepRule())[0] == [] and groups(DeepRule())[1]  # di solito: segnato incerto, niente Astra
+        conn.rollback()
+
+
+def test_second_look_confirms_or_leaves_the_color_unsure(tees):
+    """Gemini riguarda solo i colori incerti dei prodotti semplici, senza sapere cosa aveva detto prima."""
+    from trovai_pipeline.color_second_look import second_look
+    from trovai_pipeline.deep_analysis import ASTRA, DeepRule, decide_deep_analysis, product_rows, terminal_list
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        ids = dict(conn.execute("SELECT source_title, id FROM catalog_products").fetchall())
+        simple = ("resa = 'piatta', piu_elementi = FALSE, logo_modificato = FALSE, confidenza_colori = 80, "
+                  "riquadro = '{400,400,600,600}'")
+        conn.execute(f"UPDATE catalog_product_prints SET {simple}, personaggio = FALSE")
+        conn.execute(f"UPDATE catalog_product_logos SET {simple}, colori = '{{bianco}}'")
+        conn.execute("UPDATE catalog_product_logos SET logo_modificato = TRUE WHERE product_id = ?", (ids["T-shirt Boxt"],))
+        # Il capo di Plain ha una tonalita' poco sicura.
+        conn.execute("""UPDATE catalog_image_ai_assets SET visual_tags_json = jsonb_set(visual_tags_json, '{confidenza_sfumatura}', '70')
+            WHERE id IN (SELECT e.asset_id FROM offer_visual_enrichments e JOIN catalog_search s ON s.id = e.offer_id
+                         WHERE s.product_id = ?)""", (ids["T-shirt Plain"],))
+        conn.commit()
+        colors = "SELECT id, colori, colore_controllo FROM catalog_product_logos ORDER BY id"
+        before = conn.execute(colors).fetchall()
+        garment, shade = conn.execute("SELECT principal_colors, shade FROM catalog_search_enriched WHERE product_id = ?",
+                                      (ids["T-shirt Plain"],)).fetchone()
+        asked = []
+
+        def generate(prompt, images):
+            asked.append(prompt)
+            items = json.loads(prompt[prompt.rindex("\n[") + 1:])
+            assert len(items) == len(images) and "80" not in json.dumps(items) and "bianco" not in json.dumps(items)
+            out = [{"id": 99, "colori": ["nero"], "tonalita": "scuro", "confidenza": 100}]  # id inventato
+            for item in items:
+                if item["guarda"] == "capo":
+                    out.append({"id": item["id"], "colori": garment[:1], "tonalita": shade, "confidenza": 90})
+                else:  # due letture diverse per Arte (rosso), uguali per il Piumino (bianco)
+                    out.append({"id": item["id"], "colori": ["bianco"], "tonalita": "chiaro", "confidenza": 95})
+            return json.dumps(out)
+
+        photo = lambda url: (_logo_photo(), "image/png")  # noqa: E731
+        rule = DeepRule()
+        stats = second_look(conn, generate, photo, rule)
+        # Arte 2 grafiche, Piumino 1 logo, Plain il capo. Boxt va gia' ad Astra: non si riguarda.
+        assert stats == {"colori_riguardati": 4, "colori_ora_sicuri": 2, "chiamate_secondo_sguardo": 1,
+                         "errori_secondo_sguardo": 0}
+        assert second_look(conn, lambda *a: 1 / 0, photo, rule)["chiamate_secondo_sguardo"] == 0  # una volta sola
+        assert conn.execute(colors).fetchall() == before  # i colori del sito non cambiano
+        decide_deep_analysis(conn, rule)
+        rows = {r.title: r for r in product_rows(conn, rule)}
+        assert [t for t, row in rows.items() if row.group == ASTRA] == ["T-shirt Boxt"]
+        assert rows["T-shirt Plain"].garment_color == ""  # tonalita' confermata
+        text = terminal_list(list(rows.values()), rule)
+        assert "COLORI ANCORA INCERTI, restano a Gemini (1)" in text and "secondo sguardo: ancora incerto" in text
+        # La prima lettura cambia: il secondo sguardo vecchio non vale piu'.
+        conn.execute("UPDATE catalog_product_logos SET colori = '{verde}' WHERE product_id = ?", (ids["Piumino Nuptse"],))
+        assert second_look(conn, lambda *a: "[]", photo, rule)["chiamate_secondo_sguardo"] == 3  # senza risposta: si richiede subito
+
+
+def test_every_graphic_color_is_compared_with_the_pixels():
+    from trovai_pipeline.catalog_prints import doubtful_colors
+
+    three = {"bianco": 0.5, "rosso": 0.3, "verde": 0.2}
+    assert doubtful_colors(["bianco", "rosso", "verde"], three, "nero") == []
+    # Il principale e' giusto ma il blu in realta' e' verde: si vede nei due sensi.
+    assert doubtful_colors(["bianco", "rosso", "blu"], three, "nero") == [
+        "blu: detto da Gemini, non visto nei pixel", "verde: visto nei pixel, non detto da Gemini"]
+    # Un colore poco presente detto da Gemini va bene; uno sotto il 15% che non ha detto non conta.
+    assert doubtful_colors(["bianco", "rosso"], {"bianco": 0.95, "rosso": 0.05}, "nero") == []
+    assert doubtful_colors(["bianco"], {"bianco": 0.9, "rosso": 0.1}, "nero") == []
+    # Colori simili (bianco in ombra) e colore del tessuto attorno: nessun dubbio.
+    assert doubtful_colors(["bianco", "nero"], {"grigio": 1.0}, "nero") == []
+
+
+def test_graphic_color_check_never_changes_what_the_site_reads(tees):
+    from trovai_pipeline.catalog_prints import check_graphic_colors
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        for table in ("catalog_product_prints", "catalog_product_logos"):
+            conn.execute(f"UPDATE {table} SET riquadro = '{{400,400,600,600}}', colori = '{{rosso,blu}}'")
+        site = "SELECT id, colori, colore_controllo, colori_pixel FROM catalog_product_logos ORDER BY id"
+        before = conn.execute(site).fetchall()
+        photo = lambda url: (_logo_photo((200, 20, 30)), "image/png")  # noqa: E731
+        stats = check_graphic_colors(conn, photo)
+        assert stats["grafiche_controllate"] == stats["colori_grafiche_dubbi"] == 4  # 2 grafiche e 2 loghi da soli
+        assert conn.execute(site).fetchall() == before
+        for table in ("catalog_product_prints", "catalog_product_logos"):
+            assert conn.execute(f"SELECT DISTINCT colori_dubbi FROM {table} WHERE colori_dubbi IS NOT NULL").fetchall() == [
+                (["blu: detto da Gemini, non visto nei pixel"],)]
+        assert check_graphic_colors(conn, lambda url: 1 / 0)["grafiche_controllate"] == 0  # gia' controllate
+
+
+def test_shop_only_tags_are_not_doubts_and_unread_graphics_go_to_deep_analysis(tees):
+    from trovai_pipeline.deep_analysis import ASTRA, NOTHING, DeepRule, decide_deep_analysis, product_rows
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        ids = dict(conn.execute("SELECT source_title, id FROM catalog_products").fetchall())
+        jacket, plain, boxt = ids["Piumino Nuptse"], ids["T-shirt Plain"], ids["T-shirt Boxt"]
+        # Piumino: il logo lo scrive solo il negozio, nella foto non c'e' -> non e' un dubbio.
+        conn.execute("DELETE FROM catalog_product_logos WHERE product_id = ?", (jacket,))
+        conn.execute("DELETE FROM catalog_product_features WHERE product_id IN (?, ?) AND feature <> 'cappuccio'", (jacket, plain))
+        conn.execute("INSERT INTO catalog_product_features (product_id, feature, source, confidence) VALUES "
+                     "(?, 'con logo', 'gemini', 'dal testo'), (?, 'con logo', 'testo', 'alta'), "
+                     "(?, 'con applicazioni', 'gemini', 'alta')", (jacket, jacket, plain))
+        # Boxt: il nome della marca ridisegnato, senza soggetti: sta solo tra i loghi.
+        conn.execute("UPDATE catalog_product_logos SET logo_modificato = TRUE, colori = '{nero}' WHERE product_id = ?", (boxt,))
+        decide_deep_analysis(conn, DeepRule())
+        rows = {r.product_id: r for r in product_rows(conn, DeepRule())}
+        saved = dict(conn.execute("SELECT product_id, motivi FROM catalog_deep_analysis WHERE serve").fetchall())
+        conn.rollback()
+    assert rows[jacket].group == NOTHING and rows[jacket].notes == []
+    # Plain: Gemini vede un'applicazione ma giudica la foto non utile.
+    assert rows[plain].group == ASTRA and saved[plain] == ["Gemini vede una grafica ma non riesce a leggerla"]
+    assert rows[boxt].group == ASTRA and saved[boxt] == [
+        "logo grande diverso dall'originale, o Gemini non e' sicuro"]
+    assert {pid for pid, r in rows.items() if r.group == ASTRA} == set(saved)
+
+
+def test_missing_facts_are_read_without_touching_the_other_tags(tees):
+    from trovai_pipeline.deep_analysis import decide_deep_analysis, read_missing_facts
+
+    with connect_database(tees) as conn:
+        enrich_features_with_gemini(conn, _reply(tees), download=lambda url: (b"foto", "image/jpeg"))
+        conn.commit()
+        columns = "id, posizione, tecnica, del_marchio, testo, descrizione, colori"
+        before = conn.execute(f"SELECT {columns} FROM catalog_product_prints ORDER BY id").fetchall()
+        features = conn.execute("SELECT product_id, feature FROM catalog_product_features ORDER BY 1, 2").fetchall()
+        asked = []
+
+        def generate(prompt, images):
+            asked.append((prompt, len(images)))
+            data = json.loads(prompt[prompt.rindex("\n[") + 1:])
+            out = []
+            for item in data:
+                assert item["marca"]
+                answers = []
+                for graphic in item["grafiche"]:
+                    if graphic.get("posizione") == "schiena":
+                        answers.append({"id": graphic["id"]})          # senza risposta: resta da chiedere
+                    else:
+                        answers.append({"id": graphic["id"], "personaggio": True, "logo_modificato": True,
+                                        "resa": "piatta", "piu_elementi": False, "confidenza_colori": 95,
+                                        "scritta_difficile": ["curva o deformata", "inventato"]})
+                answers.append({"id": "g999999", "personaggio": True, "logo_modificato": True})  # id inventato
+                out.append({"id": item["id"], "grafiche": answers})
+            return json.dumps(out)
+
+        stats = read_missing_facts(conn, generate, lambda url: (b"foto", "image/jpeg"))
+        assert stats == {"grafiche_senza_fatti": 4, "grafiche_lette": 3, "chiamate": 1, "errori": 0}
+        assert all(f"- {fact}:" in asked[0][0] for fact in ("logo_modificato", "resa", "piu_elementi", "confidenza_colori"))
+        assert '"colori": ["rosso"]' in asked[0][0]  # confidenza_colori giudica i colori gia' scritti
+        # I due loghi senza disegno (Boxt e Piumino) hanno il fatto nella loro tabella.
+        assert conn.execute("SELECT count(*) FROM catalog_product_logos WHERE print_id IS NULL AND logo_modificato").fetchone()[0] == 2
+        assert conn.execute("SELECT personaggio, segnali_scritta FROM catalog_product_prints ORDER BY id").fetchall() == [
+            (True, ["curva o deformata"]), (None, [])]
+        assert conn.execute(f"SELECT {columns} FROM catalog_product_prints ORDER BY id").fetchall() == before
+        assert conn.execute("SELECT product_id, feature FROM catalog_product_features ORDER BY 1, 2").fetchall() == features
+        decide_deep_analysis(conn)
+        assert sorted(r[0] for r in conn.execute("SELECT motivi FROM catalog_deep_analysis WHERE serve").fetchall()) == [
+            ["disegno di cui non si sa ancora se e' semplice", "logo diverso dall'originale"],
+            ["logo diverso dall'originale"],
+            ["logo grande diverso dall'originale, o Gemini non e' sicuro"]]
+
+        def broken(prompt, images):
+            raise RuntimeError("503 UNAVAILABLE")
+
+        # Gemini non risponde: niente si perde, la grafica mancante si richiede la prossima volta.
+        assert read_missing_facts(conn, broken, lambda url: (b"foto", "image/jpeg"))["errori"] == 1
+        assert conn.execute("SELECT count(*) FROM catalog_product_prints WHERE personaggio IS NULL").fetchone()[0] == 1

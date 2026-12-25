@@ -241,3 +241,55 @@ def test_chiamate_e_token_contati_per_il_riepilogo(make_client):
     client.models.generate_content(contents="x")
     assert ac.usage_snapshot() == {("occasioni", "m"): {"chiamate": 2, "errori": 1, "token_in": 120, "token_out": 30}}
     ac.reset_usage()
+
+
+# --- modello forte (OpenAI) per l'analisi profonda ---------------------------------------------
+
+class FakeResponses:
+    def __init__(self, reply):
+        self.reply, self.calls = reply, []
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        return self.reply
+
+
+def test_fornitore_per_punto_e_chiave_openai():
+    settings = ac.AISettings({"IA_FORNITORE_PROFONDA": "OpenAI", "IA_MODELLO_PROFONDA": "gpt-6.3-astra"})
+    assert (settings.provider_for("profonda"), settings.provider_for("foto")) == ("openai", "gemini")
+    assert settings.model_for("profonda") == "gpt-6.3-astra"
+    # Senza chiave nessuna chiamata parte: errore chiaro.
+    with pytest.raises(ac.AIError, match="Manca OPENAI_API_KEY"):
+        ac.ai_client("profonda", "chiave-gemini", settings=settings)
+
+
+def test_openai_con_foto_e_schema_risponde_come_gemini(tmp_path):
+    reply = SimpleNamespace(output_text='{"soggetti": ["tigre"]}', incomplete_details=None,
+                            usage=SimpleNamespace(input_tokens=1200, output_tokens=40))
+    fake = SimpleNamespace(responses=FakeResponses(reply))
+    provider = ac.OpenAIProvider("k", client=fake)
+    schema = types.Schema(type=types.Type.OBJECT, properties={
+        "soggetti": types.Schema(type=types.Type.ARRAY, items=types.Schema(type=types.Type.STRING)),
+        "testo": types.Schema(type=types.Type.STRING, nullable=True)})
+    settings = ac.AISettings({"IA_REGISTRO_ERRORI": str(tmp_path / "e.jsonl")})
+    client = ac.AIClient("profonda", provider, settings)
+    response = client.models.generate_content(
+        model="gpt-6.3-astra", contents=["Analizza la grafica", types.Part.from_bytes(data=b"\xff\xd8x", mime_type="image/jpeg")],
+        config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema, temperature=0))
+    assert response.text == '{"soggetti": ["tigre"]}'
+    sent = fake.responses.calls[0]
+    content = sent["input"][0]["content"]
+    assert content[0] == {"type": "input_text", "text": "Analizza la grafica"}
+    assert content[1]["type"] == "input_image" and content[1]["image_url"].startswith("data:image/jpeg;base64,")
+    json_schema = sent["text"]["format"]["schema"]
+    assert json_schema["type"] == "object" and json_schema["properties"]["testo"]["type"] == ["string", "null"]
+    assert sent["temperature"] == 0 and sent["timeout"] > 0
+
+
+def test_openai_risposta_troncata_e_credito_finito():
+    truncated = ac._OpenAIReply(SimpleNamespace(output_text='{"a"', incomplete_details=SimpleNamespace(reason="max_output_tokens"),
+                                                usage=None))
+    assert ac._response_problem(truncated) == "risposta troncata (spazio di uscita finito)"
+    assert ac.classify(RuntimeError("Error code: 429 - {'error': {'code': 'insufficient_quota'}}"))[1] == ac.NOT_RETRIED
+    with pytest.raises(ac.AIError):
+        ac.OpenAIProvider("k", client=object()).embed(model="m", contents="x", config=None, timeout=1)

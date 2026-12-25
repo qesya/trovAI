@@ -228,20 +228,41 @@ def ensure_tag_vocabularies(conn) -> None:
 COLOR_DETAIL = "JSONB NOT NULL DEFAULT '[]'"
 
 
+# Quanto e' complessa una grafica o un logo (decisione del 25/12): fatti che si vedono, NULL = non ancora letti.
+COMPLEXITY_FACTS = ("resa TEXT",               # 'piatta' (sagoma, contorno, lettere) o 'illustrata'
+                    "piu_elementi BOOLEAN",    # soggetti diversi, una scena o uno sfondo
+                    "confidenza_colori INTEGER",  # 0-100: colori e tonalita' della grafica
+                    # Colori su cui Gemini e i pixel non sono d'accordo ('{}' = tutti confermati, NULL = da controllare).
+                    "colori_dubbi TEXT[]")
+# Scheda completa (graphic_cards.py): posizione con il lato di chi indossa, tecnica precisa, e per quali dati vale.
+CARD_COLUMNS = ("posizione_lato TEXT", "tecnica_precisa TEXT", "scheda_firma TEXT", "scheda_modello TEXT",
+                "scheda_versione TEXT")
+
+
 def ensure_graphic_detail_columns(conn) -> None:
-    """Colonne vuote per la lettura profonda delle grafiche (Fase 3, piano 5h): pronte, non usate."""
+    """Colonne della scheda completa delle grafiche (piano 5h): le compila Gemini (graphic_cards.py), poi Astra per i
+    capi complessi (Fase 3). Il sito non le legge ancora."""
     for column in (f"colori_dettaglio {COLOR_DETAIL}",  # colori della grafica con sfumatura e tonalita'
                    "stile_artistico TEXT",  # graphic_vocabulary, tipo stile_artistico
                    "finitura TEXT",  # graphic_vocabulary, tipo finitura
-                   "lato_foto TEXT"):  # 'davanti' o 'retro': sinistra e destra sono di chi indossa
+                   "lato_foto TEXT",  # 'davanti' o 'retro': sinistra e destra sono di chi indossa
+                   # Fatti del triage (passo 2.2): personaggio riconoscibile, segnali di scritta difficile.
+                   "personaggio BOOLEAN",
+                   "segnali_scritta TEXT[] NOT NULL DEFAULT '{}'",
+                   # Il logo e' diverso da quello originale della marca (NULL: non ancora letto).
+                   "logo_modificato BOOLEAN",
+                   *COMPLEXITY_FACTS, *CARD_COLUMNS):
         conn.execute(f"ALTER TABLE catalog_product_prints ADD COLUMN IF NOT EXISTS {column}")
     conn.execute("ALTER TABLE catalog_product_prints DROP CONSTRAINT IF EXISTS catalog_product_prints_lato_foto_check")
     conn.execute("ALTER TABLE catalog_product_prints ADD CONSTRAINT catalog_product_prints_lato_foto_check "
                  "CHECK (lato_foto IS NULL OR lato_foto IN ('davanti', 'retro'))")
     conn.execute(f"ALTER TABLE catalog_product_logos ADD COLUMN IF NOT EXISTS colori_dettaglio {COLOR_DETAIL}")
+    for column in ("logo_modificato BOOLEAN", "finitura TEXT", "lato_foto TEXT", *COMPLEXITY_FACTS, *CARD_COLUMNS):
+        conn.execute(f"ALTER TABLE catalog_product_logos ADD COLUMN IF NOT EXISTS {column}")
     # Ogni soggetto: ruolo, colori del solo soggetto, riquadro (la grandezza rispetto al capo c'e' gia':
     # larghezza_relativa).
-    for column in ("ruolo TEXT", f"colori {COLOR_DETAIL}", "riquadro INTEGER[]"):
+    for column in ("ruolo TEXT", f"colori {COLOR_DETAIL}", "riquadro INTEGER[]",
+                   "confidenza_colori INTEGER"):
         conn.execute(f"ALTER TABLE catalog_print_subjects ADD COLUMN IF NOT EXISTS {column}")
     conn.execute("ALTER TABLE catalog_print_subjects DROP CONSTRAINT IF EXISTS catalog_print_subjects_ruolo_check")
     conn.execute("ALTER TABLE catalog_print_subjects ADD CONSTRAINT catalog_print_subjects_ruolo_check "

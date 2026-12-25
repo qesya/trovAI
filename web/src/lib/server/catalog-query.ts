@@ -4,6 +4,7 @@ import { normalize, searchWords } from "../keywords.ts";
 import { excludedLogic, parseDesigns, type PrintDesign, PRINT_PLACES, printLogic, sizeCondition, type SubjectSize } from "./prints.ts";
 import { logoTechniqueVoice } from "./logo-colors.ts";
 import { AISettings } from "./ai-client.ts";
+import { STORED_DIMENSIONS } from "./local-vectors.ts";
 
 // Ricerca nel catalogo normalizzato della pipeline (vista PostgreSQL `catalog_search`:
 // una riga per offerta di un negozio). Solo costruzione della query: l'esecuzione e'
@@ -638,7 +639,8 @@ export function buildCatalogQuery(filters: Filters, limit = 20, offset = 0, opti
 /** Devono essere uguali a MODEL_NAME e DIMENSIONS di pipeline/trovai_pipeline/image_embeddings.py.
  *  Il modello viene dalla configurazione (IA_MODELLO_VETTORI), come nella pipeline. */
 export const EMBEDDING_MODEL = new AISettings().embeddingModel;
-export const EMBEDDING_DIMENSIONS = 1536;
+/** Dimensioni vere del modello (filtro SQL); le colonne ne hanno STORED_DIMENSIONS (zeri in fondo). */
+export const EMBEDDING_DIMENSIONS = new AISettings().embeddingDimensions;
 
 /**
  * Somiglianza (coseno) tra il vettore della domanda e i prodotti che hanno gia'
@@ -705,10 +707,10 @@ export function styleMatches(rows: { id: number; styles: string[] | null }[], wa
 }
 
 export function buildSimilarityQuery(ids: number[], vector: number[], prints = false, printImages = false): CatalogQuery {
-  if (vector.length !== EMBEDDING_DIMENSIONS) {
-    throw new Error(`Vettore di ${vector.length} numeri, attesi ${EMBEDDING_DIMENSIONS}.`);
+  if (vector.length !== STORED_DIMENSIONS) {
+    throw new Error(`Vettore di ${vector.length} numeri, attesi ${STORED_DIMENSIONS}.`);
   }
-  const query = `CAST($v AS vector(${EMBEDDING_DIMENSIONS}))`;
+  const query = `CAST($v AS vector(${STORED_DIMENSIONS}))`;
   const image = "embedding IS NOT NULL AND embedding_model = $m AND embedding_dimensions = $d";
   const text = "text_embedding IS NOT NULL AND text_embedding_model = $m AND text_embedding_dimensions = $d";
   // Stampe: la descrizione piu' vicina alla domanda (stesso modello e stesse dimensioni).

@@ -13,6 +13,8 @@
 //                                     quando cambiano le istruzioni di Gemini.
 //   npm run eval -- --domande difficili  le domande di queries-difficili.json (grafiche, loghi, negazioni,
 //                                     frasi complesse): risultati e confronto separati dalle altre
+//   npm run eval -- --domande nuove   le 30 domande della Fase 1.5 (queries-nuove.json: occasioni e
+//                                     stili, grafiche, impossibili), anche loro con risultati separati
 //   npm run eval -- --domande-simili  con le domande simili (seconda chiamata a Gemini quando
 //                                     i prodotti sono 9 o meno): le elenca nei risultati
 //

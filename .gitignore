@@ -26,5 +26,11 @@ dist/
 !pipeline/tests/fixtures/*.csv
 # Registri delle chiamate all'IA (client unico e diagnosi)
 ia-errori.jsonl
+# Catalogo di valutazione salvato da eval_checks --esporta-catalogo
+catalogo-eval*.json
 diagnosi*.jsonl
 diagnosi*-uscita.txt
+# Pagina con i prodotti per l'analisi profonda (deep_analysis --pagina)
+analisi-profonda*.html
+# Pagina con colori e dettagli (garment_details --pagina)
+colori-dettagli*.html

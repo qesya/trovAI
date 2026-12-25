@@ -1,8 +1,9 @@
 import "server-only";
-import { type AIClient, aiClient } from "./ai-client.ts";
+import { type AIClient, AISettings, aiClient, EMBEDDING_POINT } from "./ai-client.ts";
 import { getSetting } from "./config";
-import { buildSimilarityQuery, EMBEDDING_DIMENSIONS } from "./catalog-query.ts";
+import { buildSimilarityQuery, EMBEDDING_DIMENSIONS, EMBEDDING_MODEL } from "./catalog-query.ts";
 import { query } from "./db";
+import { embedLocal, padVector } from "./local-vectors.ts";
 
 // Ricerca per significato (fase 2). Il vettore della domanda si confronta SOLO con i
 // prodotti che hanno gia' passato i filtri SQL, e SOLO con vettori dello stesso modello
@@ -16,13 +17,23 @@ function embeddingKey(): string | undefined {
   return getSetting("GEMINI_EMBEDDING_API_KEY") ?? getSetting("GEMINI_API_KEY");
 }
 
-/** Vettori attivi? "VECTOR_SEARCH=off" li spegne (la ricerca resta quella dei filtri). */
+const settings = new AISettings();
+
+/** Vettori attivi? "VECTOR_SEARCH=off" li spegne (la ricerca resta quella dei filtri). Con il
+ *  fornitore "locale" non serve una chiave: basta il server dei vettori. */
 export function vectorSearchEnabled(): boolean {
-  return (getSetting("VECTOR_SEARCH") ?? "auto").toLowerCase() !== "off" && Boolean(embeddingKey());
+  return (getSetting("VECTOR_SEARCH") ?? "auto").toLowerCase() !== "off"
+    && (settings.embeddingProvider === "locale" || Boolean(embeddingKey()));
 }
 
 /** Vettore della frase che descrive il prodotto cercato (stesso spazio delle foto). */
 export async function embedQuery(text: string): Promise<number[]> {
+  if (settings.embeddingProvider === "locale") {
+    return embedLocal(text, {
+      url: settings.embeddingUrl, model: EMBEDDING_MODEL, dimensions: EMBEDDING_DIMENSIONS,
+      timeoutMs: settings.timeoutFor(EMBEDDING_POINT) * 1000,
+    });
+  }
   const key = embeddingKey();
   if (!key) throw new Error("Chiave Gemini per i vettori non configurata.");
   // Client unico: modello dei vettori dalla configurazione (IA_MODELLO_VETTORI, lo stesso di
@@ -37,7 +48,7 @@ export async function embedQuery(text: string): Promise<number[]> {
   if (values.length !== EMBEDDING_DIMENSIONS) {
     throw new Error(`Vettore di ${values.length} numeri, attesi ${EMBEDDING_DIMENSIONS}.`);
   }
-  return values;
+  return padVector(values);
 }
 
 /**
