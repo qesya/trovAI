@@ -83,7 +83,7 @@ def full_answer(prompt, change=None):
                 hidden = len(details) % 4 == 0
                 details.append({"dettaglio": name, "stato": "non_si_vede" if hidden else "non_c_e"})
         answer = {"id": item["id"], "colori": [said("nero", 70), said("bianco", 30, "chiaro", 70)], "dettagli": details,
-                  "altri_dettagli": ["Toppa sul gomito", "etichetta interna", "cerniera"]}
+                  "altri_dettagli": ["Toppa sul gomito", "etichetta interna", "cerniera"], "fantasia": {"stato": "non_c_e"}}
         out.append(change(item, answer) if change else answer)
     return json.dumps([a for a in out if a])
 
@@ -316,7 +316,7 @@ def test_tables_are_private_and_the_schemas_are_valid(shop):
 def fake_gemini(monkeypatch, calls):
     """Gemini finto per ogni domanda: ognuna annota il suo nome."""
     from trovai_pipeline import awin_sync as sync
-    from trovai_pipeline import (catalog_features, color_second_look, deep_analysis, garment_details, graphic_cards,
+    from trovai_pipeline import (catalog_features, color_second_look, deep_analysis, fabric_patterns, garment_details, graphic_cards,
                                  image_embeddings)
 
     def said_by(name, answer):
@@ -343,6 +343,8 @@ def fake_gemini(monkeypatch, calls):
     for name in ("gemini_generate_boxes", "gemini_logo_color_reread"):
         monkeypatch.setattr(catalog_features, name, lambda key, model, name=name: said_by(name, lambda p: "[]"))
     monkeypatch.setattr(graphic_cards, "gemini_generate_cards", lambda key, model, words: said_by("schede", card_answer))
+    # Le foto nuove hanno gia' la fantasia dalla lettura completa: questa domanda non deve partire.
+    monkeypatch.setattr(fabric_patterns, "gemini_generate_patterns", lambda key, model: said_by("fantasie", lambda p: "[]"))
     monkeypatch.setattr(deep_analysis, "gemini_generate_facts", lambda key, model: said_by("fatti", lambda p: "[]"))
     monkeypatch.setattr(color_second_look, "gemini_second_look", lambda key, model: said_by("sguardo loghi", lambda p: json.dumps(
         [{"id": i["id"], "colori": ["bianco" if i["guarda"] == "grafica" else "nero"], "tonalita": "scuro", "confidenza": 95} for i in items_of(p)])))

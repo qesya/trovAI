@@ -274,6 +274,15 @@ JSON lo costruisce la funzione unica (passo 1.4) dagli elenchi del database: nie
 - **Il colore del capo c'è sempre** (25/12), con tonalità e confidenza: foto brutta → la risposta migliore, segnata
   "incerto"; nessun colore dalla foto → quello del negozio, "incerto". Mai vuoto.
 - **Ogni voce dell'elenco ha sempre una risposta** (25/12): i dati, oppure NULL con il motivo ("non c'è" o "non si vede").
+- **Colore e tonalità obbligatori per ogni dettaglio visto** (25/12, 2.3c): se mancano si richiede da solo.
+- **Fantasia del tessuto** (25/12, 2.3c): per ogni foto c'è sempre una risposta; se c'è, tipo (elenco chiuso nel database,
+  `fabric_pattern_vocabulary`; fuori elenco → "altra" con il nome da approvare) e **tutti i suoi colori**, fondo compreso, ognuno
+  con tonalità, quota e confidenza; se non c'è, NULL con il motivo. Tipo o colore sotto 85, o fantasia nominata dal negozio e
+  non vista, o colori diversi da quelli letti sul capo → secondo sguardo di Gemini, poi "incerto"; un colore che mancava si
+  aggiunge solo se lo vedono sia il secondo sguardo sia la lettura del capo. Foto che mostra solo un pezzo → "non si vede". Mai ad Astra solo per questo. Loghi ripetuti, grafiche e lavorazioni
+  (coste, trapuntato) non sono fantasie. Nei prodotti complessi, quando Astra è attivo, la compila Astra.
+- **Colori caldi e freddi**: la pipeline salva già la temperatura di ogni capo; il sito la userà come filtro in Fase 4,
+  distinguendo "dai colori caldi" (tonalità) da "maglione caldo" (per il freddo).
 - **Multicolore** (deciso il 25/12) = capo con i **colori mischiati**, dove uno può prevalere: almeno tre colori diversi, e
   quelli oltre al prevalente coprono insieme almeno un terzo del capo (nero 60, blu 20, giallo 20 sì; nero 90 con due
   dettagli no; solo nero, bianco e grigio no). I colori solo di suola, lacci, fibbie e simili non contano; se il negozio
@@ -1221,6 +1230,7 @@ Le frecce tratteggiate a destra sono il lavoro per uscire da Google: il ricalcol
 | 2.2 | Triage con fatti verificabili e infrastruttura per Astra (`catalog_deep_analysis`, fornitore OpenAI per punto, regola nel .env) | Fatto (20/12); elenco dei prodotti aggiunto il 24/12: dal 25/12 conta solo la complessità; il colore incerto lo riguarda Gemini. Da 23 a 6 su 98, confermato sul PC il 25/12 |
 | 2.3 | Colori secondari con tonalità e confidenza, dettagli per tipo di prodotto, loghi visti ma non salvati (`garment_details.py`) | Codice fatto (25/12), riletture automatiche e regola del multicolore comprese; prima prova vera su 8 prodotti il 25/12, corretti foto utile e "non c'è"; seconda prova su tutto il catalogo (100 foto): corretti colori diversi dal negozio, falsi multicolore sulle scarpe, foto parziali e contraddizioni tra dettagli. Confermato sul PC il 25/12: 100 foto, 2 colori principali incerti (26, 104) più il trolley 79 |
 | 2.3b | Scheda completa delle grafiche anche per i capi semplici (`graphic_cards.py`), poi una sola rilettura del catalogo | Codice fatto e provato sul catalogo (25/12); al terzo tentativo si salva la scheda con quello che c'è, il resto NULL; confermato sul PC il 25/12, compreso il marchio ripetuto su tutta la camicia Diesel (84) |
+| 2.3c | Colore obbligatorio per ogni dettaglio visto; fantasia del tessuto con tutti i suoi colori (`fabric_patterns.py`) | Fatto (25/12) e provato sul catalogo: 10 fantasie su 100 foto; aggiunto il confronto con i colori del capo. Restano 2 dubbi (35, 63) |
 | 2.4-2.8 | Vedi i passi della Fase 2 | Da fare |
 | 3-6 | Vedi sotto | Da fare |
 
@@ -1314,6 +1324,9 @@ Passi proposti il 20/12/2026 (le decisioni del 17-19/12 valgono sopra il testo d
   coincidono resta la posizione generale; scarpe e borse senza lato). Il sito non legge ancora questi campi. I prodotti
   da Astra hanno una scheda provvisoria, che Astra riscriverà. Non ancora: soggetti di sfondo nuovi ("cielo stellato"),
   perché cambierebbero i risultati del sito (Fasi 3-4). Poi **una sola rilettura del catalogo**.
+- **2.3c Fantasie e colori dei dettagli** (25/12): `fabric_patterns.py`, tabelle private `catalog_photo_patterns` (una riga per
+  foto) e `fabric_pattern_vocabulary`. Per i prodotti nuovi la domanda è dentro la lettura dei colori (nessuna chiamata in più);
+  per quelli già letti una domanda breve, fino a 8 foto per chiamata, nello stesso comando della 2.3. Il sito non cambia.
 - **2.4 Occasioni a tre livelli** (perfetto / va bene) e calore 1-5 nella pipeline (5c).
 - **2.5 Estetiche nuove** y2k, rock, athleisure accese, e "athleisure" spostato dalla formalità
   sportivo tecnico all'estetica nello stesso momento (5g).
