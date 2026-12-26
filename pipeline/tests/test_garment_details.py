@@ -399,7 +399,7 @@ def test_one_command_does_every_second_reading(shop, monkeypatch, tmp_path, caps
 
 def test_the_pipeline_does_it_by_itself(shop, monkeypatch):
     """Nel passaggio normale della pipeline: nessun comando in piu' da ricordare."""
-    from trovai_pipeline import brand_symbols, catalog_facets, catalog_features, logo_sizes
+    from trovai_pipeline import brand_symbols, catalog_facets, catalog_features, logo_sizes, occasion_levels
 
     claim_a_logo(shop)
     calls = []
@@ -409,7 +409,10 @@ def test_the_pipeline_does_it_by_itself(shop, monkeypatch):
     monkeypatch.setattr(brand_symbols, "find_brand_symbols", lambda *a, **k: {})
     monkeypatch.setattr(logo_sizes, "classify_new_types", lambda *a, **k: {})
     monkeypatch.setattr(catalog_facets, "enrich_facets", lambda *a, **k: {})
+    monkeypatch.setattr(occasion_levels, "read_levels", lambda *a, **k: {"occasioni_da_leggere": 2})
+    monkeypatch.setattr(occasion_levels, "gemini_generators", lambda key, model: (None, None))
     result = catalog_features.enrich_features(apply=True)
+    assert result["occasioni_da_leggere"] == 2  # anche occasioni e calore, da soli
     assert result["grafiche_recuperate"] == 2 and result["foto_lette"] == 2  # tutte e due le foto parlano di un logo
     assert calls == ["grafiche", "schede", "dettagli", "sguardo capo", "sguardo loghi"]
 

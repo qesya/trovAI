@@ -34,3 +34,5 @@ diagnosi*-uscita.txt
 analisi-profonda*.html
 # Pagina con colori e dettagli (garment_details --pagina)
 colori-dettagli*.html
+# Pagina con occasioni e calore (occasion_levels --pagina)
+occasioni-calore*.html

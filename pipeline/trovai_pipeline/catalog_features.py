@@ -2467,6 +2467,14 @@ def enrich_features(*, apply: bool, limit: int = 0, use_gemini: bool = True,
                                         download=download_image,
                                         similar_generate=gemini_generate_similar_styles(api_key, model)
                                         if whole_catalog else None))
+            # Occasioni a tre livelli e calore del capo (Fase 2.4): dopo le facce, da cui prendono stile e clima.
+            if whole_catalog:
+                from trovai_pipeline.deep_analysis import deep_rule
+                from trovai_pipeline.occasion_levels import gemini_generators as level_generators
+                from trovai_pipeline.occasion_levels import read_levels
+
+                result.update(read_levels(conn, *level_generators(api_key, model), download_image, model=model,
+                                          minimum=deep_rule().min_confidence, limit=limit))
     return result
 
 
