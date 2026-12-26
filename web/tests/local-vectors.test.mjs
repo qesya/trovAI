@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { AISettings } from "../src/lib/server/ai-client.ts";
+import { buildSimilarityQuery } from "../src/lib/server/catalog-query.ts";
 import { embedLocal, padVector, STORED_DIMENSIONS } from "../src/lib/server/local-vectors.ts";
 
 const reply = (body, status = 200) => async () => new Response(JSON.stringify(body), { status });
@@ -44,4 +45,17 @@ test("impostazioni dei vettori: fornitore, dimensioni e indirizzo dal .env", () 
   assert.deepEqual([local.embeddingProvider, local.embeddingDimensions, local.embeddingUrl, local.embeddingModel],
     ["locale", 1024, "http://10.0.0.2:9000", "mistral-multimodal-embed-1b"]);
   assert.equal(new AISettings({ IA_DIMENSIONI_VETTORI: "abc" }).embeddingDimensions, 1536);
+});
+
+test("solo foto: la domanda non si confronta con i testi, i ritagli delle grafiche restano", () => {
+  assert.equal(new AISettings({}).embeddingPhotosOnly, false);
+  assert.equal(new AISettings({ IA_VETTORI_CONFRONTO: "Foto" }).embeddingPhotosOnly, true);
+  const vector = new Array(STORED_DIMENSIONS).fill(0);
+  const { sql, params } = buildSimilarityQuery([1], vector, true, true, true);
+  assert.doesNotMatch(sql, /text_embedding|print\.embedding/);
+  assert.match(sql, /NULL::float AS text_similarity/);
+  assert.match(sql, /NULL::float AS print_similarity/);
+  assert.match(sql, /print\.image_embedding <=>/);
+  assert.equal(sql.split("?").length - 1, params.length);
+  assert.match(buildSimilarityQuery([1], vector, true, true).sql, /text_embedding <=>/);
 });

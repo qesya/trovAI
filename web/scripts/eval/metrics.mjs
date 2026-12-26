@@ -264,3 +264,27 @@ export function validateQueries(queries, knownSkus) {
   }
   return errors;
 }
+
+/** Modello di vettori nel nome del file dei risultati: vuoto per quello di Gemini, il predefinito. */
+export function vectorTag(model, photosOnly = false) {
+  if (!model || (model.startsWith("gemini") && !photosOnly)) return "";
+  return `_vettori-${model.toLowerCase().replace(/[^a-z0-9.]+/g, "-")}${photosOnly ? "-solo-foto" : ""}`;
+}
+
+/**
+ * Risultato con cui confrontare: quello chiesto (`wanted`, con o senza .json), altrimenti l'ultimo con le
+ * stesse domande e lo stesso modello di vettori. Il file chiesto deve esistere e avere le stesse domande.
+ * @param {string[]} files
+ * @param {{ setTag?: string, vectorsTag?: string, wanted?: string }} [options]
+ */
+export function baselineFile(files, { setTag = "", vectorsTag = "", wanted } = {}) {
+  const tagOf = (file, prefix) => file.match(new RegExp(`${prefix}[a-z0-9.-]+?(?=_|\\.json$)`))?.[0] ?? "";
+  const sameSet = files.filter((f) => f.endsWith(".json") && tagOf(f, "_domande-") === setTag);
+  if (wanted) {
+    const name = `${wanted.split(/[\\/]/).at(-1).replace(/\.(json|md)$/, "")}.json`;
+    if (!files.includes(name)) throw new Error(`Risultato non trovato in scripts/eval/results/: ${name}`);
+    if (!sameSet.includes(name)) throw new Error(`${name} e' di un altro insieme di domande: il confronto non avrebbe senso.`);
+    return name;
+  }
+  return sameSet.filter((f) => tagOf(f, "_vettori-") === vectorsTag).sort().at(-1);
+}

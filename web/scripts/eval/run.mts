@@ -17,6 +17,10 @@
 //                                     stili, grafiche, impossibili), anche loro con risultati separati
 //   npm run eval -- --domande-simili  con le domande simili (seconda chiamata a Gemini quando
 //                                     i prodotti sono 9 o meno): le elenca nei risultati
+//   npm run eval -- --confronta <file>  confronta con quel risultato di scripts/eval/results/ invece che
+//                                     con l'ultimo delle stesse domande e dello stesso modello di vettori
+//   npm run eval -- --memoria <file>  salva in quel file le risposte di Gemini sui filtri e le riusa: per
+//                                     confrontare due modelli di vettori con gli stessi identici filtri
 //
 // Non usa i link Awin (nessuna chiamata esterna oltre a Gemini) e non scrive in "public".
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -24,7 +28,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { AISettings } from "../../src/lib/server/ai-client.ts";
-import { answerDifferences, isWrong, resolveTitles, scoreQuery, summarize, summaryTable, validateQueries } from "./metrics.mjs";
+import { rememberFilters } from "./filter-memory.mjs";
+import { answerDifferences, baselineFile, isWrong, resolveTitles, scoreQuery, summarize, summaryTable, validateQueries, vectorTag } from "./metrics.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -74,6 +79,29 @@ if (vectorsOff) process.env.VECTOR_SEARCH = "off";
 if (stability) process.env.GEMINI_CACHE = "off";
 if (!similar) process.env.SIMILAR_QUESTIONS = "off";
 
+// Risultato di base scelto prima di fare le domande: un nome sbagliato si scopre subito.
+const resultsDir = join(here, "results");
+mkdirSync(resultsDir, { recursive: true });
+const setTag = set ? `_domande-${set}` : "";
+const { embeddingModel: vectorModel, embeddingPhotosOnly: photosOnly } = new AISettings();
+const vectorsTag = vectorsOff || noGemini ? "" : vectorTag(vectorModel, photosOnly);
+let previousFile: string | undefined;
+try {
+  if (args.includes("--confronta") && !option("--confronta")) throw new Error("--confronta vuole il nome di un file.");
+  previousFile = baselineFile(readdirSync(resultsDir), { setTag, vectorsTag, wanted: option("--confronta") });
+} catch (problem) {
+  console.error((problem as Error).message);
+  process.exit(1);
+}
+
+const memoryFile = option("--memoria");
+if (args.includes("--memoria") && (!memoryFile || stability)) {
+  console.error("--memoria vuole il nome di un file e non va con --stabilita (la seconda risposta sarebbe la prima).");
+  process.exit(1);
+}
+const memory = memoryFile ? rememberFilters(memoryFile, globalThis.fetch) : null;
+if (memory) globalThis.fetch = memory.fetch;
+
 const { query } = await import("../../src/lib/server/db.ts");
 const { runSearch } = await import("../../src/lib/server/search.ts");
 
@@ -101,7 +129,8 @@ if (errors.length) {
   process.exit(1);
 }
 
-const queries = file.queries.filter((q) => !only || only.includes(q.id));
+// Le domande con soli vietati non hanno attesi: elenco vuoto.
+const queries = file.queries.filter((q) => !only || only.includes(q.id)).map((q) => ({ ...q, expected: q.expected ?? [] }));
 const rows = [];
 for (const [index, q] of queries.entries()) {
   // Il sito avvisa quando Gemini non risponde e usa le parole chiave: lo si registra.
@@ -160,25 +189,19 @@ for (const [index, q] of queries.entries()) {
 }
 
 const summary = summarize(rows);
-const resultsDir = join(here, "results");
-mkdirSync(resultsDir, { recursive: true });
-// Confronto solo con lo stesso insieme di domande.
-const setTag = set ? `_domande-${set}` : "";
-const previousFile = readdirSync(resultsDir).filter((f) => f.endsWith(".json"))
-  .filter((f) => (setTag ? f.includes(setTag) : !f.includes("_domande-"))).sort().at(-1);
 const previous = previousFile ? JSON.parse(readFileSync(join(resultsDir, previousFile), "utf8")) : null;
 const stamp = new Date().toISOString().replace(/[:]/g, "-").replace(/\..+/, "");
-const label = `${stamp}${setTag}${noGemini ? "_senza-gemini" : ""}${vectorsOff ? "_senza-vettori" : ""}`;
+const label = `${stamp}${setTag}${vectorsTag}${noGemini ? "_senza-gemini" : ""}${vectorsOff ? "_senza-vettori" : ""}`;
 const table = summaryTable(summary, previous?.summary);
 writeFileSync(join(resultsDir, `${label}.json`), JSON.stringify({
-  date: new Date().toISOString(), schema, gemini: !noGemini, vectors: !vectorsOff, model: new AISettings().modelFor("filtri"),
+  date: new Date().toISOString(), schema, gemini: !noGemini, vectors: !vectorsOff, vector_model: vectorsOff || noGemini ? null : vectorModel, photos_only: photosOnly, model: new AISettings().modelFor("filtri"),
   compared_with: previousFile ?? null, summary, rows,
 }, null, 2));
 // Sbagliate: risultati mostrati che non vanno bene. Le rimandate sono elencate a parte.
 const failures = rows.filter(isWrong);
 const retried = rows.filter((r) => r.retry);
 writeFileSync(join(resultsDir, `${label}.md`), [
-  `# Valutazione ricerca ${label}`, "", `Schema: ${schema} · Gemini: ${noGemini ? "no" : "si"} · Vettori: ${vectorsOff ? "no" : "si"}` +
+  `# Valutazione ricerca ${label}`, "", `Schema: ${schema} · Gemini: ${noGemini ? "no" : "si"} · Vettori: ${vectorsOff || noGemini ? "no" : vectorModel}${photosOnly ? " (solo foto)" : ""}` +
     (previousFile ? ` · confronto con ${previousFile}` : ""), "", table, "",
   "## Domande non riuscite", "",
   ...failures.map((r) => `- **${r.id}** (${r.type}) "${r.question}" → ${r.results} risultati` +
@@ -195,5 +218,6 @@ writeFileSync(join(resultsDir, `${label}.md`), [
     ...retried.map((r) => `- **${r.id}** (${r.type}) "${r.question}"`)] : []),
 ].join("\n") + "\n");
 console.log("\n" + table);
+if (memory) console.log(`\nFiltri: ${memory.stats.riusate} risposte riusate, ${memory.stats.nuove} nuove.`);
 console.log(`\nRisultati salvati in scripts/eval/results/${label}.json (e .md)`);
 process.exit(0);

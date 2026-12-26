@@ -16,7 +16,7 @@
 // Configurazione (tutte facoltative):
 //   IA_FORNITORE (gemini) · IA_MODELLO (oppure GEMINI_MODEL) · IA_MODELLO_<PUNTO> (FILTRI,
 //   DOMANDE_SIMILI) · IA_MODELLO_VETTORI · IA_FORNITORE_VETTORI (gemini | locale) · IA_URL_VETTORI ·
-//   IA_DIMENSIONI_VETTORI · IA_TIMEOUT_S · IA_TIMEOUT_<PUNTO>_S ·
+//   IA_DIMENSIONI_VETTORI · IA_VETTORI_CONFRONTO (tutto | foto) · IA_TIMEOUT_S · IA_TIMEOUT_<PUNTO>_S ·
 //   IA_TIMEOUT_VETTORI_S · IA_TENTATIVI · IA_ATTESA_BASE_S · IA_ATTESA_MAX_S ·
 //   IA_CHIAMATE_AL_MINUTO (0 = nessun limite) · IA_CHIAMATE_IN_PARALLELO (0 = nessun limite) ·
 //   IA_MAX_TOKEN_USCITA
@@ -95,6 +95,12 @@ export class AISettings {
   get embeddingDimensions(): number {
     const value = Number(this.own("IA_DIMENSIONI_VETTORI") ?? "1536");
     return Number.isInteger(value) && value > 0 ? value : 1536;
+  }
+
+  /** IA_VETTORI_CONFRONTO=foto: la domanda si confronta solo con le foto (e i ritagli delle grafiche), non
+   *  con i testi. Per i modelli testo-immagine (SigLIP 2, Clipstral), deboli tra testo e testo (passo 1.6). */
+  get embeddingPhotosOnly(): boolean {
+    return this.own("IA_VETTORI_CONFRONTO")?.toLowerCase() === "foto";
   }
 
   /** Indirizzo del server dei vettori quando il fornitore e' "locale". */

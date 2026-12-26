@@ -706,7 +706,10 @@ export function styleMatches(rows: { id: number; styles: string[] | null }[], wa
   return map;
 }
 
-export function buildSimilarityQuery(ids: number[], vector: number[], prints = false, printImages = false): CatalogQuery {
+/** `photosOnly`: solo foto e ritagli delle grafiche; testo del prodotto e descrizione delle stampe restano vuoti. */
+export function buildSimilarityQuery(
+  ids: number[], vector: number[], prints = false, printImages = false, photosOnly = false,
+): CatalogQuery {
   if (vector.length !== STORED_DIMENSIONS) {
     throw new Error(`Vettore di ${vector.length} numeri, attesi ${STORED_DIMENSIONS}.`);
   }
@@ -716,7 +719,8 @@ export function buildSimilarityQuery(ids: number[], vector: number[], prints = f
   // Stampe: la descrizione piu' vicina alla domanda (stesso modello e stesse dimensioni).
   const printRows = "FROM catalog_product_prints AS print WHERE print.product_id = catalog_search_enriched.id"
     + " AND print.embedding IS NOT NULL AND print.embedding_model = $m AND print.embedding_dimensions = $d";
-  const printColumn = prints ? `,
+  const printTexts = prints && !photosOnly;
+  const printColumn = printTexts ? `,
        (SELECT max(1 - (print.embedding <=> ${query})) ${printRows}) AS print_similarity` : ",\n       NULL::float AS print_similarity";
   // Ritaglio della grafica dalla foto: il vettore d'immagine piu' vicino alla domanda (colori e stile
   // veri). Punteggi immagine e testo non si confrontano: sono due classifiche separate.
@@ -725,11 +729,15 @@ export function buildSimilarityQuery(ids: number[], vector: number[], prints = f
   const printImageColumn = prints && printImages ? `,
        (SELECT max(1 - (print.image_embedding <=> ${query})) ${printImageRows}) AS print_image_similarity`
     : ",\n       NULL::float AS print_image_similarity";
+  const matches = [`(${image})`];
+  if (!photosOnly) matches.push(`(${text})`);
+  if (printTexts) matches.push(`EXISTS (SELECT 1 ${printRows})`);
+  if (photosOnly && prints && printImages) matches.push(`EXISTS (SELECT 1 ${printImageRows})`);
   const sql = `SELECT id,
        CASE WHEN ${image} THEN 1 - (embedding <=> ${query}) END AS image_similarity,
-       CASE WHEN ${text} THEN 1 - (text_embedding <=> ${query}) END AS text_similarity${printColumn}${printImageColumn}
+       ${photosOnly ? "NULL::float" : `CASE WHEN ${text} THEN 1 - (text_embedding <=> ${query}) END`} AS text_similarity${printColumn}${printImageColumn}
      FROM catalog_search_enriched
-     WHERE id = ANY(?::bigint[]) AND ((${image}) OR (${text})${prints ? ` OR EXISTS (SELECT 1 ${printRows})` : ""})`;
+     WHERE id = ANY(?::bigint[]) AND (${matches.join(" OR ")})`;
   // Segnaposto con nome espansi in "?" nell'ordine in cui compaiono.
   const values: Record<string, string | number> = { $v: `[${vector.join(",")}]`, $m: EMBEDDING_MODEL, $d: EMBEDDING_DIMENSIONS };
   const params: (string | number | string[])[] = [];

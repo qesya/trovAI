@@ -140,6 +140,10 @@ quale il secondo modello andrebbe collegato due volte. Ogni punto indica la fase
 - L'albero delle occasioni resta (matrimonio → cerimonia → elegante), nel database, modificabile
   senza codice. Chi cerca un'occasione generica vede anche le sotto-occasioni. Perfetto per
   un'occasione precisa vale come perfetto anche per quelle sopra.
+- **Regole del codice** (25/12, 2.4): nel dubbio "va bene" (un perfetto sotto 85 scende, un "va bene" sotto 60 non si salva);
+  perfetto solo se lo stile del capo è quello dell'occasione, via se è lontano due gradini (felpa a un gala), anche per i nodi
+  sopra; un capo da gelo non va al mare. Calore poco sicuro o contrario al clima noto del capo → Gemini lo riguarda una volta.
+  Borse, zaini, cinture, portafogli, occhiali e gioielli: calore NULL, "non vale".
 - Ordine: prima i perfetti per l'occasione chiesta, poi quelli che vanno bene con l'avviso
   "adatti anche questi" (dentro ogni livello ordinano i vettori). "Non adatto" decide cosa non
   compare; perfetto/va bene decidono solo l'ordine.
@@ -1225,13 +1229,14 @@ Le frecce tratteggiate a destra sono il lavoro per uscire da Google: il ricalcol
 | 1.3 | Albero dei soggetti da 85 a 202 nodi, colonne per colori/ruolo/riquadro dei soggetti, tabella delle scritte, vista "nodi aggiunti" | Fatto (19/12) |
 | 1.4 | Colori: istruzioni e schema di Gemini dall'albero del database (sito e pipeline), sfumature dei prodotti, colori madre fissi, tonalità sempre obbligatoria, `color_word` | Fatto (20/12) |
 | 1.5 | 30 domande nuove (`queries-nuove.json`, `npm run eval -- --domande nuove`) | Fatto (20/12), punto di partenza misurato |
-| 1.6 | Binario produzione: confrontare i modelli di vettori (Clipstral, SigLIP 2 contro Gemini) | **In sospeso** (deciso il 20/12): codice pronto (`vector_compare`, `IA_FORNITORE_VETTORI=locale`), il confronto si fa **prima di iniziare la Fase 3** |
+| 1.6 | Binario produzione: confrontare i modelli di vettori (Clipstral, SigLIP 2 contro Gemini) | Confronto fatto (26/12): consigliato **SigLIP 2 solo foto** (`IA_VETTORI_CONFRONTO=foto`), da ricontrollare su un catalogo più grande. Risultati sotto |
 | 2.1 | Set oro | **In sospeso** (20/12): si fa con il modello forte come riferimento e tuoi controlli solo sui disaccordi, quando ci sara' la chiave di Astra |
 | 2.2 | Triage con fatti verificabili e infrastruttura per Astra (`catalog_deep_analysis`, fornitore OpenAI per punto, regola nel .env) | Fatto (20/12); elenco dei prodotti aggiunto il 24/12: dal 25/12 conta solo la complessità; il colore incerto lo riguarda Gemini. Da 23 a 6 su 98, confermato sul PC il 25/12 |
 | 2.3 | Colori secondari con tonalità e confidenza, dettagli per tipo di prodotto, loghi visti ma non salvati (`garment_details.py`) | Codice fatto (25/12), riletture automatiche e regola del multicolore comprese; prima prova vera su 8 prodotti il 25/12, corretti foto utile e "non c'è"; seconda prova su tutto il catalogo (100 foto): corretti colori diversi dal negozio, falsi multicolore sulle scarpe, foto parziali e contraddizioni tra dettagli. Confermato sul PC il 25/12: 100 foto, 2 colori principali incerti (26, 104) più il trolley 79 |
 | 2.3b | Scheda completa delle grafiche anche per i capi semplici (`graphic_cards.py`), poi una sola rilettura del catalogo | Codice fatto e provato sul catalogo (25/12); al terzo tentativo si salva la scheda con quello che c'è, il resto NULL; confermato sul PC il 25/12, compreso il marchio ripetuto su tutta la camicia Diesel (84) |
 | 2.3c | Colore obbligatorio per ogni dettaglio visto; fantasia del tessuto con tutti i suoi colori (`fabric_patterns.py`) | Fatto (25/12) e provato sul catalogo: 10 fantasie su 100 foto; aggiunto il confronto con i colori del capo. Restano 2 dubbi (35, 63) |
-| 2.4-2.8 | Vedi i passi della Fase 2 | Da fare |
+| 2.4 | Occasioni a tre livelli e calore 1-5 (`occasion_levels.py`) | Codice fatto (25/12), da provare sul catalogo |
+| 2.5-2.8 | Vedi i passi della Fase 2 | Da fare |
 | 3-6 | Vedi sotto | Da fare |
 
 Eval principale dopo la 1.4 (105 domande): precisione primi 5 95%, atteso nei primi 5 99%, MRR 0,98,
@@ -1247,13 +1252,31 @@ descrittive con l'atteso nei primi 5 63%. Cosa manca e in che fase arriva:
   la palestra" vuoto) → Fase 2 (dati) e Fase 4 (sito);
 - dati del catalogo: l'accappatoio Ralph Lauren è classificato come cintura.
 
+Confronto dei vettori (1.6, 26/12), 100 prodotti, stessi filtri di Gemini per tutti (`--memoria`). Precisione primi 5:
+
+| Domande | Gemini | Clipstral | SigLIP 2 | SigLIP 2 solo foto | Senza vettori |
+| --- | --- | --- | --- | --- | --- |
+| Base (105) | 95% | 96% | 95% | 95% | 96% |
+| Difficili (57) | 80% | 84% | 84% | 78% | 82% |
+| Nuove (30) | 41% | 38% | 41% | 44% | 42% |
+| Solo vettori, foto (108, senza filtri) | 77% | 85% | 82% | 82% | - |
+| Solo vettori, testo del prodotto (108) | 75% | 25% | 52% | - | - |
+
+- Con i filtri i modelli sono alla pari: i vettori entrano in 46 domande su 192 e su 100 prodotti pesano poco.
+- Senza filtri i modelli open-source battono Gemini sulle foto e perdono molto sui testi. Per questo "solo foto": la domanda
+  scritta si confronta con le foto; titolo, marca e descrizione contano con i filtri e le parole chiave.
+- Il calo di "solo foto" sulle difficili viene da tre negazioni (G30, G31, G32) con un solo atteso su 24-99 prodotti
+  in elenco: l'ordine lì misura poco (regole esatte 32 su 48 per tutti).
+- Tempo per il catalogo sul PC: SigLIP 2 circa 5 minuti, Clipstral circa 19.
+- Da fare: ripetere con più prodotti; misurare la ricerca da foto dell'utente; sostituire Gemini anche nell'estrazione dei filtri.
+
 ### Fase 1 — Vocabolari e valutazione
 
 - [x] Estendere `feature_vocabulary` con occasioni, stagione, posizioni, tecniche, stili artistici (1.2)
 - [x] Creare `subject_vocabulary` con almeno 150 soggetti e i loro sinonimi (1.3: 202 soggetti)
 - [x] Funzione unica che legge le liste per prompt e schemi JSON (Python e TypeScript) (1.4: colori; le altre liste si aggiungono quando servono ai prompt delle Fasi 2-3)
 - [x] Aggiungere 30 domande all’eval (10 occasioni e stili, 10 grafiche, 10 impossibili) (1.5)
-- [ ] Binario produzione: confrontare con `npm run eval` i modelli di vettori open-source (1.6: codice pronto, confronto in sospeso fino a prima della Fase 3)
+- [x] Binario produzione: confrontare con `npm run eval` i modelli di vettori open-source (1.6, 26/12: consigliato SigLIP 2 solo foto)
 
 * **Controllo:** eval invariato (97% nei primi 5, 100% impossibili corrette)
 
@@ -1327,7 +1350,13 @@ Passi proposti il 20/12/2026 (le decisioni del 17-19/12 valgono sopra il testo d
 - **2.3c Fantasie e colori dei dettagli** (25/12): `fabric_patterns.py`, tabelle private `catalog_photo_patterns` (una riga per
   foto) e `fabric_pattern_vocabulary`. Per i prodotti nuovi la domanda è dentro la lettura dei colori (nessuna chiamata in più);
   per quelli già letti una domanda breve, fino a 8 foto per chiamata, nello stesso comando della 2.3. Il sito non cambia.
-- **2.4 Occasioni a tre livelli** (perfetto / va bene) e calore 1-5 nella pipeline (5c).
+- **2.4 Occasioni a tre livelli** (perfetto / va bene) e calore 1-5 nella pipeline (5c). **Codice fatto il 25/12**:
+  `occasion_levels.py`, fino a 8 prodotti per chiamata (scheda e foto principale). Tabelle private `catalog_occasion_levels`
+  (prodotto, occasione, livello, confidenza, fonte gemini/albero) e `catalog_product_warmth` (calore o NULL, confidenza,
+  sicuro/incerto/non_vale). Le occasioni che il sito legge oggi (`catalog_product_facets`) **non si toccano**: aggiungere lì i
+  "va bene" cambierebbe i risultati. In Fase 4 il sito passa alla tabella nuova e la domanda vecchia sulle occasioni si toglie.
+  Comando: `python -m trovai_pipeline.occasion_levels --schema trovai_eval --leggi --pagina occasioni-calore.html`. È anche nel
+  passaggio automatico, dopo le facce.
 - **2.5 Estetiche nuove** y2k, rock, athleisure accese, e "athleisure" spostato dalla formalità
   sportivo tecnico all'estetica nello stesso momento (5g).
 - **2.6 Modello e versione del prompt su ogni riga**: si aggiungono alle tabelle che ci sono già

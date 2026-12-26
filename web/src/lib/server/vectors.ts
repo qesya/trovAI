@@ -65,7 +65,7 @@ export async function semanticSimilarity(
   const print = new Map<number, number>();
   const printImage = new Map<number, number>();
   if (!ids.length) return { image, text, print, printImage };
-  const { sql, params } = buildSimilarityQuery(ids, vector, prints, printImages);
+  const { sql, params } = buildSimilarityQuery(ids, vector, prints, printImages, settings.embeddingPhotosOnly);
   const rows = await query<{
     id: number; image_similarity: number | null; text_similarity: number | null; print_similarity: number | null;
     print_image_similarity: number | null;

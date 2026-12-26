@@ -1,8 +1,12 @@
 // Misure della valutazione (scripts/eval/metrics.mjs).
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
-import { isWrong, scoreQuery, summarize, summaryTable, validateQueries } from "../scripts/eval/metrics.mjs";
+import { rememberFilters } from "../scripts/eval/filter-memory.mjs";
+import { baselineFile, isWrong, scoreQuery, summarize, summaryTable, validateQueries, vectorTag } from "../scripts/eval/metrics.mjs";
 
 test("precisione nei primi 5 e posizione del primo atteso", () => {
   const one = { type: "esatte", expected: ["a"] };
@@ -133,4 +137,50 @@ test("titoli: vale anche il titolo originale del negozio, un prodotto conta una 
     "titolo:Felpa Blu"] }], catalog);
   assert.deepEqual(errors, []);
   assert.deepEqual(queries[0].expected, ["s1", "s1", "s2"]);
+});
+
+test("risultato di base: stesse domande e stesso modello di vettori, oppure quello chiesto", () => {
+  assert.equal(vectorTag("gemini-embedding-2"), "");
+  assert.equal(vectorTag("siglip2", true), "_vettori-siglip2-solo-foto");
+  const vectorsTag = vectorTag("mistral-multimodal-embed-1b");
+  assert.equal(vectorsTag, "_vettori-mistral-multimodal-embed-1b");
+  const files = [
+    ".gitkeep", "2026-12-20.json", "2026-12-20.md", "2026-12-21_domande-nuove.json",
+    "2026-12-22_vettori-mistral-multimodal-embed-1b.json", "2026-12-23_vettori-siglip2-base-patch16-256.json",
+    "2026-12-24_domande-nuove_vettori-siglip2-base-patch16-256.json",
+  ];
+  assert.equal(baselineFile(files), "2026-12-20.json"); // Gemini non si confronta da solo con un altro modello
+  assert.equal(baselineFile(files, { vectorsTag }), "2026-12-22_vettori-mistral-multimodal-embed-1b.json");
+  assert.equal(baselineFile(files, { setTag: "_domande-nuove" }), "2026-12-21_domande-nuove.json");
+  assert.equal(baselineFile(files, { setTag: "_domande-difficili" }), undefined);
+  // Quello chiesto vince sul modello, ma deve esistere e avere le stesse domande.
+  assert.equal(baselineFile(files, { vectorsTag, wanted: "scripts/eval/results/2026-12-20.md" }), "2026-12-20.json");
+  assert.throws(() => baselineFile(files, { wanted: "2026-01-01" }), /non trovato/);
+  assert.throws(() => baselineFile(files, { wanted: "2026-12-21_domande-nuove" }), /altro insieme/);
+});
+
+test("memoria dei filtri: riusa le risposte riuscite, mai i vettori, gli errori o la chiave", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "trovai-memoria-"));
+  try {
+    const file = join(dir, "filtri.json");
+    const base = "https://generativelanguage.googleapis.com/v1beta/models/m";
+    let calls = 0;
+    let status = 503;
+    const real = async () => new Response(`{"n":${++calls}}`, { status });
+    const ask = (fetchFn, action, body = "{}") => fetchFn(`${base}:${action}?key=SEGRETA`, { method: "POST", body });
+    const first = rememberFilters(file, real);
+    assert.equal((await ask(first.fetch, "generateContent")).status, 503); // un errore non si salva
+    status = 200;
+    assert.equal(await (await ask(first.fetch, "generateContent")).text(), '{"n":2}');
+    const second = rememberFilters(file, real); // un altro giro legge lo stesso file
+    assert.equal(await (await ask(second.fetch, "generateContent")).text(), '{"n":2}');
+    assert.deepEqual(second.stats, { riusate: 1, nuove: 0 });
+    assert.equal(await (await ask(second.fetch, "generateContent", '{"altra":1}')).text(), '{"n":3}');
+    await ask(second.fetch, "embedContent");
+    await ask(second.fetch, "embedContent");
+    assert.equal(calls, 5);
+    assert.ok(!readFileSync(file, "utf8").includes("SEGRETA"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

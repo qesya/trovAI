@@ -15,7 +15,7 @@ I vettori piu' corti delle colonne (1536) si salvano con zeri in fondo: la somig
 cambia. Si salvano sempre con il nome del modello e le dimensioni vere: il sito confronta solo
 vettori dello stesso modello e delle stesse dimensioni.
 
-Serve installare (solo per questo confronto): pip install torch transformers sentence-transformers
+Serve installare (solo per questo confronto): pip install -e ".\\pipeline[vettori-locali]"
 
 Uso, dalla cartella principale con il .venv attivo:
   python -m trovai_pipeline.vector_compare copia --da trovai_eval --a trovai_eval_clipstral
@@ -45,12 +45,13 @@ class Candidate:
     repository: str    # Hugging Face
     dimensions: int    # dimensioni vere (IA_DIMENSIONI_VETTORI)
     kind: str          # come si carica
+    revision: str | None = None  # versione fissa su Hugging Face
 
 
 CANDIDATES: dict[str, Candidate] = {
     # Apache 2.0, testo multilingue e immagini nello stesso spazio (uscito il 30/11/2026).
     "clipstral": Candidate("clipstral", "mistral-multimodal-embed-1b", "mistralai/mistral-multimodal-embed-1B",
-                           1024, "sentence-transformers"),
+                           1024, "clipstral", "bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff"),
     # Apache 2.0, multilingue, piu' piccolo e veloce.
     "siglip2": Candidate("siglip2", "siglip2-base-patch16-256", "google/siglip2-base-patch16-256", 768, "siglip"),
 }
@@ -77,18 +78,38 @@ def _image(data: bytes) -> Any:
     return Image.open(io.BytesIO(data)).convert("RGB")
 
 
-class SentenceTransformerEmbedder:
+class ClipstralEmbedder:
+    """Clipstral con transformers soltanto, come nella scheda del modello: sentence-transformers porta
+    con se' scikit-learn, che Smart App Control di Windows blocca (e qui non serve)."""
+
     def __init__(self, candidate: Candidate):
-        from sentence_transformers import SentenceTransformer
+        from transformers import AutoImageProcessor, AutoModel, AutoTokenizer
 
         self.name, self.dimensions = candidate.name, candidate.dimensions
-        self._model = SentenceTransformer(candidate.repository, trust_remote_code=True)
+        # Il modello porta il suo codice Python: versione fissa, quella controllata.
+        options = {"trust_remote_code": True, "revision": candidate.revision}
+        self._model = AutoModel.from_pretrained(candidate.repository, **options).float().eval()
+        self._tokenizer = AutoTokenizer.from_pretrained(candidate.repository, **options)
+        self._processor = AutoImageProcessor.from_pretrained(candidate.repository, **options)
 
     def embed_text(self, text: str) -> list[float]:
-        return _normalized(self._model.encode([text], normalize_embeddings=True)[0])
+        import torch
+
+        tokens = self._tokenizer([text], padding=True, return_tensors="pt")
+        with torch.inference_mode():
+            return _normalized(self._model.get_text_features(tokens.input_ids, tokens.attention_mask)[0])
 
     def embed_image(self, data: bytes) -> list[float]:
-        return _normalized(self._model.encode([_image(data)], normalize_embeddings=True)[0])
+        import torch
+
+        pixels = self._processor([_image(data)])["pixel_values"]
+        with torch.inference_mode():
+            return _normalized(self._model.get_image_features(pixels)[0])
+
+
+def _pooled(output: Any) -> Any:
+    """transformers 5 restituisce un oggetto con dentro il vettore, la 4 direttamente il vettore."""
+    return getattr(output, "pooler_output", output)
 
 
 class SiglipEmbedder:
@@ -106,14 +127,14 @@ class SiglipEmbedder:
         inputs = self._processor(text=[text.lower()], padding="max_length", max_length=64,
                                  truncation=True, return_tensors="pt")
         with torch.no_grad():
-            return _normalized(self._model.get_text_features(**inputs)[0])
+            return _normalized(_pooled(self._model.get_text_features(**inputs))[0])
 
     def embed_image(self, data: bytes) -> list[float]:
         import torch
 
         inputs = self._processor(images=[_image(data)], return_tensors="pt")
         with torch.no_grad():
-            return _normalized(self._model.get_image_features(**inputs)[0])
+            return _normalized(_pooled(self._model.get_image_features(**inputs))[0])
 
 
 def load_embedder(key: str) -> Embedder:
@@ -121,12 +142,12 @@ def load_embedder(key: str) -> Embedder:
     if candidate is None:
         raise SystemExit(f"Modello sconosciuto: {key}. Scegli tra: {', '.join(CANDIDATES)}.")
     try:
-        if candidate.kind == "sentence-transformers":
-            return SentenceTransformerEmbedder(candidate)
+        if candidate.kind == "clipstral":
+            return ClipstralEmbedder(candidate)
         return SiglipEmbedder(candidate)
     except ImportError as exc:
-        raise SystemExit("Mancano le librerie per i modelli locali: pip install torch transformers "
-                         f"sentence-transformers pillow ({exc})") from exc
+        raise SystemExit("Mancano le librerie per i modelli locali: "
+                         f"pip install -e pipeline[vettori-locali] ({exc})") from exc
 
 
 def padded(vector: list[float], expected: int) -> str:
@@ -248,7 +269,7 @@ def compute_vectors(conn, embedder: Embedder, download: Callable[[str], tuple[by
     # lo schema copiato): si nomina per intero, cosi' funziona anche dalla copia.
     where = conn.execute("SELECT n.nspname FROM pg_type t JOIN pg_namespace n ON n.oid = t.typnamespace "
                          "WHERE t.typname = 'vector' LIMIT 1").fetchone()
-    vector = f'"{where[0]}".vector(1536)' if where else "vector(1536)"
+    column_type = f'"{where[0]}".vector(1536)' if where else "vector(1536)"
     stats = {"foto": 0, "testi": 0, "grafiche": 0, "ritagli": 0, "errori": 0}
 
     def take(rows: list) -> list:
@@ -261,7 +282,7 @@ def compute_vectors(conn, embedder: Embedder, download: Callable[[str], tuple[by
         conn.commit()
         try:
             data, _, _, _ = download_for_gemini(full_size_image_url(str(link)), download)
-            conn.execute(f"UPDATE catalog_image_ai_assets SET embedding = CAST(? AS {vector}), embedding_model = ?, "
+            conn.execute(f"UPDATE catalog_image_ai_assets SET embedding = CAST(? AS {column_type}), embedding_model = ?, "
                          "embedding_dimensions = ? WHERE id = ?", (padded(embedder.embed_image(data), dims), model, dims, asset_id))
             stats["foto"] += 1
         except Exception as exc:  # resta il vettore vecchio, di un altro modello: il sito non lo usa
@@ -280,7 +301,7 @@ def compute_vectors(conn, embedder: Embedder, download: Callable[[str], tuple[by
                                  "AND embedding_dimensions = ?", (sha, model, dims)).fetchone()
             asset = found[0] if found else conn.execute(f"""
                 INSERT INTO catalog_text_ai_assets (text_sha256, embedding_model, embedding_dimensions, embedding)
-                VALUES (?, ?, ?, CAST(? AS {vector})) RETURNING id
+                VALUES (?, ?, ?, CAST(? AS {column_type})) RETURNING id
             """, (sha, model, dims, padded(embedder.embed_text(text), dims))).fetchone()[0]
             conn.execute("""
                 INSERT INTO offer_text_embeddings (offer_id, asset_id) VALUES (?, ?)
@@ -299,7 +320,7 @@ def compute_vectors(conn, embedder: Embedder, download: Callable[[str], tuple[by
                                              "ORDER BY id").fetchall()):
             try:
                 vector = embedder.embed_text(print_embedding_text(conn, print_id))
-                conn.execute(f"UPDATE catalog_product_prints SET embedding = CAST(? AS {vector}), embedding_model = ?, "
+                conn.execute(f"UPDATE catalog_product_prints SET embedding = CAST(? AS {column_type}), embedding_model = ?, "
                              "embedding_dimensions = ? WHERE id = ?", (padded(vector, dims), model, dims, print_id))
                 conn.commit()
                 stats["grafiche"] += 1
@@ -318,7 +339,7 @@ def compute_vectors(conn, embedder: Embedder, download: Callable[[str], tuple[by
                 if photo is None:
                     raise ValueError("foto non scaricata")
                 data, _ = crop_box(photo[0], list(box))
-                conn.execute(f"UPDATE catalog_product_prints SET image_embedding = CAST(? AS {vector}), "
+                conn.execute(f"UPDATE catalog_product_prints SET image_embedding = CAST(? AS {column_type}), "
                              "image_embedding_model = ?, image_embedding_dimensions = ? WHERE id = ?",
                              (padded(embedder.embed_image(data), dims), model, dims, print_id))
                 conn.commit()

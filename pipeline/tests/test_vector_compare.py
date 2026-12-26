@@ -157,3 +157,63 @@ def test_server_answers_with_model_and_true_dimensions():
     finally:
         server.shutdown()
         server.server_close()
+
+
+class FakeConnection:
+    """Risponde alle letture di compute_vectors (una grafica con ritaglio) e registra le scritture."""
+
+    def __init__(self):
+        self.updates: list[tuple[str, tuple]] = []
+
+    def execute(self, sql, params=()):
+        rows: list[tuple] = []
+        if "current_schema()" in sql:
+            rows = [("trovai_eval_prova",)]
+        elif "obj_description" in sql:
+            rows = [("copia per il confronto dei vettori (passo 1.6) da trovai_eval",)]
+        elif "FROM pg_type" in sql:
+            rows = [("extensions",)]
+        elif "to_regclass" in sql:
+            rows = [("catalog_product_prints",)]
+        elif sql.startswith("UPDATE"):
+            self.updates.append((sql, params))
+        elif "SELECT id FROM catalog_product_prints" in sql:
+            rows = [(7,)]
+        elif "SELECT id, product_id, riquadro, foto" in sql:
+            rows = [(7, 1, [0, 0, 1000, 1000], 1)]
+
+        class Result:
+            def fetchall(self):
+                return rows
+
+            def fetchone(self):
+                return rows[0] if rows else None
+
+        return Result()
+
+    def commit(self):
+        pass
+
+    def rollback(self):
+        pass
+
+
+def test_print_vectors_keep_the_column_type(monkeypatch):
+    # Il vettore appena calcolato non deve prendere il posto del tipo SQL della colonna.
+    from trovai_pipeline import catalog_prints
+
+    class Photos:
+        def __init__(self, conn, download):
+            pass
+
+        def get(self, product_id, number):
+            return PNG, "image/png"
+
+    monkeypatch.setattr(catalog_prints, "_PhotoCache", Photos)
+    monkeypatch.setattr(catalog_prints, "print_embedding_text", lambda conn, print_id: "Stampa: un gatto")
+    monkeypatch.setattr(catalog_prints, "crop_box", lambda data, box: (data, "image/jpeg"))
+    conn = FakeConnection()
+    stats = compute_vectors(conn, FakeEmbedder(), lambda link: (PNG, "image/png"))
+    assert stats["grafiche"] == 1 and stats["ritagli"] == 1 and stats["errori"] == 0
+    assert len(conn.updates) == 2
+    assert all('CAST(? AS "extensions".vector(1536))' in sql for sql, _ in conn.updates)

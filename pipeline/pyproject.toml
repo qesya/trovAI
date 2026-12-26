@@ -20,7 +20,8 @@ dev = ["pytest>=8", "ruff>=0.6", "pre-commit"]
 # Analisi profonda delle grafiche con il modello forte (IA_FORNITORE_PROFONDA=openai).
 openai = ["openai>=1.40"]
 # Confronto dei modelli di vettori sul proprio computer (passo 1.6, vector_compare).
-vettori-locali = ["torch", "transformers", "sentence-transformers"]
+# torch fermo alla 2.10.0: la 2.16.0 non e' firmata e Smart App Control di Windows la blocca.
+vettori-locali = ["torch==2.10.0", "torchvision==0.25.0", "transformers>=5", "opencv-python-headless"]
 
 [project.scripts]
 trovai-pipeline = "trovai_pipeline.pipeline:main"
